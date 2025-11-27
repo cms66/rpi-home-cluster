@@ -1,5 +1,5 @@
-
 # For images built/modified with SDM
+# Run on first boot
 
 # Error handling
 set -e
@@ -12,6 +12,18 @@ handle_error()
 trap handle_error ERR
 
 usrname=$(logname) # Script runs as root
+
+setup_hosts()
+{
+	input="/boot/firmware/hosts.txt"
+	echo "127.0.0.1	localhost" > /etc/hosts
+	echo "127.0.1.1	$(hostname)" >> /etc/hosts
+	echo "# Local nodes" >> /etc/hosts
+	while IFS= read -r line
+	do
+  		echo "$line" >> /etc/hosts
+	done < "$input"
+}
 
 update_system()
 {
@@ -117,6 +129,7 @@ get_subnet_cidr()
 	printf "Device = $dev | localnet = $localnet\n"
 }
 
+setup_hosts
 get_subnet_cidr
 update_system
 setup_nfs_client
