@@ -1,8 +1,5 @@
 # NFS setup functions
 
-defsysdir="/usr/local"
-defdatadir="/data"
-
 install_nfs_server()
 {
 	# TODO - Firewall rule not added if called from add_nfs_local
@@ -35,9 +32,8 @@ add_nfs_local()
     read -p "System mount (default /usr/local) or Data share? (s/d) " inp
     if [[ ${inp,} = "s" ]]
     then # System mount (default /usr/local)
-    	defdir="/usr/local"
-    	read -p "Path of directory to be shared (press enter for default = $defdir): " userdir
-		nfsdir=${userdir:="$defdir"}
+    	read -p "Path of directory to be shared (press enter for default = $defsysdir): " userdir
+		nfsdir=${userdir:="$defsysdir"}
 		# Check mount exists
 		if grep -F "$nfsdir" "/etc/exports"
 		then
@@ -48,12 +44,11 @@ add_nfs_local()
 			read -p "export $nfsdir created"
 		fi
 	elif [[ ${inp,} = "d" ]]
-	then # Data mount (default /data subdirectory)
-		defdir="/data"    	
-		read -p "Path to directory for mounting share (press enter for default = $defdir): " userdir
-		mntdir=${userdir:="$defdir"}
+	then # Data mount (default /data/subdirectory)    	
+		read -p "Path to directory for mounting share (press enter for default = $defdatadir): " userdir
+		mntdir=${userdir:="$defdatadir"}
  		# Data share path/name (default /data/share name)
-   		defname="share$pinum"
+   		defname="local"
    		read -p "Name of share (press enter for default = $defname): " usershare
      		shrname=${usershare:="$defname"}
  		shrdir="$usrpath"
