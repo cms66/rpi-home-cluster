@@ -1,4 +1,4 @@
-# Copy contents to /boot/firmware/base_setup_sdm_interactive.sh and run during SDM interactive
+# Copy contents to /boot/firmware/base_setup_sdm_interactive.sh and sudo run during SDM interactive
 
 set_default_shell()
 {
