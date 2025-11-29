@@ -1,4 +1,4 @@
-# download/copy to /boot/firmware/ and run during SDM interactive
+# Copy contents to /boot/firmware/base_setup_sdm_interactive.sh and run during SDM interactive
 
 set_default_shell()
 {
@@ -22,3 +22,7 @@ sed /etc/default/rpi-eeprom-update -i -e "s/^FIRMWARE_RELEASE_STATUS.*/FIRMWARE_
 echo "alias spo=\"sudo poweroff\"" >> /home/$usrname/.bashrc
 echo "alias spr=\"sudo reboot\"" >> /home/$usrname/.bashrc
 echo "alias lsb=\"sudo udevadm trigger; lsblk\"" >> /home/$usrname/.bashrc
+mkdir -p /data/archive
+mkdir -p /data/backup
+mkdir -p /data/current
+mkdir -p /data/local
