@@ -27,7 +27,7 @@ install_sdm_local()
   	mkdir -p $imgdir/latest
    	mkdir -p $imgdir/archive
 	chown -R $usrname:$usrname $imgdir
-    echo "imgdirectory=$imgdir\n" >> /boot/firmware/custom.conf
+    echo "imgdirectory=$imgdir" >> /boot/firmware/custom.conf
 }
 
 read_sdm_config()
@@ -38,6 +38,7 @@ read_sdm_config()
 		while IFS= read -r line
 		do
 			[ "${line:0:1}" = "#" ] && continue # Ignore comment lines works
+			[ "${line:0:1}" = "" ] && continue # Ignore comment lines works
 			key=$(echo $line | cut -d "=" -f1)
 			value=$(echo $line | cut -d "=" -f2)
 			arrSDMconf[$key]="$value"
