@@ -37,8 +37,7 @@ read_sdm_config()
 		input="/boot/firmware/custom.conf"
 		while IFS= read -r line
 		do
-			[ "${line:0:1}" = "#" ] || [ "${line:0:1}" = "" ] && continue # Ignore comment lines works
-			#[ "${line:0:1}" = "" ] && continue # Ignore empty lines works
+			[ "${line:0:1}" = "#" ] || [ "${line:0:1}" = "" ] && continue # Ignore comment and empty lines works
 			key=$(echo $line | cut -d "=" -f1)
 			value=$(echo $line | cut -d "=" -f2)
 			arrSDMconf[$key]="$value"
