@@ -34,8 +34,7 @@ update_system()
 	rm -rf /usr/local/sdm
 	rm -rf /usr/local/bin/sdm
 	rm -rf /etc/sdm
-	printf "%s\n" "System update complete"
-	read -p "Finished System update, press enter to return to menu"
+	read -p "Finished System update, press enter to continue"
 }
 
 setup_nfs_client()
