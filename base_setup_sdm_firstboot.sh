@@ -1,4 +1,4 @@
-# For images built/modified with SDM
+# For images built/modified with SDM (contents copied to image during interactive phase)
 # Run on first boot
 
 # Error handling
