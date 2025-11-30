@@ -165,7 +165,7 @@ install_server()
 select_directory(base)
 {
 	PS3='Select directory:'
-	select dir in /base/* quit
+	select dir in $base/* quit
 	return $dir
 }
 
