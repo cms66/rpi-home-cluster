@@ -162,11 +162,17 @@ install_server()
 	read -p "TODO check exports + firewall"
 }
 
-select_directory(base)
+select_directory()
 {
-	PS3='Select directory:'
-	select dir in $base/* quit
-	return $dir
+	PS3='Select directory: '
+	select dir in $1/*
+	do
+		if [[ $dir != "" ]]
+		then
+			echo "$dir"
+			break
+		fi
+	done
 }
 
 # SSH
