@@ -5,6 +5,7 @@ declare -a mnuMainFull=(
 "Setup - Main menu#"
 "Hardware#show_menu mnuHardwareFull"
 "NFS#show_menu mnuNFSFull"
+"ZFS#show_menu mnuZFSFull"
 "Cluster#show_menu mnuClusterFull"
 "OpenCV#show_menu mnuOpenCVFull"
 "SDM#show_menu mnuSDMFull"
@@ -76,7 +77,7 @@ declare -a mnuSSHFull=(
 declare -a mnuZFSFull=(
 "Setup - ZFS menu#"
 "Install ZFS#install_zfs"
-"Add NFS local export#add_nfs_local"
-"Add NFS remote mount#add_nfs_remote"
+#"Add NFS local export#add_nfs_local"
+#"Add NFS remote mount#add_nfs_remote"
 "Back#break 2"
 )
