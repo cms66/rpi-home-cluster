@@ -14,6 +14,7 @@ declare -a mnuMainFull=(
 "SSH keys#show_menu mnuSSHFull"
 "Quit#break 2"
 )
+
 declare -a mnuHardwareFull=(
 "Setup - Hardware menu#"
 "Camera - CSI#setup_camera_csi"
@@ -24,6 +25,7 @@ declare -a mnuHardwareFull=(
 "Hailo-8#setup_hailo"
 "Back#break 2"
 )
+
 declare -a mnuNFSFull=(
 "Setup - NFS menu#"
 "Install - NFS - Server#install_nfs_server"
@@ -31,6 +33,7 @@ declare -a mnuNFSFull=(
 "Add NFS remote mount#add_nfs_remote"
 "Back#break 2"
 )
+
 declare -a mnuClusterFull=(
 "Setup - Cluster menu#"
 "Install - Slurm - Local#install_slurm_local"
@@ -41,6 +44,7 @@ declare -a mnuClusterFull=(
 "Setup - Munge - Shared key#setup_munge_key"
 "Back#break 2"
 )
+
 declare -a mnuOpenCVFull=(
 "Setup - OpenCV menu#"
 "Install - Local#install_opencv_local"
@@ -48,6 +52,7 @@ declare -a mnuOpenCVFull=(
 "Install - Client#install_opencv_client"
 "Back#break 2"
 )
+
 declare -a mnuSDMFull=(
 "Setup - SDM menu#init_sdm"
 "Install - SDM - Local#install_sdm_local"
@@ -60,9 +65,18 @@ declare -a mnuSDMFull=(
 "Show configuration#show_sdm_config"
 "Back#break 2"
 )
+
 declare -a mnuSSHFull=(
 "Setup - SSH menu#"
 "Create user keys#create_user_ssh_keys"
 "Copy user key to host#copy_user_ssh_keys"
+"Back#break 2"
+)
+
+declare -a mnuZFSFull=(
+"Setup - ZFS menu#"
+"Install ZFS#install_zfs"
+"Add NFS local export#add_nfs_local"
+"Add NFS remote mount#add_nfs_remote"
 "Back#break 2"
 )
