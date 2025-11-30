@@ -30,9 +30,9 @@ add_nfs_local()
     	install_nfs_server
     fi
    	# Check mount type
-    read -p "System mount (default /usr/local) or Data share? (s/d) " inp
+    read -p "System mount (default $defsysdir) or Data share? (s/d) " inp
     if [[ ${inp,} = "s" ]]
-    then # System mount (default /usr/local)
+    then # System mount
     	read -p "Path of directory to be shared (press enter for default = $defsysdir): " userdir
 		nfsdir=${userdir:="$defsysdir"}
 		# Check mount exists
@@ -47,27 +47,18 @@ add_nfs_local()
 	elif [[ ${inp,} = "d" ]]
 	then # Data mount (default /data/subdirectory)    	
 		read -p "Path to directory for mounting share (press enter for default = $defdatadir): " userdir
-		mntdir=${userdir:="$defdatadir"}
+		basedir=${userdir:="$defdatadir"}
  		# Data share path/name (default /data/share name)
-   		defname="local"
-   		read -p "Name of share (press enter for default = $defname): " usershare
-     		shrname=${usershare:="$defname"}
- 		shrdir="$usrpath"
-   		read -p "Data share path (press enter for default = $shrdir): " dirshare
-     		shrpath=${dirshare:="$shrdir"}
-       		read -p "Populate with standard content? (y/n): " addcontent
-	 	if [[ ${addcontent,} = "y" ]]
-		then # extract nfs-export
-			tar -xvzf /home/$usrname/.pisetup/$repo/nfs-export.tgz -C $mntdir
+   		nfsdir=$(select_directory "$basedir")
+		# Check mount exists
+		if grep -F "$nfsdir" "/etc/exports"
+		then
+			read -p "export  exists"
 		else
-			mkdir $mntdir/nfs-export   			
+			echo "$nfsdir $localnet(rw,sync,no_subtree_check,no_root_squash)" >> /etc/exports
+			exportfs -ra
+			read -p "export $nfsdir created"
 		fi
-  		chown -R $usrname:$usrname $mntdir/nfs-export
-    		mkdir $usrpath/$shrname
-      		chown -R $usrname:$usrname $usrpath/$shrname
-      		echo "$mntdir/nfs-export $localnet(rw,sync,no_subtree_check,no_root_squash)" >> /etc/exports
-		echo "$mntdir/nfs-export $usrpath/$shrname    none	bind	0	0" >> /etc/fstab
-		exportfs -ra
 		mount -a
  		#read -p "NFS export added, press any key to return to menu" input
     else
@@ -82,10 +73,9 @@ add_nfs_remote()
 	# Check mount type
     	read -p "System mount (default /usr/local) or Data share? (s/d): " inp
     	if [[ ${inp,} = "s" ]]
-    	then # System mount (default /usr/local)
-     		nfsdir="/usr/local"
-     		read -p "Full path to remote directory (press enter for default = $nfsdir): " userdir
-       		mntdir=${userdir:="$nfsdir"}
+    	then # System mount
+     		read -p "Full path to remote directory (press enter for default = $defsysdir): " userdir
+       		mntdir=${userdir:="$defsysdir"}
 	 	echo "$remnode:$mntdir $mntdir    nfs4 rw,relatime,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,local_lock=none 0 0" >> /etc/fstab
    		ldconfig
 	elif [[ ${inp,} = "d" ]]
