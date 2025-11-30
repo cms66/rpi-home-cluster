@@ -26,3 +26,4 @@ mkdir -p /data/archive
 mkdir -p /data/backup
 mkdir -p /data/current
 mkdir -p /data/local
+chown -R $usrname:$usrname /data/*
