@@ -46,7 +46,7 @@ add_nfs_local()
 		fi
 	elif [[ ${inp,} = "d" ]]
 	then # Data mount (default /data/subdirectory)    	
-		read -p "Path to directory for mounting share (press enter for default = $defdatadir): " userdir
+		read -p "Path to directory for export (press enter for default = $defdatadir): " userdir
 		basedir=${userdir:="$defdatadir"}
  		# Data share path/name (default /data/share name)
    		nfsdir=$(select_directory "$basedir")
@@ -71,7 +71,7 @@ add_nfs_remote()
 {
 	read -p "Remote node: " remnode
 	# Check mount type
-    	read -p "System mount (default /usr/local) or Data share? (s/d): " inp
+    	read -p "System mount (default $defsysdir) or Data share? (s/d): " inp
     	if [[ ${inp,} = "s" ]]
     	then # System mount
      		read -p "Full path to remote directory (press enter for default = $defsysdir): " userdir
@@ -79,17 +79,12 @@ add_nfs_remote()
 	 	echo "$remnode:$mntdir $mntdir    nfs4 rw,relatime,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,local_lock=none 0 0" >> /etc/fstab
    		ldconfig
 	elif [[ ${inp,} = "d" ]]
-	then # Data mount (default /var)
- 		#read -p "TODO - Remote data mount"
- 		defdir="/var/nfs-export"
-		read -p "Full path to remote directory (press enter for default = $defdir): " userdir
-	 	mntdir=${userdir:="$defdir"}
-	  	deflocal="$usrpath/share$(echo $remnode | cut -f 2 -d "-")" # assumes hostname format name-number e.g. pinode-1
-	  	read -p "Full path to local directory (press enter for default = $deflocal): " shruser
-	   	shrdir=${shruser:="$deflocal"}
-		mkdir $shrdir
-		chown -R $usrname:$usrname $shrdir
-		echo "$remnode:$mntdir $shrdir    nfs4 rw,relatime,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,local_lock=none 0 0" >> /etc/fstab
+	then # Data mount (default /data/subdirectory)
+		read -p "Path to remote directory (press enter for default = $defdatadir): " userdir
+		basedir=${userdir:="$defdatadir"}
+ 		# Data share path/name (default /data/share name)
+   		mntdir=$(select_directory "$basedir")
+		echo "$remnode:$mntdir $mntdir    nfs4 rw,relatime,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,local_lock=none 0 0" >> /etc/fstab
 		systemctl daemon-reload  		
 	fi
 	mount -a
