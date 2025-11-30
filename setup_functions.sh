@@ -162,6 +162,13 @@ install_server()
 	read -p "TODO check exports + firewall"
 }
 
+select_directory(base)
+{
+	PS3='Select directory:'
+	select dir in /base/* quit
+	return $dir
+}
+
 # SSH
 create_user_ssh_keys()
 {
