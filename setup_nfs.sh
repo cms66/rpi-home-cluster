@@ -28,6 +28,10 @@ add_nfs_local()
   	if [[ $(check_package_status nfs-kernel-server | grep "not installed") ]]
    	then
     	install_nfs_server
+		if ! [[ $(ufw status | grep 2049) ]] # Add firewall rule
+   		then
+    		yes | sudo ufw allow from $localnet to any port nfs
+    	fi
     fi
    	# Check mount type
     read -p "System mount (default $defsysdir) or Data share? (s/d) " inp
