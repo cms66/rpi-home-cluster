@@ -8,6 +8,7 @@ sudo sh /boot/firmware/base_setup_sdm_firstboot.sh
 ```
 
 - Image From Imager
+  - Modify files in visible partition
   - Create custom.conf
   - Create hosts.txt
   - Download base_setup_sdm_interactive.sh to visible partition
