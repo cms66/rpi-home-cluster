@@ -78,8 +78,8 @@ git_pull_setup()
   	cd /home/$usrname/.pisetup/$gitrepo
 	giturl="https://$gitpat@github.com/$gituser/$gitrepo.git"
   	git pull $giturl
-	cd $OLDPWD
 	update_source
+	cd $OLDPWD
 	read -p "Finished setup update, press enter to return to menu"
 }
 
@@ -212,11 +212,5 @@ create_user_ssh_keys()
 copy_user_ssh_keys()
 {
 	read -p "TODO run ssh-copy-id $usrname@$remnode as $usrname"
-	echo "testing menu update"
-	update_test
 }
 
-update_test()
-{
-	read -p "showing live menu update"
-}
