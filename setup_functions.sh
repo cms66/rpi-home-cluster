@@ -79,6 +79,7 @@ git_pull_setup()
 	giturl="https://$gitpat@github.com/$gituser/$gitrepo.git"
   	git pull $giturl
 	cd $OLDPWD
+	update_source
 	read -p "Finished setup update, press enter to return to menu"
 }
 
