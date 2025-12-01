@@ -212,10 +212,11 @@ create_user_ssh_keys()
 copy_user_ssh_keys()
 {
 	read -p "TODO run ssh-copy-id $usrname@$remnode as $usrname"
+	echo "testing menu update"
 	update_test
 }
 
 update_test()
 {
-	read -p "testing live menu update"
+	read -p "showing live menu update"
 }
