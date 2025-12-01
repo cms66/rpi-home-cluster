@@ -188,6 +188,15 @@ select_drive()
 	done
 }
 
+# Source setup shell scripts in same directory
+update_source()
+{
+	for file in $(find $(dirname -- "$0") -type f -name "setup_*.sh" ! -name $(basename "$0"));
+	do
+  		source $file;
+	done
+}
+
 # SSH
 create_user_ssh_keys()
 {
