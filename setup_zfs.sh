@@ -3,9 +3,36 @@
 install_zfs_local()
 {
     apt-get install linux-headers-$(uname -r) zfs-dkms zfsutils-linux
+    read -p "ZFS install done, press enter to continue" input
 }
 
-list_zfs_pools()
+create_zpool()
 {
-    printf "TODO\n"
+    # TODO user input
+    mntpoint="/data/backup/cluster"
+    ashft=12 # Block size = 4K
+    poolname="nvme250"
+    poolmode="mirror"
+    # TODO add drive selections
+    drvlist="/dev/nvme0n1 /dev/nvme1n1"
+    zpool create -f -m $mountpoint -o ashift=$ashft $poolname $poolmode $drvlist
+}
+
+check_zpool_status()
+{
+    zpool status $(select_zpool)
+    read -p "Press enter to continue" input
+}
+
+select_zpool()
+{
+	PS3='Select Pool: '
+	select pool in $(zpool list)
+	do
+		if [[ $pool != "" ]]
+		then
+			echo "$pool"
+			break
+		fi
+	done
 }
