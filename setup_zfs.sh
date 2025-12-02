@@ -14,7 +14,7 @@ create_zpool()
     poolname="nvme250-p2"
     poolmode="mirror"
     # TODO add drive selections
-    drvlist="/dev/nvme0n1 /dev/nvme1n1"
+    drvlist="/dev/nvme0 /dev/nvme1"
     zpool create -f -m $mountpoint -o ashift=$ashft $poolname $poolmode $drvlist
 }
 
