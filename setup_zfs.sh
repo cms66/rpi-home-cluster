@@ -2,7 +2,7 @@
 
 install_zfs_local()
 {
-    apt-get install linux-headers-$(uname -r) zfs-dkms zfsutils-linux
+    apt-get -y install linux-headers-$(uname -r) zfs-dkms zfsutils-linux
     read -p "ZFS install done, press enter to continue" input
 }
 
@@ -13,7 +13,7 @@ create_zpool()
     ashft=12 # Block size = 4K
     poolname="nvme250-p2"
     poolmode="mirror"
-    # TODO add drive selections
+    # TODO add drive selections from list (by ID not path)
     drvlist="/dev/nvme0 /dev/nvme1"
     zpool create -f -m $mountpoint -o ashift=$ashft $poolname $poolmode $drvlist
 }
