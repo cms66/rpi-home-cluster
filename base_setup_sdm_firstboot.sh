@@ -48,7 +48,6 @@ setup_git()
   	gituser="$(cat /boot/firmware/custom.conf | grep gituser | cut -f 2 -d "=")"
   	gitrepo="$(cat /boot/firmware/custom.conf | grep gitrepo | cut -f 2 -d "=")"
   	gitpat="$(cat /boot/firmware/custom.conf | grep gitpat | cut -f 2 -d "=")"
-  	apt-get install git
   	mkdir /home/$usrname/.pisetup
   	cd /home/$usrname/.pisetup
 	giturl="https://$gitpat@github.com/$gituser/$gitrepo.git"
