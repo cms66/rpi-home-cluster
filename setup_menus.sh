@@ -1,5 +1,6 @@
-
-# Declare menus - Option 0 used for menu title
+# Declare menus
+# - Format <Menu item>#<Function + args>
+# - Option 0 used for menu title
 
 declare -a mnuMainFull=(
 "Setup - Main menu#"
