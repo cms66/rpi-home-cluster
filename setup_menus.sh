@@ -76,8 +76,6 @@ declare -a mnuSSHFull=(
 
 declare -a mnuZFSFull=(
 "Setup - ZFS menu#"
-"Install ZFS#install_zfs"
-#"Add NFS local export#add_nfs_local"
-#"Add NFS remote mount#add_nfs_remote"
+"Install ZFS#install_zfs_local"
 "Back#break 2"
 )
