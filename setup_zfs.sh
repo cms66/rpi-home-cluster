@@ -11,7 +11,7 @@ create_zpool()
     # TODO user input
     mntpoint="/data/backup/cluster"
     ashft=12 # Block size = 4K
-    poolname="nvme250"
+    poolname="nvme250-p2"
     poolmode="mirror"
     # TODO add drive selections
     drvlist="/dev/nvme0n1 /dev/nvme1n1"
