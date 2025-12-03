@@ -16,6 +16,7 @@ create_zpool()
     # TODO add drive selections from list (by ID not path)
     drvlist="/dev/disk/by-id/nvme-eui.343433314b9098850025384100000001 /dev/disk/by-id/nvme-eui.0000000625013207caf25b039a000594"
     zpool create -f -m $mntpoint -o ashift=$ashft $poolname $poolmode $drvlist
+	read -p "Pool $poolname created, press enter to continue" input
 }
 
 destroy_zpool()
@@ -28,6 +29,7 @@ check_zpool_status()
 {
     pool=$(select_zpool)
 	zpool status $pool
+	zfs get compression nvme250G-cluster
     read -p "Press enter to continue" input
 }
 
