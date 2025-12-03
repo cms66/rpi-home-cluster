@@ -4,7 +4,7 @@ RPi IOT cluster including NPU support
 ## Setup
 - Image from SDM
 ```
-sudo sh /boot/firmware/base_setup_sdm_firstboot.sh
+sudo bash /boot/firmware/base_setup_sdm_firstboot.sh
 ```
 
 - Image From Imager
@@ -15,7 +15,7 @@ sudo sh /boot/firmware/base_setup_sdm_firstboot.sh
   - Download base_setup_sdm_interactive.sh
   - Download base_setup_sdm_firstboot.sh
 ```
-sudo sh /boot/firmware/base_setup_imager.sh
-sudo sh /boot/firmware/base_setup_sdm_interactive.sh
-sudo sh /boot/firmware/base_setup_sdm_firstboot.sh
+sudo bash /boot/firmware/base_setup_imager.sh
+sudo bash /boot/firmware/base_setup_sdm_interactive.sh
+sudo bash /boot/firmware/base_setup_sdm_firstboot.sh
 ```
