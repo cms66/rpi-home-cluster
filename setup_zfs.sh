@@ -20,7 +20,7 @@ create_zpool()
 
 check_zpool_status()
 {
-    zpool status $(select_zpool)
+    zpool status $(select_zpool | tail -n +2)
     read -p "Press enter to continue" input
 }
 
