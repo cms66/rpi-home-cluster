@@ -8,7 +8,7 @@ install_zfs_local()
 
 create_zpool()
 {
-	read -p "Mount point" inp
+	read -p "Mount point: " inp
 	mntpoint=${inp%/}
     ashft=12 # Block size = 4K
     read -p "Mount point" poolname
