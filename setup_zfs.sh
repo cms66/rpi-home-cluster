@@ -8,10 +8,10 @@ install_zfs_local()
 
 create_zpool()
 {
-    # TODO user input
-    mntpoint="/data/backup/cluster"
+	read -p "Mount point" inp
+	mntpoint=${inp%/}
     ashft=12 # Block size = 4K
-    poolname="nvme250-cluster"
+    read -p "Mount point" poolname
     poolmode="mirror"
     # TODO add drive selections from list (by ID not path)
     drvlist="/dev/disk/by-id/nvme-eui.343433314b9098850025384100000001 /dev/disk/by-id/nvme-eui.0000000625013207caf25b039a000594"
