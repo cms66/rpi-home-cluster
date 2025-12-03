@@ -27,7 +27,7 @@ check_zpool_status()
 select_zpool()
 {
 	PS3='Select Pool: '
-	select pool in $(zpool list | tail -n +2)
+	select pool in $(zpool list | tail -n +2 | cut -d " " -f 1)
 	do
 		if [[ $pool != "" ]]
 		then
