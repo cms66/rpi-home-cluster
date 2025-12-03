@@ -189,6 +189,20 @@ select_drive()
 	done
 }
 
+select_list() # args- 1 = path, 2 = prompt
+{
+	
+	PS3='Select $2: '
+	select opt in $1/*
+	do
+		if [[ $opt != "" ]]
+		then
+			echo "$opt"
+			break
+		fi
+	done
+}
+
 # Source setup shell scripts in same directory
 update_source()
 {
