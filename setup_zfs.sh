@@ -20,14 +20,14 @@ create_zpool()
 
 check_zpool_status()
 {
-    zpool status $(select_zpool | tail -n +2)
+    zpool status $(select_zpool)
     read -p "Press enter to continue" input
 }
 
 select_zpool()
 {
 	PS3='Select Pool: '
-	select pool in $(zpool list)
+	select pool in $(zpool list | tail -n +2)
 	do
 		if [[ $pool != "" ]]
 		then
