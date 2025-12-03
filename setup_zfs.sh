@@ -14,7 +14,7 @@ create_zpool()
     poolname="nvme250-cluster"
     poolmode="mirror"
     # TODO add drive selections from list (by ID not path)
-    drvlist="/dev/disk/by-id/nvme-eui.343433314b9098850025384100000001 /dev/disk/by-id/nvme-eui.0000000625013207caf25b039a000594"
+    drvlist="/dev/disk/by-id/nvme-Lexar_SSD_NM620_256GB_QB7207R004081P1109 /dev/disk/by-id/ nvme-PM981_NVMe_Samsung_256GB__S443NA1K909885"
     zpool create -f -m $mountpoint -o ashift=$ashft $poolname $poolmode $drvlist
 }
 
