@@ -18,9 +18,16 @@ create_zpool()
     zpool create -f -m $mntpoint -o ashift=$ashft $poolname $poolmode $drvlist
 }
 
+destroy_zpool()
+{
+    pool=$(select_zpool)
+	zpool destroy $pool
+    read -p "Press enter to continue" input
+}
 check_zpool_status()
 {
-    zpool status $(select_zpool)
+    pool=$(select_zpool)
+	zpool status $pool
     read -p "Press enter to continue" input
 }
 
