@@ -11,7 +11,7 @@ create_zpool()
 	read -p "Mount point: " inp
 	mntpoint=${inp%/}
     ashft=12 # Block size = 4K
-    read -p "Mount point" poolname
+    read -p "Pool name: " poolname
     poolmode="mirror"
     # TODO add drive selections from list (by ID not path)
     drvlist="/dev/disk/by-id/nvme-eui.343433314b9098850025384100000001 /dev/disk/by-id/nvme-eui.0000000625013207caf25b039a000594"
