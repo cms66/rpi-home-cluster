@@ -78,8 +78,8 @@ declare -a mnuSSHFull=(
 declare -a mnuZFSFull=(
 "Setup - ZFS menu#"
 "Install ZFS#install_zfs_local"
-"Create Pool#create_zpool"
-"Destroy Pool#destroy_zpool"
+"Create Pool#create_zfs_pool"
+"Destroy Pool#destroy_zfs_pool"
 "Check Pool status#check_zpool_status"
 "Back#break 2"
 )
