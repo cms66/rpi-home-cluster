@@ -6,7 +6,7 @@ install_zfs_local()
     read -p "ZFS install done, press enter to continue" input
 }
 
-create_zpool()
+create_zfs_pool()
 {
 	read -p "Mount point: " inp
 	mntpoint=${inp%/}
@@ -19,12 +19,18 @@ create_zpool()
 	read -p "Pool $poolname created, press enter to continue" input
 }
 
-destroy_zpool()
+destroy_zfs_pool()
 {
     pool=$(select_zpool)
 	zpool destroy $pool
     read -p "Press enter to continue" input
 }
+
+create_zfs_dataset()
+{
+
+}
+
 check_zpool_status()
 {
     pool=$(select_zpool)
