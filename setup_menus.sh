@@ -82,3 +82,9 @@ declare -a mnuZFSFull=(
 "Check Pool status#check_zpool_status"
 "Back#break 2"
 )
+
+declare -a mnuModulesFull=(
+"Setup - Modules menu#"
+"Install Modules - Local#install_modules_local"
+"Back#break 2"
+)
