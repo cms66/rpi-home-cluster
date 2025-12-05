@@ -50,7 +50,6 @@ declare -a mnuClusterFull=(
 declare -a mnuOpenCVFull=(
 "Setup - OpenCV menu#"
 "Install - Local#install_opencv_local"
-"Install - Server#install_server"
 "Install - Client#install_opencv_client"
 "Back#break 2"
 )
