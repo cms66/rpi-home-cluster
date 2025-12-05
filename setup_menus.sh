@@ -8,6 +8,7 @@ declare -a mnuMainFull=(
 "NFS#show_menu mnuNFSFull"
 "ZFS#show_menu mnuZFSFull"
 "Cluster#show_menu mnuClusterFull"
+"Modules#show_menu mnuModulesFull"
 "OpenCV#show_menu mnuOpenCVFull"
 "SDM#show_menu mnuSDMFull"
 "Update setup#git_pull_setup"
