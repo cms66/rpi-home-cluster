@@ -1,4 +1,7 @@
-# Hardware setup functions
+# Hardware setup functions for single device
+# - TODO 
+# - Optimized for model
+# - Connected hardware
 
 setup_pcie()
 {
