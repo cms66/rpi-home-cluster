@@ -28,7 +28,7 @@ destroy_zfs_pool()
 
 create_zfs_dataset()
 {
-
+	read -p "TODO, Press enter to continue" input
 }
 
 check_zpool_status()
