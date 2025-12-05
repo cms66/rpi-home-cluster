@@ -34,9 +34,7 @@ install_opencv_local()
 		/etc/init.d/dphys-swapfile restart
 	fi
  	chown -R $usrname:$usrname .venv/lib/python3.11/site-packages/cv2
-    #mkdir -p $usrpath/share1/setup/python3/
- 	#cp -r $usrpath/.venv/lib/python3.11/site-packages/cv2 $usrpath/share1/setup/python3/
-    #chown -R $usrname:$usrname $usrpath/share1/setup/python3/
+ 	cp -r .venv/lib/python3.11/site-packages/cv2 /usr/local/lib/python3.13/dist-packages/
 	read -p "OpenCV $(opencv_version) Local install finished, press enter to return to menu" input
 }
 
