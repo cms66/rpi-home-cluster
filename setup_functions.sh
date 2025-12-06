@@ -130,7 +130,7 @@ get_subnet_cidr()
 		dev="$wifi$wired" 
 	fi
  	export localnet=$(nmcli -t device show $dev | grep "ROUTE\[1\]" | cut -f 2 -d "=" | tr -d '[:blank:]' | sed "s/,nh//")
-	printf "Device = $dev | localnet = $localnet\n"
+	#printf "Device = $dev | localnet = $localnet\n"
 }
 
 update_firmware()
