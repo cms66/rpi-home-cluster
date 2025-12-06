@@ -10,8 +10,10 @@ create_zfs_pool()
 {
 	read -p "Mount point: " inp
 	mntpoint=${inp%/}
+	# TODO - provide select from list
     ashft=12 # Block size = 4K
     read -p "Pool name: " poolname
+	# TODO - provide select from list
     poolmode="mirror"
     # TODO add drive selections from list (by ID not path)
 	drvsel=$(select_list "/dev/disk/by-id/" "Drive") # args- 1 = path, 2 = prompt
