@@ -21,7 +21,7 @@ show_menu()
     				${arrMenuActions[$ind]}
 			else
 				tabs 3
-				printf "%b\n" "$ind)\t - $opt" # Print numbered menu option
+				printf "%b\n" "$ind)\t$opt" # Print numbered menu option
 			fi
 			((ind=ind+1))
 		done
