@@ -87,5 +87,6 @@ declare -a mnuZFSFull=(
 declare -a mnuModulesFull=(
 "Setup - Modules menu#"
 "Install Modules - Local#install_modules_local"
+"Install Modules - Client#install_modules_client"
 "Back#break 2"
 )
