@@ -20,8 +20,8 @@ show_menu()
 				underline "${arrMenuOptions[0]} ($(hostname))" # Print underlined title
     				${arrMenuActions[$ind]}
 			else
-				tabs 3
-				printf "%b\n" "$ind\t$opt" # Print numbered menu option
+				tabs 4
+				printf "%b\n" "$ind)\t - $opt" # Print numbered menu option
 			fi
 			((ind=ind+1))
 		done
