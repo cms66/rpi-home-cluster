@@ -17,7 +17,7 @@ show_menu()
 		for opt in "${arrMenuOptions[@]}"; do
 			if [[ $ind -eq 0 ]]
 			then				
-				underline "${arrMenuOptions[0]}" # Print underlined title
+				underline "${arrMenuOptions[0]} - $(hostname)" # Print underlined title
     				${arrMenuActions[$ind]}
 			else
 				printf "%s\n" "$ind - $opt" # Print numbered menu option
