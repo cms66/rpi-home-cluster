@@ -2,7 +2,7 @@
 
 install_modules_local()
 {
-    apt-get -y install tcl tcl-dev
+    apt-get -y install tcl tcl-dev m4 sphinx autoconf automake autopoint
     git clone https://github.com/envmodules/modules.git
     cd modules
     ./configure --prefix=/usr/local
