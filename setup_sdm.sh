@@ -26,7 +26,7 @@ install_sdm_local()
   	mkdir -p $imgdir/current
   	mkdir -p $imgdir/latest
    	mkdir -p $imgdir/archive
-	chown -R $usrname:$usrname $imgdir
+	chown -R $usrname:$usrname $imgdir/..
     echo "imgdirectory=$imgdir" >> /boot/firmware/custom.conf
 }
 
