@@ -193,7 +193,7 @@ select_drive()
 select_list() # args- 1 = path, 2 = prompt
 {
 	
-	PS3='Select $2: '
+	PS3="Select $2: "
 	select opt in $1/*
 	do
 		if [[ $opt != "" ]]
