@@ -58,7 +58,7 @@ declare -a mnuOpenCVFull=(
 declare -a mnuSDMFull=(
 "Setup - SDM menu#init_sdm"
 "Install - SDM - Local#install_sdm_local"
-"Install - SDM - Server#install_server"
+"Install - SDM - Client#install_sdm_client"
 "Download latest images#download_latest_os_images"
 "Modify image#modify_sdm_image"
 "Burn image#burn_sdm_image"
