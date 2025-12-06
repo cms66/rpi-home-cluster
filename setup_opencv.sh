@@ -40,7 +40,9 @@ install_opencv_local()
 
 install_opencv_client()
 {
-    # TODO check fstab for /usr/local
+    # TODO
+	# - Python import cv2 not working
+	# - check fstab for /usr/local
 	install_opencv_deps
  	ldconfig
     #cp -r $usrpath/share1/setup/python3/cv2 $usrpath/.venv/lib/python3.11/site-packages/
