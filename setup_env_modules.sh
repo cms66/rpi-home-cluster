@@ -8,8 +8,10 @@ install_modules_local()
     ./configure --prefix=/usr/local
     make
     make install
+	ldconfig
     # Modules initialization
     cd $usrpath
+	echo ". /usr/local/init/bash" >> .bashrc
 	rm -rf modules*
     read -p "Environment Modules install done, press enter to continue" input
 }
