@@ -30,6 +30,14 @@ install_sdm_local()
     echo "imgdirectory=$imgdir" >> /boot/firmware/custom.conf
 }
 
+install_sdm_client()
+{
+   	defdir="$defdatadir/current/sdm/images"
+  	read -rp "Path to image directory (press enter for default = $defdir): " userdir
+	imgdir=${userdir:="$defdir"}
+	echo "imgdirectory=$imgdir" >> /boot/firmware/custom.conf
+}
+
 read_sdm_config()
 {
 	if [[ $(command -v sdm) ]]
@@ -53,7 +61,7 @@ Image directory: ${arrSDMconf[imgdirectory]}\n\
 WiFi Country: ${arrSDMconf[wificountry]}\n\
 WiFi SSID: ${arrSDMconf[wifissid]}\n\
 WiFi Password: ${arrSDMconf[wifipassword]}\n"
-read -p "Press enter to contine"
+read -p "Press enter to continue"
 }
 
 edit_sdm_config()
