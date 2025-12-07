@@ -11,6 +11,17 @@ set_default_shell()
 	printf "%s\n" "Default shell set to bash"
 }
 
+create_users()
+{
+	mungeid=985
+	slurmid=984
+	groupadd -r -g $mungeid munge
+	useradd -r -g munge -u $mungeid -d /var/lib/munge -s /sbin/nologin munge
+	groupadd -r -g $slurmid slurm
+	useradd -m -c "SLURM workload manager" -d /var/lib/slurm -u $slurmid -g slurm -s /bin/bash slurm
+	read -p "Users added, press any key to continue" inp
+}
+
 read -p "Username: " usrname
 set_default_shell
 sed -i "s/rootwait/rootwait ipv6.disable=1/g" /boot/firmware/cmdline.txt
