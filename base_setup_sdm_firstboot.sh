@@ -135,3 +135,4 @@ setup_git
 create_venv
 setup_fail2ban
 setup_firewall
+# TODO Reboot option or user source bashrc
