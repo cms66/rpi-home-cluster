@@ -18,13 +18,13 @@ create_users()
 	groupadd -r -g $mungeid munge
 	useradd -r -g munge -u $mungeid -d /var/lib/munge -s /sbin/nologin munge
 	groupadd -r -g $slurmid slurm
-	useradd -m -c "SLURM workload manager" -d /var/lib/slurm -u $slurmid -g slurm -s /bin/bash slurm
+	useradd -r -m -c "SLURM workload manager" -d /var/lib/slurm -u $slurmid -g slurm -s /bin/bash slurm
 	read -p "Users added, press any key to continue" inp
 }
 
 read -p "Username: " usrname
-set_default_shell
 create_users
+set_default_shell
 sed -i "s/rootwait/rootwait ipv6.disable=1/g" /boot/firmware/cmdline.txt
 sed -i 's/#PermitRootLogin\ prohibit-password/PermitRootLogin\ no/g' /etc/ssh/sshd_config
 sed -i "s/#PubkeyAuthentication yes/PubkeyAuthentication yes/g" /etc/ssh/sshd_config
