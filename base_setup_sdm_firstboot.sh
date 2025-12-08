@@ -136,3 +136,9 @@ create_venv
 setup_fail2ban
 setup_firewall
 # TODO Reboot option or user source bashrc
+read -p "Base setup done, reboot (recommended) or continue? (R/C): " userdir
+if [[ ${userdir,} = "r" ]]; then reboot
+else
+	return
+fi
+	
