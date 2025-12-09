@@ -29,7 +29,7 @@ update_system()
 {
 	apt-get -y update
 	apt-get -y full-upgrade
-	apt-get -y install python3-dev gcc g++ libdtovl0 libomp-dev git build-essential cmake pkg-config make nfs-common screen htop stress-ng zip bzip2 fail2ban ufw ntpsec-ntpdate pkgconf openssl zlib python3-setuptools libgpiod-dev mmc-utils smartmontools
+	apt-get -y install python3-dev gcc g++ libdtovl0 libomp-dev git build-essential cmake pkg-config make nfs-common screen htop stress-ng zip bzip2 fail2ban ufw ntpsec-ntpdate pkgconf openssl zlib1g python3-setuptools libgpiod-dev mmc-utils smartmontools
  	# Remove local SDM
 	rm -rf /usr/local/sdm
 	rm -rf /usr/local/bin/sdm
@@ -139,6 +139,6 @@ setup_firewall
 read -p "Base setup done, reboot (recommended) or continue? (R/C): " userdir
 if [[ ${userdir,} = "r" ]]; then reboot
 else
-	return
+	exit
 fi
 	
