@@ -1,4 +1,5 @@
-# Copy contents to /boot/firmware/base_setup_sdm_interactive.sh and sudo run during SDM interactive
+# For images built/modified with SDM (contents copied to image during interactive phase)
+# Copy contents to /boot/firmware/base_setup_sdm_interactive.sh and run during SDM interactive stage (already runs as root)
 
 set_default_shell()
 {
