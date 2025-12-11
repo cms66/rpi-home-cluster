@@ -9,7 +9,7 @@ install_munge_server()
     git clone https://github.com/dun/munge.git
 	cd munge
  	./bootstrap
-  	./configure --prefix=/usr/local --sysconfdir=/usr/local/etc --localstatedir=/var --runstatedir=/run
+  	./configure --prefix=/usr/local --sysconfdir=/etc --localstatedir=/var --runstatedir=/run
    	make
     	make check
 	make install
