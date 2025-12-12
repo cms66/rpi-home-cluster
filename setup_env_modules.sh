@@ -1,6 +1,6 @@
 # Setup Environment Modules
 
-install_modules_local()
+install_modules_server()
 {
     apt-get -y install tcl tcl-dev m4 sphinx autoconf automake autopoint
     git clone https://github.com/envmodules/modules.git
