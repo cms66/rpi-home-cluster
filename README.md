@@ -24,7 +24,7 @@ sudo bash /boot/firmware/base_setup_sdm_firstboot.sh
 - Setup NFS shares
     - System (/usr/local)
     - Data (/data/current)
-- Install shared applications
+- Install applications - Server
     - SDM
     - Environment Modules
     - OpenCV
@@ -35,4 +35,6 @@ sudo bash /boot/firmware/base_setup_sdm_firstboot.sh
 - Setup NFS mounts
     - Head node - System
     - Head node - Data
-- 
+- Install applications - Client
+    - Environment Modules
+    - OpenCV
