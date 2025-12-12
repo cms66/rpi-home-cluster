@@ -222,11 +222,12 @@ create_user_ssh_keys()
 	echo "HostKey $usrpath/.ssh/id_ed25519" >> /etc/ssh/sshd_config
 	service sshd restart # Works
 	systemctl is-active sshd
- 	read -p "Server keys generated for $usrname, press enter to return to menu" input
+ 	read -p "Server keys generated for $usrname, press enter to return to menu" inp
 }
 
 copy_user_ssh_keys()
 {
+	read -p "Remote node: " remnode
 	read -p "TODO run ssh-copy-id $usrname@$remnode as $usrname"
 }
 
