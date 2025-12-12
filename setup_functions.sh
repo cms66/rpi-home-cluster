@@ -228,6 +228,6 @@ create_user_ssh_keys()
 copy_user_ssh_keys()
 {
 	read -p "Remote node: " remnode
-	sudo -i -u $usrname "ssh-copy-id $usrname@$remnode"
+	runuser -l  $usrname -c "ssh-copy-id $usrname@$remnode"
 }
 
