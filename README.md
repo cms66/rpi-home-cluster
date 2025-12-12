@@ -22,5 +22,11 @@ sudo bash /boot/firmware/base_setup_sdm_firstboot.sh
 ## Setup - Phase 2 (Head node)
 - Setup SSH - Create user keys
 - Setup NFS shares
-    - System
-    - Data 
+    - System (/usr/local)
+    - Data (/data/current)
+- Setup SDM
+-  
+
+## Setup - Phase 3 (Client node)
+- Setup SSH - Create user keys
+- 
