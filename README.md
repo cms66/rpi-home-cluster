@@ -20,13 +20,19 @@ sudo bash /boot/firmware/base_setup_sdm_interactive.sh
 sudo bash /boot/firmware/base_setup_sdm_firstboot.sh
 ```
 ## Setup - Phase 2 (Head node)
-- Setup SSH - Create user keys
+- Setup SSH - Create user keys (exit/login to test/apply)
 - Setup NFS shares
     - System (/usr/local)
     - Data (/data/current)
-- Setup SDM
--  
+- Install shared applications
+    - SDM
+    - Environment Modules
+    - OpenCV
+    - 
 
 ## Setup - Phase 3 (Client node)
-- Setup SSH - Create user keys
+- Setup SSH - Create user keys (exit/login to test/apply)
+- Setup NFS mounts
+    - Head node - System
+    - Head node - Data
 - 
