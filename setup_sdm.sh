@@ -12,7 +12,7 @@ init_sdm()
 	fi
 }
 
-install_sdm_local()
+install_sdm_server()
 {
 	apt-get -y install rpiboot
     # Default setup - install to /usr/local/sdm
