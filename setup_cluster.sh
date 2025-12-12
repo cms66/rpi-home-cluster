@@ -3,33 +3,19 @@
 # Slurm
 # OpenMPI
 
-install_munge_server()
+install_munge_local()
 {
-    apt-get -y install autoconf automake libtool
-    git clone https://github.com/dun/munge.git
-	cd munge
- 	./bootstrap
-  	./configure --prefix=/usr/local --sysconfdir=/etc --localstatedir=/var --runstatedir=/run
-   	make
-    	make check
-	make install
- 	# Security
- 	chown munge:munge /usr/local/etc/munge
-  	chmod 0700 /usr/local/etc/munge
- 	chown munge:munge /var/lib/munge
-  	chmod 0700 /var/lib/munge
- 	chown munge:munge /var/log/munge
-  	chmod 0700 /var/log/munge
- 	chown munge:munge /run/munge
-  	chmod 0755 /run/munge
-   	# Run munge at startup
-   	systemctl enable munge.service
-    read -p "munge install done, press enter to continue" input
+    apt-get -y install munge
+    read -p "munge install done, generate key (headnode only) Y/N" inp
+	if [[ ${inp,} = "y" ]]; then
+		sudo -u munge /usr/sbin/mungekey -c -b 1024 -f -v
+		read -p "munge key created, press enter to return to menu" input
+	fi
 	# Create or copy key
     #sudo -u munge /usr/sbin/mungekey --verbose
   	#chown munge:munge /etc/munge/munge.key
     #sudo -u munge /usr/sbin/mungekey --verbose
-    read -p "munge key created, press enter to return to menu" input
+    
 }
 
 install_slurm_deps()
