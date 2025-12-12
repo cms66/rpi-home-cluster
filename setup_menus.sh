@@ -51,14 +51,14 @@ declare -a mnuClusterFull=(
 
 declare -a mnuOpenCVFull=(
 "Setup - OpenCV menu#"
-"Install - Local#install_opencv_local"
+"Install - Server#install_opencv_server"
 "Install - Client#install_opencv_client"
 "Back#break 2"
 )
 
 declare -a mnuSDMFull=(
 "Setup - SDM menu#init_sdm"
-"Install - SDM - Local#install_sdm_local"
+"Install - SDM - Server#install_sdm_server"
 "Install - SDM - Client#install_sdm_client"
 "Download latest images#download_latest_os_images"
 "Modify image#modify_sdm_image"
@@ -87,7 +87,7 @@ declare -a mnuZFSFull=(
 
 declare -a mnuModulesFull=(
 "Setup - Modules menu#"
-"Install Modules - Local#install_modules_local"
+"Install Modules - Server#install_modules_server"
 "Install Modules - Client#install_modules_client"
 "Back#break 2"
 )
