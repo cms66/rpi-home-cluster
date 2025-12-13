@@ -25,18 +25,8 @@ copy_user_ssh_keys()
 setup_munge_server()
 {
 	sudo -u munge /usr/sbin/mungekey -c -b 1024 -f -v
-	sudo -u munge cp /etc/munge/munge.key /usr/local/etc/
-    #read -p "Generate key (headnode only) Y/N" inp
-	#if [[ ${inp,} = "y" ]]; then
-	#	sudo -u munge /usr/sbin/mungekey -c -b 1024 -f -v
-	#	sudo -u munge cp /etc/munge/munge.key /usr/local/etc/
-	#fi
-	read -p "munge server setup done, press enter to return to menu" input
-	# Create or copy key
-    #sudo -u munge /usr/sbin/mungekey --verbose
-  	#chown munge:munge /etc/munge/munge.key
-    #sudo -u munge /usr/sbin/mungekey --verbose
-    
+	cp /etc/munge/munge.key /usr/local/etc/
+	read -p "munge server setup done, press enter to return to menu" input 
 }
 
 setup_munge_client()
