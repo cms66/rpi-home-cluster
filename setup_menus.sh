@@ -40,7 +40,7 @@ declare -a mnuNFSFull=(
 declare -a mnuClusterFull=(
 "Setup - Cluster menu#"
 "Setup - Munge - Server#setup_munge_server"
-"Setup - Munge - Client#setup_munge_key"
+"Setup - Munge - Client#setup_munge_client"
 "Install - Slurm - Server#install_slurm_server"
 "Install - Slurm - Client#install_slurm_client"
 "Install - OpenMPI - Server#install_openmpi_server"
