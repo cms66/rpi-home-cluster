@@ -106,18 +106,9 @@ modify_sdm_image()
 	if [[ ${dirlist} = "latest" ]]; then # Copy to /current for modification and rename
 		imginp=$imgsel
 		read -p "Add identifier to image name: " imgid
-		imgnew="${img//".img"/"-$imgid.img"}"
+		imgnew="${imgsel//".img"/"-$imgid.img"}"
+		read -p "New image: $imgnew" inp
 		
-	#select img in "${arrImg[@]}" "Quit"; do
-  	#	case $img in
-    #		*.img)
-	# 		if [[ ${dirlist} = "latest" ]]; then # Copy to /current for modification and rename
-	##			imginp=$imgdir/$dirlist/$img
-    #  				read -p "Add identifier to image name: " imgid
-    #  				imgnew="${img//".img"/"-$imgid.img"}"
-	#  			if [[  -f $imgdir/current/$imgnew ]]; then # Image exists in /current
-    #  					read -p "File exists, press any key to continue"
-	#   				return
 	#			else
 	#				printf "copying image $imginp to $imgnew\n"
 	#				imgmod=$imgdir/current/$imgnew
