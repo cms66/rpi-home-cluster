@@ -18,7 +18,7 @@ create_user_ssh_keys()
 copy_user_ssh_keys()
 {
 	read -p "Remote node: " remnode
-	runuser -l  $usrname -c "cat $usrpath/.ssh/id_ed25519.pub | ssh $usrname@$remnode \"cat >> ~/.ssh/authorized_keys\""
+	sudo -u $usrname ssh-copy-id -i $usrpath/.ssh/id_ed25519 $usrname@$remnode
 }
 
 install_munge_local()
