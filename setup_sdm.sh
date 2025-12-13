@@ -183,32 +183,8 @@ burn_sdm_image()
 
 explore_sdm_image()
 {
-	# TODO - Select drive or image
-	
 	imgdir=${arrSDMconf[imgdirectory]}
 	# Select image
-	select_list "$imgdir/current" "Image"
- 	#readarray -t arrImg < <(find $imgdir/current -type f | awk -F "/" '{print $NF}')
-  	#printf "Images\n-----\n"
-	#PS3="Select image: "
-	#COLUMNS=1
-	#select img in "${arrImg[@]}" "Quit"
-	#do
-  	#	case $img in
-    #		*.img)
-    # 			imgmod=$imgdir/current/$img
-	#			sdm --explore $imgmod
-    #   			read -p "Modification complete"
-    #  			;;
-    #		"Quit")
-    #  			echo "Quit selected"
-    #  			break
-    #  			;;
-    #		*)
-    #  			echo "Invalid option"
-    #  			;;
-  	#	esac
-	#done
-	#sdm --explore $imgmod
-	#read -p "Img = $, press enter to continue"
+	imgsel=$(select_list "$imgdir/current" "Image")
+	read -p "$imgsel selected - press enter to continue"
 }
