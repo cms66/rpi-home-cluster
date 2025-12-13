@@ -1,7 +1,25 @@
 # Functions for cluster setup
+# SSH
 # Munge
 # Slurm
 # OpenMPI
+
+# SSH
+create_user_ssh_keys()
+{
+	# Create keys for user
+	runuser -l  $usrname -c "ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -P \"\"" # Works including creates .ssh directory
+	echo "HostKey $usrpath/.ssh/id_ed25519" >> /etc/ssh/sshd_config
+	service sshd restart # Works
+	systemctl is-active sshd
+ 	read -p "Server keys generated for $usrname, press enter to return to menu" inp
+}
+
+copy_user_ssh_keys()
+{
+	read -p "Remote node: " remnode
+	runuser -l  $usrname -c "ssh-copy-id $usrname@$remnode"
+}
 
 install_munge_local()
 {
