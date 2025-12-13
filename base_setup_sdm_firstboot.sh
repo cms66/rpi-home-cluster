@@ -1,5 +1,7 @@
 # For images built/modified with SDM (contents copied to image during interactive phase)
 # Run on first boot
+# TODO
+# - Check head/server or client node
 
 # Error handling
 set -e
