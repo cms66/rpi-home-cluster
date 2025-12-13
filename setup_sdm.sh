@@ -1,6 +1,4 @@
 # SDM setup functions
-# TODO - Disable SDM install in image modification
-# TODO - Disable IPv6
 
 init_sdm()
 {
@@ -14,15 +12,13 @@ init_sdm()
 
 install_sdm_server()
 {
-	apt-get -y install rpiboot
+	apt-get -y install rpiboot # For Compute module eMMC drives
     # Default setup - install to /usr/local/sdm
-    # TODO - select install location
-    #instdir="/usr/local/sdm" # Default installation directory (target for custom.conf)
 	curl -L https://raw.githubusercontent.com/gitbls/sdm/master/install-sdm | bash
   	# Create directories for images
    	defdir="$defdatadir/current/sdm/images"
   	read -rp "Path to image directory (press enter for default = $defdir): " userdir
-	imgdir=${userdir:="$defdir"} # TODO
+	imgdir=${userdir:="$defdir"}
   	mkdir -p $imgdir/current
   	mkdir -p $imgdir/latest
    	mkdir -p $imgdir/archive
@@ -104,57 +100,57 @@ modify_sdm_image()
  		return
 	fi
 	# Output image list for selection
-	select_list "$imgdir/$dirlist" "Image"
-	read -p "Image selected test: " inp
-	PS3="Select image: "
-	COLUMNS=1
-	readarray -t arrImg < <(find $imgdir/$dirlist -type f | awk -F "/" '{print $NF}')
-	printf "Images - "$dirlist"\n--------\n"
-	select img in "${arrImg[@]}" "Quit"; do
-  		case $img in
-    		*.img)
-	 		if [[ ${dirlist} = "latest" ]]; then # Copy to /current for modification and rename
-				imginp=$imgdir/$dirlist/$img
-      				read -p "Add identifier to image name: " imgid
-      				imgnew="${img//".img"/"-$imgid.img"}"
-	  			if [[  -f $imgdir/current/$imgnew ]]; then # Image exists in /current
-      					read -p "File exists, press any key to continue"
-	   				return
-				else
-					printf "copying image $imginp to $imgnew\n"
-					imgmod=$imgdir/current/$imgnew
-					curl -o $imgmod FILE://$imginp
-      					chown $usrname:$usrname $imgmod
-	  				chmod 777 $imgmod
-	  				read -p "Copy done, press enter to continue"						
-				fi
-			else
-				imgmod=$imgdir/current/$img
-	  		fi
-     			read -p "Image to modify = $imgmod"
-	  		# Set username/password
-			read -p "Password for $usrname: " usrpass
-			read -p "Use WiFi or Ethernet? (w/e): " usrcon
-   			if [[ ${usrcon,} = "w" ]]; then
-      				read -p "Wifi selected, press enter to continue"
-					sdm --customize --plugin user:"adduser=$usrname|password=$usrpass" --plugin user:"deluser=pi" --plugin L10n:host --plugin disables:piwiz --plugin network:"ifname=wlan0|ctype=wifi|wifi-ssid=${arrSDMconf[wifissid]}|wifi-password=${arrSDMconf[wifipassword]}|wificountry=${arrSDMconf[wificountry]}|noipv6" --extend --expand-root --regen-ssh-host-keys --restart $imgmod
-      			elif [[ ${usrcon,} = "e" ]]; then
-	 			read -p "ethernet selected, press enter to continue"
-     				sdm --customize --plugin user:"adduser=$usrname|password=$usrpass" --plugin user:"deluser=pi" --plugin L10n:host --plugin disables:piwiz --plugin network:"ifname=eth0|noipv6" --extend --expand-root --regen-ssh-host-keys --restart $imgmod
-	 		else
-    				read -p "Invalid option, press enter to continue"
-				return
-    			fi
-    ;;
-    		"Quit")
-	 		break
-      			;;
-    		*)
-      			read -p "Invalid option, press any key to continue"
-	 		break
-      			;;
-  		esac
-	done
+	imgsel=$(select_list "$imgdir/$dirlist" "Image")
+	read -p "Image selected: $imgsel" inp
+	#PS3="Select image: "
+	#COLUMNS=1
+	##readarray -t arrImg < <(find $imgdir/$dirlist -type f | awk -F "/" '{print $NF}')
+	#printf "Images - "$dirlist"\n--------\n"
+	#select img in "${arrImg[@]}" "Quit"; do
+  	#	case $img in
+    #		*.img)
+	# 		if [[ ${dirlist} = "latest" ]]; then # Copy to /current for modification and rename
+	##			imginp=$imgdir/$dirlist/$img
+    #  				read -p "Add identifier to image name: " imgid
+    #  				imgnew="${img//".img"/"-$imgid.img"}"
+	#  			if [[  -f $imgdir/current/$imgnew ]]; then # Image exists in /current
+    #  					read -p "File exists, press any key to continue"
+	#   				return
+	#			else
+	#				printf "copying image $imginp to $imgnew\n"
+	#				imgmod=$imgdir/current/$imgnew
+	#				curl -o $imgmod FILE://$imginp
+    # 					chown $usrname:$usrname $imgmod
+	#  				chmod 777 $imgmod
+	#  				read -p "Copy done, press enter to continue"						
+	#			fi
+	#		else
+	#			imgmod=$imgdir/current/$img
+	#  		fi
+    # 			read -p "Image to mod#ify = $imgmod"
+	#  		# Set username/password
+	#		read -p "Password for $usrname: " usrpass
+	#		read -p "Use WiFi or Ethernet? (w/e): " usrcon
+   	#		if [[ ${usrcon,} = "w" ]]; then
+    #  				read -p "Wifi selected, press enter to continue"
+	#				sdm --customize --plugin user:"adduser=$usrname|password=$usrpass" --plugin user:"deluser=pi" --plugin L10n:host --plugin disables:piwiz --plugin network:"ifname=wlan0|ctype=wifi|wifi-ssid=${arrSDMconf[wifissid]}|wifi-password=${arrSDMconf[wifipassword]}|wificountry=${arrSDMconf[wificountry]}|noipv6" --extend --expand-root --regen-ssh-host-keys --restart $imgmod
+    #  			elif [[ ${usrcon,} = "e" ]]; then
+	# 			read -p "ethernet selected, press enter to continue"
+    # 				sdm --customize --plugin user:"adduser=$usrname|password=$usrpass" --plugin user:"deluser=pi" --plugin L10n:host --plugin disables:piwiz --plugin network:"ifname=eth0|noipv6" --extend --expand-root --regen-ssh-host-keys --restart $imgmod
+	# 		else
+    #				read -p "Invalid option, press enter to continue"
+	#			return
+    #			fi
+    #;;
+    #		"Quit")
+	# 		break
+    #  			;;
+    #		*)
+    #  			read -p "Invalid option, press any key to continue"
+	# 		break
+    #  			;;
+  	#	esac
+	#done
 }
 
 burn_sdm_image()
