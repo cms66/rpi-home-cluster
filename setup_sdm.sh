@@ -108,7 +108,7 @@ modify_sdm_image()
 		read -p "Add identifier to image name: " imgid
 		imgnew="${imgsel//".img"/"-$imgid.img"}"
 		read -p "New image: $imgnew" inp
-		
+	fi
 	#			else
 	#				printf "copying image $imginp to $imgnew\n"
 	#				imgmod=$imgdir/current/$imgnew
