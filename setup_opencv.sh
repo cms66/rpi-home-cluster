@@ -1,4 +1,3 @@
-
 # OpenCV setup functions
 
 install_opencv_deps()
@@ -33,18 +32,14 @@ install_opencv_server()
 		sed -i "s/CONF_SWAPSIZE=2048/CONF_SWAPSIZE=100/g" /etc/dphys-swapfile
 		/etc/init.d/dphys-swapfile restart
 	fi
- 	#chown -R $usrname:$usrname .venv/lib/python3.11/site-packages/cv2
- 	#cp -r .venv/lib/python3.11/site-packages/cv2 /usr/local/lib/python3.13/dist-packages/
 	read -p "OpenCV $(opencv_version) Local install finished, press enter to return to menu" input
 }
 
 install_opencv_client()
 {
     # TODO
-	# - Python import cv2 not working
 	# - check fstab for /usr/local
 	install_opencv_deps
  	ldconfig
-    #cp -r $usrpath/share1/setup/python3/cv2 $usrpath/.venv/lib/python3.11/site-packages/
     read -p "OpenCV $(opencv_version) Client install done, press enter to return to menu" input
 }
