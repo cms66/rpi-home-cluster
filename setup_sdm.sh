@@ -18,7 +18,7 @@ install_sdm_server()
     # Default setup - install to /usr/local/sdm
     # TODO - select install location
     #instdir="/usr/local/sdm" # Default installation directory (target for custom.conf)
-	curl -L https://raw.githubusercontent.com/gitbls/sdm/master/EZsdmInstaller | bash
+	curl -L https://raw.githubusercontent.com/gitbls/sdm/master/install-sdm | bash
   	# Create directories for images
    	defdir="$defdatadir/current/sdm/images"
   	read -rp "Path to image directory (press enter for default = $defdir): " userdir
