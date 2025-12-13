@@ -18,7 +18,8 @@ create_user_ssh_keys()
 copy_user_ssh_keys()
 {
 	read -p "Remote node: " remnode
-	runuser -l  $usrname -c "ssh-copy-id $usrname@$remnode"
+	runuser -l  $usrname -c "ssh-copy-id -i $usrpath/.ssh/id_ed25519 $usrname@$remnode"
+	#ssh-copy-id -i ~/.ssh/mykey user@host
 }
 
 install_munge_local()
