@@ -99,13 +99,15 @@ modify_sdm_image()
  		read -p "Invalid option, press any key to continue"
  		return
 	fi
-	# Output image list for selection
+	# Image list for selection/modification
 	imgsel=$(select_list "$imgdir/$dirlist" "Image")
-	read -p "Image selected: $imgsel" inp
-	#PS3="Select image: "
-	#COLUMNS=1
-	##readarray -t arrImg < <(find $imgdir/$dirlist -type f | awk -F "/" '{print $NF}')
-	#printf "Images - "$dirlist"\n--------\n"
+	read -p "Modify image: $imgsel" inp
+	
+	if [[ ${dirlist} = "latest" ]]; then # Copy to /current for modification and rename
+		imginp=$imgsel
+		read -p "Add identifier to image name: " imgid
+		imgnew="${img//".img"/"-$imgid.img"}"
+		
 	#select img in "${arrImg[@]}" "Quit"; do
   	#	case $img in
     #		*.img)
