@@ -33,6 +33,7 @@ setup_munge_client()
 {
 	cp /usr/local/etc/munge.key /etc/munge/
 	chown munge:munge /etc/munge/munge.key
+	systemctl restart munge.service
 	read -p "munge client setup done, press enter to return to menu" input
 }
 
