@@ -104,6 +104,8 @@ modify_sdm_image()
  		return
 	fi
 	# Output image list for selection
+	select list "$imgdir/$dirlist" "Image"
+	read -p "Image selected test: " inp
 	PS3="Select image: "
 	COLUMNS=1
 	readarray -t arrImg < <(find $imgdir/$dirlist -type f | awk -F "/" '{print $NF}')
