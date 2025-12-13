@@ -95,7 +95,8 @@ setup_firewall()
 	printf "%s\n" "Configuring firewall"
 	# Allow SSH from local subnet only, unless remote access needed
 	read -rp "Allow remote ssh acces (y/n): " inp </dev/tty
-	if [ X$inp = X"y" ] # TODO - not case insensitive
+	#if [ X$inp = X"y" ] # TODO - not case insensitive
+	if [[ ${inp,} = "y" ]]
 	then # Remote
 		yes | sudo ufw allow ssh
 	else # Local
