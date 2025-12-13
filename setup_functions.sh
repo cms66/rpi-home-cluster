@@ -165,35 +165,8 @@ install_server()
 	read -p "TODO check exports + firewall"
 }
 
-select_directory() # Provide 
-{
-	PS3='Select directory: '
-	select dir in $1/*
-	do
-		if [[ $dir != "" ]]
-		then
-			echo "$dir"
-			break
-		fi
-	done
-}
-
-select_drive()
-{
-	PS3='Select drive: '
-	select drv in $1/*
-	do
-		if [[ $drv != "" ]]
-		then
-			echo "$drv"
-			break
-		fi
-	done
-}
-
 select_list() # args- 1 = path, 2 = prompt
-{
-	
+{	
 	PS3="Select $2: "
 	select opt in $1/*
 	do
