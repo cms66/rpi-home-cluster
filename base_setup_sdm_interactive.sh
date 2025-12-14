@@ -14,7 +14,7 @@ set_default_shell()
 
 create_users()
 {
-	mungeid=985
+	mungeid=983
 	slurmid=984
 	groupadd -r -g $mungeid munge
 	useradd -r -g munge -u $mungeid -d /var/lib/munge -s /sbin/nologin munge
