@@ -104,7 +104,7 @@ modify_sdm_image()
 	read -p "Modify image: $imgsel" inp
 	
 	if [[ ${dirlist} = "latest" ]]; then # Copy to /current for modification and rename
-		imginp=$imgsel
+		imginp=$imgdir/latest/$imgsel
 		read -p "Add identifier to image name: " imgid
 		imgnew="${imgsel//".img"/"-$imgid.img"}"
 		read -p "New image: $imgnew" inp
