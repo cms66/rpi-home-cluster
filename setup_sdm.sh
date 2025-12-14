@@ -162,26 +162,5 @@ burn_sdm_image()
 		read -p "Drive selected: " $drvsel
 		read -p "Burn complete - press enter to continue"
 	fi
-	
-	
-	printf "Drives\n------\n"
-			lsblk | cut -f 1 -d " " | sed "s/[^[:alnum:]]//g" # gives sd* mmcblk* nvme*
-   			read -p "Select drive: " inpdrv
-      			drvtarget=$inpdrv
-	 		read -p "Hostname: " inphost
-    			read -p "Burn $imgburn to $inpdrv with hostname $inphost"
-    			sdm --burn /dev/$drvtarget --hostname $inphost --expand-root $imgburn
-       			read -p "Burn complete - press enter to continue"
-				break
-      			;;
-    		"Quit")
-      			read -p "Quit selected - press enter to continue"
-      			break
-      			;;
-    		*)
-      			read -p "Invalid option - press enter to continue"
-      			;;
-  		esac
-	done
 }
 
