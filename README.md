@@ -41,3 +41,5 @@ sudo bash /boot/firmware/base_setup_sdm_firstboot.sh
     - Environment Modules
     - OpenCV
     - Munge
+
+## Setup - Phase 4 (Node/hardware specific)
