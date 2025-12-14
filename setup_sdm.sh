@@ -62,15 +62,13 @@ read -p "Press enter to continue"
 
 edit_sdm_config()
 {
-	read -p "Function not yet available, press enter to contine"
+	read -p "Function not yet available, press enter to continue"
 }
 
 download_latest_os_images()
 {
 	imgdir=${arrSDMconf[imgdirectory]}
-	# Latest images - Latest/download versions not matching - tested 4/10/25
-	#verlatest="2025-10-02"
-	#verdownload="2025-10-01"
+	# Latest images - TODO - check releaseDate/releaseDate is in url
 	verlatest=$(curl -s https://downloads.raspberrypi.org/operating-systems-categories.json | grep "releaseDate" | head -n 1 | cut -d '"' -f 4)
 	verdownload=$verlatest
 	url64lite=https://downloads.raspberrypi.org/raspios_lite_arm64/images/raspios_lite_arm64-$verlatest/$verdownload-raspios-trixie-arm64-lite.img.xz
@@ -136,21 +134,37 @@ modify_sdm_image()
 	fi
 }
 
+explore_sdm_image()
+{
+	imgdir=${arrSDMconf[imgdirectory]}
+	# Latest or current
+	# Select image
+	imgsel=$(select_list "$imgdir/current" "Image" | awk -F "/" '{print $NF}')
+	read -p "$imgsel selected - Continue (Y/N)" inp
+	if [[ ${inp,} = "y" ]]; then
+		imgmod=$imgdir/current/$imgsel
+		sdm --explore $imgmod
+		read -p "Changes applied - press enter to continue"
+	fi
+}
+
 burn_sdm_image()
 {
 	imgdir=${arrSDMconf[imgdirectory]}
 	# Select image
- 	readarray -t arrImg < <(find $imgdir/current -type f | awk -F "/" '{print $NF}')
-  	printf "Images\n-----\n"
-	PS3="Select image: "
-	COLUMNS=1
-	select img in "${arrImg[@]}" "Quit"
-	do
-  		case $img in
-    		*.img)
-     			imgburn=$imgdir/current/$img
-			udevadm trigger
-			printf "Drives\n------\n"
+ 	imgsel=$(select_list "$imgdir/current" "Image" | awk -F "/" '{print $NF}')
+	read -p "$imgsel selected - Continue (Y/N)" inp
+	if [[ ${inp,} = "y" ]]; then
+		imgburn=$imgdir/current/$imgsel
+		udevadm trigger
+		#drvsel=$(select_list "/dev/disk/by-id/" "Drive") # args- 1 = path, 2 = prompt
+		drvsel=$(select_list "${lsblk | cut -f 1 -d " " | sed "s/[^[:alnum:]]//g"}" "Drive")
+		read -p "Drive selected: " $drvsel
+		read -p "Burn complete - press enter to continue"
+	fi
+	
+	
+	printf "Drives\n------\n"
 			lsblk | cut -f 1 -d " " | sed "s/[^[:alnum:]]//g" # gives sd* mmcblk* nvme*
    			read -p "Select drive: " inpdrv
       			drvtarget=$inpdrv
@@ -171,16 +185,3 @@ burn_sdm_image()
 	done
 }
 
-explore_sdm_image()
-{
-	imgdir=${arrSDMconf[imgdirectory]}
-	# Latest or current
-	# Select image
-	imgsel=$(select_list "$imgdir/current" "Image" | awk -F "/" '{print $NF}')
-	read -p "$imgsel selected - Continue (Y/N)" inp
-	if [[ ${inp,} = "y" ]]; then
-		imgmod=$imgdir/current/$imgsel
-		sdm --explore $imgmod
-		read -p "Changes applied - press enter to continue"
-	fi
-}
