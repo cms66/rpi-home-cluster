@@ -28,7 +28,9 @@ sudo bash /boot/firmware/base_setup_sdm_firstboot.sh
     - SDM
     - Environment Modules
     - OpenCV
-    - 
+    - Munge
+    - Slurm
+    - OpenMPI
 
 ## Setup - Phase 3 (Client node)
 - Setup SSH - Create user keys (exit/login to test/apply)
