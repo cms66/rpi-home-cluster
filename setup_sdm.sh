@@ -111,7 +111,7 @@ modify_sdm_image()
 		read -p "New image: $imgnew" inp
 		printf "copying image $imginp to $imgnew\n"
 		imgmod=$imgdir/current/$imgnew
-		curl -o $imgmod FILE://$imginp
+		curl -o $imgnew FILE://$imginp
 		chown $usrname:$usrname $imgmod
 		chmod 777 $imgmod
 		read -p "Image to mod#ify = $imgmod"
