@@ -25,7 +25,7 @@ copy_user_ssh_keys()
 setup_munge_server()
 {
 	sudo -u munge /usr/sbin/mungekey -c -b 1024 -f -v
-	rm -f /usr/local/etc/munge.key
+	#rm -f /usr/local/etc/munge.key
 	cp /etc/munge/munge.key /usr/local/etc/
 	systemctl restart munge.service
 	read -p "munge server setup done, press enter to return to menu" input 
