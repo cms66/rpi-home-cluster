@@ -184,6 +184,7 @@ burn_sdm_image()
 explore_sdm_image()
 {
 	imgdir=${arrSDMconf[imgdirectory]}
+	# Latest or current
 	# Select image
 	imgsel=$(select_list "$imgdir/current" "Image")
 	read -p "$imgsel selected - press enter to continue"
