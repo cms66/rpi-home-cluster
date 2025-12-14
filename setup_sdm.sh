@@ -176,7 +176,7 @@ explore_sdm_image()
 	imgdir=${arrSDMconf[imgdirectory]}
 	# Latest or current
 	# Select image
-	imgsel=$(select_list "$imgdir/current" "Image")
+	imgsel=$(select_list "$imgdir/current" "Image" | awk -F "/" '{print $NF}')
 	read -p "$imgsel selected - Continue (Y/N)" inp
 	if [[ ${inp,} = "y" ]]; then
 		imgmod=$imgdir/current/$imgsel
