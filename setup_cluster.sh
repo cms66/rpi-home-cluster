@@ -25,14 +25,16 @@ copy_user_ssh_keys()
 setup_munge_server()
 {
 	sudo -u munge /usr/sbin/mungekey -c -b 1024 -f -v
-	sudo cp /etc/munge/munge.key /usr/local/etc/
+	rm -f /usr/local/etc/munge.key
+	cp /etc/munge/munge.key /usr/local/etc/
 	read -p "munge server setup done, press enter to return to menu" input 
 }
 
 setup_munge_client()
 {
-	sudo -u munge "cp /usr/local/etc/munge.key /etc/munge/"
-	sudo chown munge:munge /etc/munge/munge.key
+	rm /etc/munge/munge.key
+	cp /usr/local/etc/munge.key /etc/munge/
+	chown munge:munge /etc/munge/munge.key
 	systemctl restart munge.service
 	read -p "munge client setup done, press enter to return to menu" input
 }
