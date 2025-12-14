@@ -177,7 +177,7 @@ explore_sdm_image()
 	# Select image
 	imgsel=$(select_list "$imgdir/current" "Image")
 	read -p "$imgsel selected - Continue (Y/N)" inp
-	if [[ ${inp,} = "y" ]]
+	if [[ ${inp,} = "y" ]]; then
 		imgmod=$imgdir/current/$imgsel
 		sdm --explore $imgmod
 		read -p "Changes applied - press enter to continue"
