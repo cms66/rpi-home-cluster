@@ -108,42 +108,31 @@ modify_sdm_image()
 		read -p "Add identifier to image name: " imgid
 		imgnew="${imgsel//".img"/"-$imgid.img"}"
 		read -p "New image: $imgnew" inp
+		printf "copying image $imginp to $imgnew\n"
+		imgmod=$imgdir/current/$imgnew
+		curl -o $imgmod FILE://$imginp
+		chown $usrname:$usrname $imgmod
+		chmod 777 $imgmod
+		read -p "Image to mod#ify = $imgmod"
+		# Set username/password
+		read -p "Password for $usrname: " usrpass
+		read -p "Use WiFi or Ethernet? (W/E): " usrcon
+		if [[ ${usrcon,} = "w" ]]; then
+			read -p "Wifi selected, press enter to continue"
+			sdm --customize --plugin user:"adduser=$usrname|password=$usrpass" --plugin user:"deluser=pi" --plugin L10n:host --plugin disables:piwiz --plugin network:"ifname=wlan0|ctype=wifi|wifi-ssid=${arrSDMconf[wifissid]}|wifi-password=${arrSDMconf[wifipassword]}|wificountry=${arrSDMconf[wificountry]}|noipv6" --extend --expand-root --regen-ssh-host-keys --restart $imgmod
+		elif [[ ${usrcon,} = "e" ]]; then
+			read -p "ethernet selected, press enter to continue"
+			sdm --customize --plugin user:"adduser=$usrname|password=$usrpass" --plugin user:"deluser=pi" --plugin L10n:host --plugin disables:piwiz --plugin network:"ifname=eth0|noipv6" --extend --expand-root --regen-ssh-host-keys --restart $imgmod
+		else
+			read -p "Invalid option, press enter to continue"
+		fi
+	elif [[ ${dirlist} = "current" ]]; then
+		imgmod=$imgdir/current/$imgsel
+		read -p "Image to mod#ify = $imgmod"
+		sdm --explore $imgmod
+	else
+		read -p "Invalid option, press enter to continue"
 	fi
-	#			else
-	#				printf "copying image $imginp to $imgnew\n"
-	#				imgmod=$imgdir/current/$imgnew
-	#				curl -o $imgmod FILE://$imginp
-    # 					chown $usrname:$usrname $imgmod
-	#  				chmod 777 $imgmod
-	#  				read -p "Copy done, press enter to continue"						
-	#			fi
-	#		else
-	#			imgmod=$imgdir/current/$img
-	#  		fi
-    # 			read -p "Image to mod#ify = $imgmod"
-	#  		# Set username/password
-	#		read -p "Password for $usrname: " usrpass
-	#		read -p "Use WiFi or Ethernet? (w/e): " usrcon
-   	#		if [[ ${usrcon,} = "w" ]]; then
-    #  				read -p "Wifi selected, press enter to continue"
-	#				sdm --customize --plugin user:"adduser=$usrname|password=$usrpass" --plugin user:"deluser=pi" --plugin L10n:host --plugin disables:piwiz --plugin network:"ifname=wlan0|ctype=wifi|wifi-ssid=${arrSDMconf[wifissid]}|wifi-password=${arrSDMconf[wifipassword]}|wificountry=${arrSDMconf[wificountry]}|noipv6" --extend --expand-root --regen-ssh-host-keys --restart $imgmod
-    #  			elif [[ ${usrcon,} = "e" ]]; then
-	# 			read -p "ethernet selected, press enter to continue"
-    # 				sdm --customize --plugin user:"adduser=$usrname|password=$usrpass" --plugin user:"deluser=pi" --plugin L10n:host --plugin disables:piwiz --plugin network:"ifname=eth0|noipv6" --extend --expand-root --regen-ssh-host-keys --restart $imgmod
-	# 		else
-    #				read -p "Invalid option, press enter to continue"
-	#			return
-    #			fi
-    #;;
-    #		"Quit")
-	# 		break
-    #  			;;
-    #		*)
-    #  			read -p "Invalid option, press any key to continue"
-	# 		break
-    #  			;;
-  	#	esac
-	#done
 }
 
 burn_sdm_image()
@@ -187,5 +176,10 @@ explore_sdm_image()
 	# Latest or current
 	# Select image
 	imgsel=$(select_list "$imgdir/current" "Image")
-	read -p "$imgsel selected - press enter to continue"
+	read -p "$imgsel selected - Continue (Y/N)" inp
+	if [[ ${inp,} = "y" ]]
+		imgmod=$imgdir/current/$imgsel
+		sdm --explore $imgmod
+		read -p "Changes applied - press enter to continue"
+	fi
 }
