@@ -37,6 +37,7 @@ setup_munge_client()
 	read -p "munge client setup done, press enter to return to menu" input
 }
 
+# Slurm
 install_slurm_deps()
 {
 	apt-get -y install libev-libevent-dev libpam-dev libdbus-1-dev libmariadb-dev
