@@ -166,7 +166,7 @@ burn_sdm_image()
 			if [[ ${inp,} = "y" ]]; then
 				# burn
 				sdm --burn /dev/$drvsel --hostname $inphost --expand-root $imgburn
-				read -p "Burn complete - press enter to continue"
+				read -p "Burn $imgburn to $drvsel with hostname $inphost complete - press enter to continue"
 			fi
 		fi
 	fi
