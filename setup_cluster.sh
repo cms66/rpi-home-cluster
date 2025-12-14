@@ -31,7 +31,7 @@ setup_munge_server()
 
 setup_munge_client()
 {
-	sudo cp /usr/local/etc/munge.key /etc/munge/
+	sudo -u munge "cp /usr/local/etc/munge.key /etc/munge/"
 	sudo chown munge:munge /etc/munge/munge.key
 	systemctl restart munge.service
 	read -p "munge client setup done, press enter to return to menu" input
