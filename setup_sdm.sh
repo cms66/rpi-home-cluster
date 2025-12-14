@@ -1,4 +1,5 @@
 # SDM setup functions
+# TODO use rpiboot for CM eMMC drives
 
 init_sdm()
 {
