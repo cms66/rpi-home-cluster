@@ -33,7 +33,7 @@ setup_munge_server()
 
 setup_munge_client()
 {
-	rm /etc/munge/munge.key
+	sudo rm /etc/munge/munge.key
 	cp /usr/local/etc/munge.key /etc/munge/
 	chown munge:munge /etc/munge/munge.key
 	systemctl restart munge.service
