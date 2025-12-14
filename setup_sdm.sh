@@ -158,7 +158,7 @@ burn_sdm_image()
 		imgburn=$imgdir/current/$imgsel
 		udevadm trigger
 		#drvsel=$(select_list "/dev/disk/by-id/" "Drive") # args- 1 = path, 2 = prompt
-		drvsel=$(select_list "${lsblk | cut -f 1 -d " " | sed "s/[^[:alnum:]]//g"}" "Drive")
+		drvsel=$(select_list "$(lsblk | cut -f 1 -d " " | sed "s/[^[:alnum:]]//g")" "Drive")
 		read -p "Drive selected: " $drvsel
 		read -p "Burn complete - press enter to continue"
 	fi
