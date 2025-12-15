@@ -55,7 +55,7 @@ install_slurm_deps()
 	tar -xvf pmix.tar.gz
 	cd pmix-5.0.9
 	./configure --prefix=/usr/local --with-hwloc=/usr/local
-	make
+	make -j4
 	make all install
 	ldconfig
 	read -p "Slurm dependencies done"	
@@ -63,6 +63,13 @@ install_slurm_deps()
 
 install_slurm_server()
 {
-	install_slurm_deps
+	#install_slurm_deps
+	wget -O slurm.tar.bz https://download.schedmd.com/slurm/slurm-25.11.0.tar.bz2
+	tar -xvf slurm.tar.bz
+	cd slurm-25.11.0
+	./configure --prefix=/usr/local --with-hwloc=/usr/local --with-pmix --with-munge=/usr --enable-pam
+	make -j4
+	make all install
+	ldconfig
 	read -p "Slurm server install done"
 }
