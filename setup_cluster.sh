@@ -66,7 +66,7 @@ install_pmix()
 
 install_slurm_deps()
 {
-	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libpam-dev libdbus-1-dev libmariadb-dev mariadb-server	
+	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libpam-dev libdbus-1-dev	
 }
 
 install_slurm_server()
@@ -78,21 +78,21 @@ install_slurm_server()
 	tar -xvf slurm.tar.bz
 	cd slurm-25.11.0
 	./configure --prefix=/usr/local --sysconfdir=/etc --with-hwloc=/usr/local --with-pmix=/usr/local --with-munge=/usr --enable-pam
-	make -j4
-	make contrib
-	make all install
-	ldconfig
-	touch /etc/slurm.conf
-	touch /var/log/slurm.log 
-	touch /var/log/slurmd.log	
+	#make -j4
+	#make contrib
+	#make all install
+	#ldconfig
+	#touch /etc/slurm.conf
+	#touch /var/log/slurm.log 
+	#touch /var/log/slurmd.log	
 	#on headnode:
-	mkdir /var/spool/slurmctld 
-	chown slurm:slurm /var/spool/slurmctld 
-	chmod 755 /var/spool/slurmctld 
-	touch /var/log/slurmctld.log
-	touch /var/log/slurm_jobacct.log
+	#mkdir /var/spool/slurmctld 
+	#chown slurm:slurm /var/spool/slurmctld 
+	#chmod 755 /var/spool/slurmctld 
+	#touch /var/log/slurmctld.log
+	#touch /var/log/slurm_jobacct.log
 	# on compute node
-	mkdir /var/spool/slurmd 
-	chown slurm:slurm /var/spool/slurmd	
+	#mkdir /var/spool/slurmd 
+	#chown slurm:slurm /var/spool/slurmd	
 	read -p "Slurm server install done"
 }
