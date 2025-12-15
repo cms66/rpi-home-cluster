@@ -43,20 +43,26 @@ setup_munge_client()
 # Slurm
 install_slurm_deps()
 {
-	apt-get -y install libev-libevent-dev libpam-dev libdbus-1-dev libmariadb-dev
-	wget https://download.open-mpi.org/release/hwloc/v2.11/hwloc-2.11.2.tar.gz
-	tar -xvf hwloc-2.11.2.tar.gz
-	cd hwloc-2.11.2
+	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libpam-dev libdbus-1-dev libmariadb-dev
+	wget -O hwloc.tar.gz https://download.open-mpi.org/release/hwloc/v2.12/hwloc-2.12.2.tar.gz
+	tar -xvf hwloc.tar.gz
+	cd hwloc-2.12.2
 	./configure --prefix=/usr/local
 	make
 	make all install
 	ldconfig
-	wget https://github.com/openpmix/openpmix/releases/download/v5.0.5/pmix-5.0.5.tar.bz2
-	tar -xvf pmix-5.0.5.tar.bz2
-	cd pmix-5.0.5
+	wget -O pmix.tar.gz https://github.com/openpmix/openpmix/releases/download/v5.0.9/pmix-5.0.9.tar.gz
+	tar -xvf pmix.tar.gz
+	cd pmix-5.0.9
 	./configure --prefix=/usr/local --with-hwloc=/usr/local
 	make
 	make all install
 	ldconfig
 	read -p "Slurm dependencies done"	
+}
+
+install_slurm_server()
+{
+	install_slurm_deps
+	read -p "Slurm server install done"
 }
