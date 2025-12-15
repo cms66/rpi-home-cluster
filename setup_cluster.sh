@@ -41,16 +41,19 @@ setup_munge_client()
 }
 
 # Slurm
-install_slurm_deps()
+install_hwloc()
 {
-	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libpam-dev libdbus-1-dev libmariadb-dev
 	wget -O hwloc.tar.gz https://download.open-mpi.org/release/hwloc/v2.12/hwloc-2.12.2.tar.gz
 	tar -xvf hwloc.tar.gz
 	cd hwloc-2.12.2
 	./configure --prefix=/usr/local
-	make
+	make -j4
 	make all install
 	ldconfig
+}
+
+install_pmix()
+{
 	wget -O pmix.tar.gz https://github.com/openpmix/openpmix/releases/download/v5.0.9/pmix-5.0.9.tar.gz
 	tar -xvf pmix.tar.gz
 	cd pmix-5.0.9
@@ -58,18 +61,38 @@ install_slurm_deps()
 	make -j4
 	make all install
 	ldconfig
-	read -p "Slurm dependencies done"	
+	read -p "Slurm dependencies done"
+}
+
+install_slurm_deps()
+{
+	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libpam-dev libdbus-1-dev libmariadb-dev mariadb-server	
 }
 
 install_slurm_server()
 {
-	#install_slurm_deps
+	install_slurm_deps
+	install_hwloc
+	install_pmix
 	wget -O slurm.tar.bz https://download.schedmd.com/slurm/slurm-25.11.0.tar.bz2
 	tar -xvf slurm.tar.bz
 	cd slurm-25.11.0
-	./configure --prefix=/usr/local --with-hwloc=/usr/local --with-pmix --with-munge=/usr --enable-pam
+	./configure --prefix=/usr/local --sysconfdir=/etc --with-hwloc=/usr/local --with-pmix=/usr/local --with-munge=/usr --enable-pam
 	make -j4
+	make contrib
 	make all install
 	ldconfig
+	touch /etc/slurm.conf
+	touch /var/log/slurm.log 
+	touch /var/log/slurmd.log	
+	#on headnode:
+	mkdir /var/spool/slurmctld 
+	chown slurm:slurm /var/spool/slurmctld 
+	chmod 755 /var/spool/slurmctld 
+	touch /var/log/slurmctld.log
+	touch /var/log/slurm_jobacct.log
+	# on compute node
+	mkdir /var/spool/slurmd 
+	chown slurm:slurm /var/spool/slurmd	
 	read -p "Slurm server install done"
 }
