@@ -66,7 +66,7 @@ install_pmix()
 
 install_slurm_deps()
 {
-	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libpam-dev libdbus-1-dev libcurl-dev libcurl4-openssl-dev	
+	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libpam-dev libdbus-1-dev libcurl4-openssl-dev	
 }
 
 install_slurm_server()
