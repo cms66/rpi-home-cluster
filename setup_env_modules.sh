@@ -20,4 +20,5 @@ install_modules_client()
 {
     apt-get -y install tcl
 	echo ". /usr/local/init/bash" >> .bashrc
+	read -p "Environment Modules setup done, press enter to continue" input
 }
