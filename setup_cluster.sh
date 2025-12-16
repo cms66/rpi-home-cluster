@@ -108,6 +108,7 @@ install_slurm_server()
 		touch /etc/default/slurmd
 		cp $usrpath/.pisetup/$repo/slurmd.service /lib/systemd/system/
 		systemctl enable slurmd
+		ldconfig
 	fi
 	
 	# All nodes
