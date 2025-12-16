@@ -69,11 +69,10 @@ install_slurm_deps()
 	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libpam-dev libdbus-1-dev libcurl4-openssl-dev	
 }
 
-install_slurm_server()
+build_slurm()
 {
-	install_slurm_deps
-	#install_hwloc
-	#install_pmix
+	install_hwloc
+	install_pmix
 	wget -O slurm.tar.bz https://download.schedmd.com/slurm/slurm-25.11.0.tar.bz2
 	tar -xvf slurm.tar.bz
 	cd slurm-25.11.0
@@ -82,26 +81,36 @@ install_slurm_server()
 	make contrib
 	make all install
 	ldconfig
-	cp $usrpath/.pisetup/$repo/slurm.conf /etc/
-	chown slurm:slurm /etc/slurm.conf
-	chmod 600 /etc/slurm.conf
-	touch /var/log/slurm.log
+	printf "Slurm install done\n"
+}
+
+install_slurm_server()
+{
+	install_slurm_deps
+		
+	# Headnode
+	read -p "Setup as Head node (Y/N)" inp
+	if [[ ${inp,} = "y" ]]; then
+		build_slurm
+		mkdir /var/spool/slurmctld  
+		touch /var/log/slurmctld.log
+		touch /var/log/slurm_jobacct.log
+		touch /etc/default/slurmctld
+		cp $usrpath/.pisetup/$repo/slurmctld.service /lib/systemd/system/
+		systemctl enable slurmctld
+	fi
 	
-	#on headnode:
-	mkdir /var/spool/slurmctld  
-	touch /var/log/slurmctld.log
-	touch /var/log/slurm_jobacct.log
-	touch /etc/default/slurmctld
-	cp $usrpath/.pisetup/$repo/slurmctld.service /lib/systemd/system/
-	systemctl enable slurmctld
+	# Compute node
+	read -p "Setup as Compute node (Y/N)" inp
+	if [[ ${inp,} = "y" ]]; then
+		mkdir /var/spool/slurmd
+		touch /var/log/slurmd.log
+		touch /etc/default/slurmd
+		cp $usrpath/.pisetup/$repo/slurmd.service /lib/systemd/system/
+		systemctl enable slurmd
+	fi
 	
-	# on compute node
-	mkdir /var/spool/slurmd
-	touch /var/log/slurmd.log
-	touch /etc/default/slurmd
-	cp $usrpath/.pisetup/$repo/slurmd.service /lib/systemd/system/
-	systemctl enable slurmd
-	
+	# All nodes
 	chown slurm:slurm /var/log/slurm*
 	chown slurm:slurm /var/spool/slurm*
 	chmod 755 /var/spool/slurm*
