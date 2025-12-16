@@ -120,7 +120,7 @@ install_slurm_server()
 	read -p "Slurm server base install done"
 }
 
-install_opnmpi_server()
+install_openmpi_server()
 {
 	wget -O openmpi.tar.gz https://download.open-mpi.org/release/open-mpi/v5.0/openmpi-5.0.9.tar.gz
 	tar -xzf openmpi*.tar.gz
