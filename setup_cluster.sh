@@ -112,6 +112,8 @@ install_slurm_server()
 	fi
 	
 	# All nodes
+	cp $usrpath/.pisetup/$repo/slurm.conf /etc
+	chown slurm:slurm /etc/slurm.conf
 	chown slurm:slurm /var/log/slurm*
 	chown slurm:slurm /var/spool/slurm*
 	chmod 755 /var/spool/slurm*
