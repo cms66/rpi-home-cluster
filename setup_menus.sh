@@ -44,7 +44,6 @@ declare -a mnuClusterFull=(
 "Install - Slurm - Server#install_slurm_server"
 "Install - Slurm - Client#install_slurm_client"
 "Install - OpenMPI - Server#install_openmpi_server"
-"Install - OpenMPI - Client#install_openmpi_client"
 "Back#break 2"
 )
 
