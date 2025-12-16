@@ -66,33 +66,44 @@ install_pmix()
 
 install_slurm_deps()
 {
-	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libpam-dev libdbus-1-dev	
+	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libpam-dev libdbus-1-dev libcurl-dev libcurl4-openssl-dev	
 }
 
 install_slurm_server()
 {
 	install_slurm_deps
-	install_hwloc
-	install_pmix
-	#wget -O slurm.tar.bz https://download.schedmd.com/slurm/slurm-25.11.0.tar.bz2
-	#tar -xvf slurm.tar.bz
-	#cd slurm-25.11.0
-	#./configure --prefix=/usr/local --sysconfdir=/etc --with-hwloc=/usr/local --with-pmix=/usr/local --with-munge=/usr --enable-pam
-	#make -j4
-	#make contrib
-	#make all install
-	#ldconfig
-	#touch /etc/slurm.conf
-	#touch /var/log/slurm.log 
-	#touch /var/log/slurmd.log	
+	#install_hwloc
+	#install_pmix
+	wget -O slurm.tar.bz https://download.schedmd.com/slurm/slurm-25.11.0.tar.bz2
+	tar -xvf slurm.tar.bz
+	cd slurm-25.11.0
+	./configure --prefix=/usr/local --sysconfdir=/etc --with-hwloc=/usr/local --with-pmix=/usr/local --with-munge=/usr --enable-pam
+	make -j4
+	make contrib
+	make all install
+	ldconfig
+	cp $usrpath/.pisetup/$repo/slurm.conf /etc/
+	chown slurm:slurm /etc/slurm.conf
+	chmod 600 /etc/slurm.conf
+	touch /var/log/slurm.log
+	
 	#on headnode:
-	#mkdir /var/spool/slurmctld 
-	#chown slurm:slurm /var/spool/slurmctld 
-	#chmod 755 /var/spool/slurmctld 
-	#touch /var/log/slurmctld.log
-	#touch /var/log/slurm_jobacct.log
+	mkdir /var/spool/slurmctld  
+	touch /var/log/slurmctld.log
+	touch /var/log/slurm_jobacct.log
+	touch /etc/default/slurmctld
+	cp $usrpath/.pisetup/$repo/slurmctld.service /lib/systemd/system/
+	systemctl enable slurmctld
+	
 	# on compute node
-	#mkdir /var/spool/slurmd 
-	#chown slurm:slurm /var/spool/slurmd
+	mkdir /var/spool/slurmd
+	touch /var/log/slurmd.log
+	touch /etc/default/slurmd
+	cp $usrpath/.pisetup/$repo/slurmd.service /lib/systemd/system/
+	systemctl enable slurmd
+	
+	chown slurm:slurm /var/log/slurm*
+	chown slurm:slurm /var/spool/slurm*
+	chmod 755 /var/spool/slurm*
 	read -p "Slurm server base install done"
 }
