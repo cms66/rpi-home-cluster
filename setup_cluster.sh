@@ -84,14 +84,10 @@ build_slurm()
 	printf "Slurm install done\n"
 }
 
-install_slurm_server()
+setup_slurm_control()
 {
-	install_slurm_deps
-		
-	# Headnode
 	read -p "Setup as Head node (Y/N)" inp
 	if [[ ${inp,} = "y" ]]; then
-		build_slurm
 		mkdir /var/spool/slurmctld  
 		touch /var/log/slurmctld.log
 		touch /var/log/slurm_jobacct.log
@@ -99,8 +95,10 @@ install_slurm_server()
 		cp $usrpath/.pisetup/$repo/slurmctld.service /lib/systemd/system/
 		systemctl enable slurmctld
 	fi
-	
-	# Compute node
+}
+
+setup_slurm_compute()
+{
 	read -p "Setup as Compute node (Y/N)" inp
 	if [[ ${inp,} = "y" ]]; then
 		mkdir /var/spool/slurmd
@@ -108,16 +106,37 @@ install_slurm_server()
 		touch /etc/default/slurmd
 		cp $usrpath/.pisetup/$repo/slurmd.service /lib/systemd/system/
 		systemctl enable slurmd
-		ldconfig
 	fi
-	
-	# All nodes
+}
+
+setup_slurm_all()
+{
 	cp $usrpath/.pisetup/$repo/slurm.conf /etc
 	chown slurm:slurm /etc/slurm.conf
 	chown slurm:slurm /var/log/slurm*
 	chown slurm:slurm /var/spool/slurm*
 	chmod 755 /var/spool/slurm*
 	read -p "Slurm server base install done"
+}
+
+install_slurm_server()
+{
+	install_slurm_deps
+	build_slurm
+	setup_slurm_control
+	setup_slurm_compute
+	setup_slurm_all
+	read -p "Slurm server install done"
+}
+
+install_slurm_client()
+{
+	install_slurm_deps
+	setup_slurm_control
+	setup_slurm_compute
+	setup_slurm_all
+	read -p "Slurm client install done"
+	ldconfig
 }
 
 install_openmpi_server()
