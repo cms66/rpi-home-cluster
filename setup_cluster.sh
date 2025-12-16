@@ -119,3 +119,18 @@ install_slurm_server()
 	chmod 755 /var/spool/slurm*
 	read -p "Slurm server base install done"
 }
+
+install_opnmpi_server()
+{
+	wget -O openmpi.tar.gz https://download.open-mpi.org/release/open-mpi/v5.0/openmpi-5.0.9.tar.gz
+	tar -xzf openmpi*.tar.gz
+	rm -f openmpi*.tar.gz
+	mv openmpi* openmpi
+	cd openmpi
+	./configure --prefix=/usr/local
+	make
+	make install
+	ldconfig
+	mpirun --version
+	read -p "OpenMPI server install done"
+}
