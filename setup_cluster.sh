@@ -145,16 +145,23 @@ update_slurm_conf()
 	rm -f /etc/slurm.conf
 	cp /home/$usrname/.pisetup/$gitrepo/slurm.conf /etc/
 	chown slurm:slurm /etc/slurm.conf
-	systemctl restart slurmd
+	printf "Restart slurmd\n"
+	response="$(systemctl restart slurmd 2>&1)"
+	if [[ $? -eq 0 ]]; then
+    	read -p "Success: $response"
+	else
+    	read -p "Error: $response"
+	fi
+	printf "Restart slurmctldd\n"
 	response="$(systemctl restart slurmctld 2>&1)"
 	if [[ $? -eq 0 ]]; then
     	read -p "Success: $response"
 	else
     	read -p "Error: $response"
 	fi
-	#systemctl restart slurmctld
 	read -p "Slurm config update done"
 }
+
 install_openmpi_server()
 {
 	wget -O openmpi.tar.gz https://download.open-mpi.org/release/open-mpi/v5.0/openmpi-5.0.9.tar.gz
