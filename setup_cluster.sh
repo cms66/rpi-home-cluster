@@ -152,7 +152,7 @@ update_slurm_conf()
 	else
     	read -p "Error: $response"
 	fi
-	printf "Restart slurmctldd\n"
+	printf "Restart slurmctld\n"
 	response="$(systemctl restart slurmctld 2>&1)"
 	if [[ $? -eq 0 ]]; then
     	read -p "Success: $response"
