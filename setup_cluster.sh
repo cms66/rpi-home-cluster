@@ -142,7 +142,7 @@ install_slurm_client()
 update_slurm_conf()
 {
 	git_pull_setup # Get latest conf file
-	rm-f /etc/slurm.conf
+	rm -f /etc/slurm.conf
 	cp /home/$usrname/.pisetup/$gitrepo/slurm.conf /etc/
 	chown slurm:slurm /etc/slurm.conf
 	systemctl restart slurmd
