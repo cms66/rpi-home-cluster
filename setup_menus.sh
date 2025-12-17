@@ -20,11 +20,11 @@ declare -a mnuMainFull=(
 
 declare -a mnuHardwareFull=(
 "Setup - Hardware menu#"
+"PCIe#setup_pcie"
 "Camera - CSI#setup_camera_csi"
 "Camera - USB#setup_camera_usb"
 "I2C#setup_i2c"
 "GPS#setup_gps"
-"PCIe#setup_pcie"
 "Hailo-8#setup_hailo"
 "Back#break 2"
 )
