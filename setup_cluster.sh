@@ -148,9 +148,9 @@ update_slurm_conf()
 	systemctl restart slurmd
 	response="$(systemctl restart slurmctld 2>&1)"
 	if [[ $? -eq 0 ]]; then
-    	echo "Success: $response"
+    	read -p "Success: $response"
 	else
-    	echo "Error: $response"
+    	read -p "Error: $response"
 	fi
 	#systemctl restart slurmctld
 	read -p "Slurm config update done"
