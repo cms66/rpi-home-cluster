@@ -24,3 +24,23 @@ setup_camera_csi()
     udevadm control --reload-rules && udevadm trigger
 	read -p "Camera setup done, press enter to continue"
 }
+
+setup_camera_usb()
+{
+	read -p "Function not yet available, press enter to continue"
+}
+
+setup_i2c()
+{
+	read -p "Function not yet available, press enter to continue"
+}
+
+setup_gps()
+{
+	read -p "Function not yet available, press enter to continue"
+}
+
+setup_hailo()
+{
+	read -p "Function not yet available, press enter to continue"
+}
