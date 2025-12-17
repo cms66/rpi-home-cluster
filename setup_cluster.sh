@@ -139,6 +139,16 @@ install_slurm_client()
 	ldconfig
 }
 
+update_slurm_conf()
+{
+	git_pull_setup # Get latest conf file
+	rm-f /etc/slurm.conf
+	cp /home/$usrname/.pisetup/$gitrepo/slurm.conf /etc/
+	chown slurm:slurm /etc/slurm.conf
+	systemctl restart slurmd
+	systemctl enable slurmctld
+	read -p "Slurm config update done"
+}
 install_openmpi_server()
 {
 	wget -O openmpi.tar.gz https://download.open-mpi.org/release/open-mpi/v5.0/openmpi-5.0.9.tar.gz
