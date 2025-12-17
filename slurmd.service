@@ -2,6 +2,7 @@
 Description=Slurm node daemon
 After=network.target munge.service
 ConditionPathExists=/etc/slurm.conf
+RequiresMountsFor=/usr/local/sdm
 Documentation=man:slurmd(8)
 
 [Service]
