@@ -82,7 +82,9 @@ git_pull_setup()
   	git pull $giturl
 	update_source
 	cd $OLDPWD
-	read -p "Finished setup update, press enter to return to menu"
+	if [[ $1 != "q" ]]; then
+		read -p "Finished setup update, press enter to return to menu"
+	fi
 }
 
 # Update system
