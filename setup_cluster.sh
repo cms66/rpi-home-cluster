@@ -146,7 +146,13 @@ update_slurm_conf()
 	cp /home/$usrname/.pisetup/$gitrepo/slurm.conf /etc/
 	chown slurm:slurm /etc/slurm.conf
 	systemctl restart slurmd
-	systemctl enable slurmctld
+	response="$(systemctl restart slurmctld 2>&1)"
+	if [[ $? -eq 0 ]]; then
+    	echo "Success: $response"
+	else
+    	echo "Error: $response"
+	fi
+	#systemctl restart slurmctld
 	read -p "Slurm config update done"
 }
 install_openmpi_server()
