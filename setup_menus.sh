@@ -43,7 +43,7 @@ declare -a mnuClusterFull=(
 "Setup - Munge - Client#setup_munge_client"
 "Install - Slurm - Server#install_slurm_server"
 "Install - Slurm - Client#install_slurm_client"
-"Update - Slurm - Config#update_slurm_config"
+"Update - Slurm - Config#update_slurm_conf"
 "Install - OpenMPI - Server#install_openmpi_server"
 "Back#break 2"
 )
