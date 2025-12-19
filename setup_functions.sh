@@ -183,10 +183,9 @@ update_source()
 check_desktop()
 {
 	dskopts=$(update-alternatives --list x-window-manager | grep error)
-	
-	if [[ $dskopts = 0 ]]; then # Desktop
-		return 0
+	if [[ $? = 0 ]]; then # Desktop
+		echo "$dskopts"
 	else
-		return 1
+		echo "$dskopts"
 	fi
 }
