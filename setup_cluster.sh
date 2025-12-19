@@ -151,6 +151,7 @@ update_slurm_conf()
     	read -p "Success: $response"
 	else
     	read -p "Error: $response"
+		exit
 	fi
 	printf "Restart slurmctld\n"
 	response="$(systemctl restart slurmctld 2>&1)"
@@ -158,6 +159,7 @@ update_slurm_conf()
     	read -p "Success: $response"
 	else
     	read -p "Error: $response"
+		exit
 	fi
 	read -p "Slurm config update done"
 }
