@@ -184,9 +184,9 @@ check_desktop()
 {
 	dskopts=$(update-alternatives --list x-window-manager | grep error)
 	
-	if [[ $dskopts != "" ]]; then
-		echo "None"
+	if [[ $dskopts = "" ]]; then # Desktop available
+		return 0
 	else
-		echo "$dskopts"
+		return 1
 	fi
 }
