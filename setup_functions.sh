@@ -15,8 +15,7 @@ show_menu()
 		clear
 		ind=0
 		for opt in "${arrMenuOptions[@]}"; do
-			if [[ $ind -eq 0 ]]
-			then				
+			if [[ $ind -eq 0 ]]; then				
 				underline "${arrMenuOptions[0]} ($(hostname))" # Print underlined title
     				${arrMenuActions[$ind]}
 			else
@@ -27,16 +26,13 @@ show_menu()
 		done
 		read -p "Select option: " inp
 		# Process input
-		if [[ ${#inp} -eq 0 ]]
-		then # user pressed enter or space
+		if [[ ${#inp} -eq 0 ]]; then # user pressed enter or space
 			read -p "No option selected, press enter to continue"
 		else
-  			if [[ ${inp,} = "q" ]] || [[ ${inp,} = "b" ]] # Q/q or B/b selected - last menu item
-     			then
+  			if [[ ${inp,} = "q" ]] || [[ ${inp,} = "b" ]]; then # Q/q or B/b selected - last menu item
 				break 2
 			else
-				if [[ "$inp" =~ ^[0-9]+$ ]] && [[ "$inp" -ge 1 ]] && [[ "$inp" -lt ${#arrMenuOptions[@]} ]]
-				then # integer in menu range
+				if [[ "$inp" =~ ^[0-9]+$ ]] && [[ "$inp" -ge 1 ]] && [[ "$inp" -lt ${#arrMenuOptions[@]} ]]; then # integer in menu range
 					${arrMenuActions[$inp]}
 				else
 					read -p "Invalid option $inp, press enter to continue"
@@ -98,10 +94,8 @@ update_system()
 
 check_package_status() # Takes package name and install (if needed) as arguments
 {
-	if [[ "$(dpkg -l | grep $1 | cut --fields 1 -d " ")" = "" ]] # Not installed
-	then
-		if [[ $2 -eq "y" ]] # Do install
-		then
+	if [[ "$(dpkg -l | grep $1 | cut --fields 1 -d " ")" = "" ]]; then # Not installed
+		if [[ $2 -eq "y" ]]; then # Do install
   			printf "%s\n" "Installing $1"
 			apt-get install -y -q $1
    			read -p "$1 install done, press enter to continue"
@@ -117,14 +111,11 @@ get_subnet_cidr()
 {
 	wired="$(nmcli -t connection show --active | grep ethernet | cut -f 4 -d ":")"
 	wifi="$(nmcli -t connection show --active | grep wireless | cut -f 4 -d ":")"
- 	if [[ $wifi ]] && [[ $wired ]] # Multiple connections
-	then
+ 	if [[ $wifi ]] && [[ $wired ]]; then # Multiple connections
 		read -p "Use ethernet or wifi for setup? (e/w): " inp
-		if [[ ${inp,} = "e" ]]
-		then
+		if [[ ${inp,} = "e" ]]; then
 			dev=$wired
-		elif [[ ${inp,} = "w" ]]
-		then
+		elif [[ ${inp,} = "w" ]]; then
 			dev=$wifi
 		else
 			printf "invalid option"
@@ -172,8 +163,7 @@ select_list() # args- 1 = path, 2 = prompt
 	PS3="Select $2: "
 	select opt in $1/*
 	do
-		if [[ $opt != "" ]]
-		then
+		if [[ $opt != "" ]]; then
 			echo "$opt"
 			break
 		fi
@@ -189,4 +179,10 @@ update_source()
 	done
 }
 
-
+check_desktop()
+{
+	dskopts=$(update-alternatives --list x-window-manager | grep error)
+	
+	if [[ $opt != "" ]]; then
+	fi
+}
