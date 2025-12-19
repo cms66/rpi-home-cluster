@@ -130,8 +130,8 @@ get_subnet_cidr()
 	printf "Device = $dev | localnet = $localnet\n"
 }
 
-#setup_hosts
-#get_subnet_cidr
+setup_hosts
+get_subnet_cidr
 update_system
 setup_nfs_client
 setup_git
