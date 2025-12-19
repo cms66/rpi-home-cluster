@@ -64,6 +64,7 @@ show_system_summary()
   	printf "\nNetwork:\n$(nmcli dev status)\n"
 	printf "\nFirewall\n"
 	ufw status
+	printf "Desktop: $(check_desktop)"
 	read -p "Press enter to return to menu"
 }
 
@@ -183,6 +184,9 @@ check_desktop()
 {
 	dskopts=$(update-alternatives --list x-window-manager | grep error)
 	
-	if [[ $opt != "" ]]; then
+	if [[ $dskopts != "" ]]; then
+		echo "None"
+	else
+		echo "$dskopts"
 	fi
 }
