@@ -64,7 +64,7 @@ show_system_summary()
   	printf "\nNetwork:\n$(nmcli dev status)\n"
 	printf "\nFirewall\n"
 	ufw status
-	printf "Desktop: $(check_desktop)"
+	printf "Desktop: $(check_desktop)\n"
 	read -p "Press enter to return to menu"
 }
 
