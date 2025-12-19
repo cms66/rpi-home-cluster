@@ -184,11 +184,9 @@ check_desktop()
 {
 	dskopts=$(update-alternatives --list x-window-manager | grep error)
 	
-	if [[ $dskopts = "" ]]; then # No desktop
-		echo "No"
+	if [[ $dskopts = 0 ]]; then # Desktop
 		return 0
 	else
-		echo "Yes"
 		return 1
 	fi
 }
