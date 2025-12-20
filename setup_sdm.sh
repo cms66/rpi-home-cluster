@@ -25,6 +25,7 @@ install_sdm_server()
    	mkdir -p $imgdir/archive
 	chown -R $usrname:$usrname $imgdir/..
     echo "imgdirectory=$imgdir" >> /boot/firmware/custom.conf
+	read -p "SDM Server install done, press enter to continue"
 }
 
 install_sdm_client()
@@ -33,6 +34,7 @@ install_sdm_client()
   	read -rp "Path to image directory (press enter for default = $defdir): " userdir
 	imgdir=${userdir:="$defdir"}
 	echo "imgdirectory=$imgdir" >> /boot/firmware/custom.conf
+	read -p "SDM Client install done, press enter to continue"
 }
 
 read_sdm_config()
