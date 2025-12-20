@@ -73,6 +73,7 @@ build_slurm()
 {
 	install_hwloc
 	install_pmix
+	mkdir /etc/slurm
 	wget -O slurm.tar.bz https://download.schedmd.com/slurm/slurm-25.11.0.tar.bz2
 	tar -xvf slurm.tar.bz
 	cd slurm-25.11.0
@@ -89,8 +90,8 @@ setup_slurm_control()
 	read -p "Setup as Head node (Y/N)" inp
 	if [[ ${inp,} = "y" ]]; then
 		mkdir /var/spool/slurmctld  
-		touch /var/log/slurmctld.log
-		touch /var/log/slurm_jobacct.log
+		touch /var/log/slurm/slurmctld.log
+		touch /var/log/slurm/slurm_jobacct.log
 		touch /etc/default/slurmctld
 		cp $usrpath/.pisetup/$repo/slurmctld.service /lib/systemd/system/
 		systemctl enable slurmctld
@@ -102,7 +103,7 @@ setup_slurm_compute()
 	read -p "Setup as Compute node (Y/N)" inp
 	if [[ ${inp,} = "y" ]]; then
 		mkdir /var/spool/slurmd
-		touch /var/log/slurmd.log
+		touch /var/log/slurm/slurmd.log
 		touch /etc/default/slurmd
 		cp $usrpath/.pisetup/$repo/slurmd.service /lib/systemd/system/
 		systemctl enable slurmd
@@ -111,7 +112,6 @@ setup_slurm_compute()
 
 setup_slurm_all()
 {
-	mkdir /etc/slurm
 	cp $usrpath/.pisetup/$repo/*.conf /etc/slurm/
 	chown -R slurm:slurm /etc/slurm
 	chown slurm:slurm /var/log/slurm*
@@ -123,6 +123,7 @@ setup_slurm_all()
 install_slurm_server()
 {
 	install_slurm_deps
+	mkdir /etc/slurm
 	build_slurm
 	setup_slurm_control
 	setup_slurm_compute
@@ -133,6 +134,7 @@ install_slurm_server()
 install_slurm_client()
 {
 	install_slurm_deps
+	mkdir /etc/slurm
 	setup_slurm_control
 	setup_slurm_compute
 	setup_slurm_all
