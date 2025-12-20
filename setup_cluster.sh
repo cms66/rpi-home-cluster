@@ -64,32 +64,56 @@ install_pmix()
 	read -p "Slurm dependencies done"
 }
 
+install_json()
+{
+	git clone https://github.com/json-c/json-c.git
+	mkdir json-c-build
+	cd json-c-build
+	cmake ../json-c
+	make
+	sudo make install
+	ldconfig
+}
+
+install_http_parser()
+{
+	git clone https://github.com/nodejs/http-parser.git http_parser
+	cd http_parser
+	make
+	sudo make install
+	ldconfig
+}
+
 install_slurm_deps()
 {
-	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libpam-dev libdbus-1-dev	
+	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libdbus-1-dev libglib2.0-dev binutils-bpf
 }
 
 build_slurm()
 {
 	install_hwloc
 	install_pmix
+	install_json
+	install_http_parser
+	export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig/:$PKG_CONFIG_PATH
 	mkdir /etc/slurm
+	chown slurm:slurm /etc/slurm
 	wget -O slurm.tar.bz https://download.schedmd.com/slurm/slurm-25.11.0.tar.bz2
 	tar -xvf slurm.tar.bz
 	cd slurm-25.11.0
-	./configure --prefix=/usr/local --sysconfdir=/etc/slurm --with-hwloc=/usr/local --with-pmix=/usr/local --with-munge=/usr --enable-pam
+	./configure --prefix=/usr/local --sysconfdir=/etc/slurm --with-hwloc=/usr/local --with-pmix=/usr/local --with-munge=/usr --enable-pam --with-http-parser=/usr/local --enable-load-env-no-login --enable-cgroupv2 --with-systemdsystemunitdir=/lib/systemd/system
 	make -j4
 	make contrib
 	make all install
 	ldconfig
-	printf "Slurm install done\n"
+	printf "Slurm build/install done\n"
 }
 
 setup_slurm_control()
 {
 	read -p "Setup as Head node (Y/N)" inp
 	if [[ ${inp,} = "y" ]]; then
-		mkdir /var/spool/slurmctld  
+		mkdir /var/spool/slurmctld
 		touch /var/log/slurm/slurmctld.log
 		touch /var/log/slurm/slurm_jobacct.log
 		touch /etc/default/slurmctld
