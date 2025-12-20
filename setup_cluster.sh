@@ -143,7 +143,8 @@ update_slurm_conf()
 {
 	git_pull_setup q # Get latest conf file
 	rm -f /etc/slurm.conf
-	cp -f /home/$usrname/.pisetup/$gitrepo/slurm.conf /etc/
+	rm -f /etc/cgroup*
+	cp -f /home/$usrname/.pisetup/$gitrepo/*.conf /etc/
 	chown slurm:slurm /etc/slurm.conf
 	printf "Restart slurmd\n"
 	response="$(systemctl restart slurmd 2>&1)"
