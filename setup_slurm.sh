@@ -7,7 +7,9 @@ create_slurm_dirs()
     mkdir /var/spool/slurm
     mkdir /var/log/slurm
     # Set ownership/permissions
-    
+	chown -R slurm:slurm /etc/slurm
+	chown -R slurm:slurm /var/log/slurm
+    chown -R slurm:slurm /var/spool/slurm
 }
 
 install_hwloc()
