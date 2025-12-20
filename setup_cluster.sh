@@ -146,6 +146,7 @@ update_slurm_conf()
 	rm -f /etc/cgroup*
 	cp -f /home/$usrname/.pisetup/$gitrepo/*.conf /etc/
 	chown slurm:slurm /etc/slurm.conf
+	chown slurm:slurm /etc/cgroup*.conf
 	printf "Restart slurmd\n"
 	response="$(systemctl restart slurmd 2>&1)"
 	if [[ $? -eq 0 ]]; then
