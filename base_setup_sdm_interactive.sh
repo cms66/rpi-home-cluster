@@ -35,8 +35,5 @@ sed /etc/default/rpi-eeprom-update -i -e "s/^FIRMWARE_RELEASE_STATUS.*/FIRMWARE_
 echo "alias spo=\"sudo poweroff\"" >> /home/$usrname/.bashrc
 echo "alias spr=\"sudo reboot\"" >> /home/$usrname/.bashrc
 echo "alias lsb=\"sudo udevadm trigger; lsblk\"" >> /home/$usrname/.bashrc
-mkdir -p /data/archive
-mkdir -p /data/backup
-mkdir -p /data/current
-mkdir -p /data/local
+mkdir -p /data/archive /data/backup /data/current /data/local
 chown -R $usrname:$usrname /data/*
