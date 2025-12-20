@@ -76,7 +76,7 @@ build_slurm()
 	wget -O slurm.tar.bz https://download.schedmd.com/slurm/slurm-25.11.0.tar.bz2
 	tar -xvf slurm.tar.bz
 	cd slurm-25.11.0
-	./configure --prefix=/usr/local --sysconfdir=/etc --with-hwloc=/usr/local --with-pmix=/usr/local --with-munge=/usr --enable-pam
+	./configure --prefix=/usr/local --sysconfdir=/etc/slurm --with-hwloc=/usr/local --with-pmix=/usr/local --with-munge=/usr --enable-pam
 	make -j4
 	make contrib
 	make all install
@@ -111,8 +111,9 @@ setup_slurm_compute()
 
 setup_slurm_all()
 {
-	cp $usrpath/.pisetup/$repo/slurm.conf /etc
-	chown slurm:slurm /etc/slurm.conf
+	mkdir /etc/slurm
+	cp $usrpath/.pisetup/$repo/*.conf /etc/slurm/
+	chown -R slurm:slurm /etc/slurm
 	chown slurm:slurm /var/log/slurm*
 	chown slurm:slurm /var/spool/slurm*
 	chmod 755 /var/spool/slurm*
@@ -142,11 +143,9 @@ install_slurm_client()
 update_slurm_conf()
 {
 	git_pull_setup q # Get latest conf file
-	rm -f /etc/slurm.conf
-	rm -f /etc/cgroup*
-	cp -f /home/$usrname/.pisetup/$gitrepo/*.conf /etc/
-	chown slurm:slurm /etc/slurm.conf
-	chown slurm:slurm /etc/cgroup*.conf
+	rm -f /etc/slurm/*.conf
+	cp -f /home/$usrname/.pisetup/$gitrepo/*.conf /etc/slurm/
+	chown -R slurm:slurm /etc/slurm
 	printf "Restart slurmd\n"
 	response="$(systemctl restart slurmd 2>&1)"
 	if [[ $? -eq 0 ]]; then
