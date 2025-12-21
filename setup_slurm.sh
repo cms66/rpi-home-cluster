@@ -109,7 +109,7 @@ setup_slurm_all()
 	cp $usrpath/.pisetup/$repo/*.conf /etc/slurm/
 	chown -R slurm:slurm /etc/slurm
 	chown slurm:slurm /var/log/slurm*
-	chown slurm:slurm /var/spool/slurm*
+	chown -R slurm:slurm /var/spool/slurm
 	chmod 755 /var/spool/slurm*
 	read -p "Slurm server base install done"
 }
