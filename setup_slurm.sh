@@ -9,6 +9,7 @@ install_hwloc()
 	make -j4
 	make all install
 	ldconfig
+	read -p "hwloc install done, press enter to continue"
 }
 
 install_pmix()
@@ -20,7 +21,7 @@ install_pmix()
 	make -j4
 	make all install
 	ldconfig
-	read -p "Slurm dependencies done"
+	read -p "pmix install done, press enter to continue"
 }
 
 install_json()
@@ -32,6 +33,7 @@ install_json()
 	make
 	sudo make install
 	ldconfig
+	read -p "json install done, press enter to continue"
 }
 
 install_http_parser()
@@ -41,6 +43,7 @@ install_http_parser()
 	make
 	sudo make install
 	ldconfig
+	read -p "http_parser install done, press enter to continue"
 }
 
 install_slurm_deps()
