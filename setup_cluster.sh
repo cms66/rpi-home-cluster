@@ -43,9 +43,9 @@ setup_munge_client()
 # Slurm
 install_slurm_server()
 {
-	#install_slurm_deps
-	#create_slurm_dirs
-	#build_slurm
+	install_slurm_deps
+	create_slurm_dirs
+	build_slurm
 	setup_slurm_control
 	setup_slurm_compute
 	setup_slurm_all
@@ -75,7 +75,7 @@ update_slurm_conf()
     	read -p "Success: $response, press any key to continue"
 	else
     	read -p "Error: $response, press any key to continue"
-		exit
+		#exit
 	fi
 	printf "Restarting slurmctld\n"
 	response="$(systemctl restart slurmctld 2>&1)"
@@ -83,7 +83,7 @@ update_slurm_conf()
     	read -p "Success: $response, press any key to continue"
 	else
     	read -p "Error: $response, press any key to continue"
-		exit
+		#exit
 	fi
 	read -p "Slurm config update done"
 }
