@@ -1,17 +1,5 @@
 # Setup Slurm functions
 
-create_slurm_dirs()
-{
-    # Create Directories
-	mkdir /etc/slurm
-    mkdir /var/spool/slurm
-    mkdir /var/log/slurm
-    # Set ownership/permissions
-	chown -R slurm:slurm /etc/slurm
-	chown -R slurm:slurm /var/log/slurm
-    chown -R slurm:slurm /var/spool/slurm
-}
-
 install_hwloc()
 {
 	wget -O hwloc.tar.gz https://download.open-mpi.org/release/hwloc/v2.12/hwloc-2.12.2.tar.gz
@@ -60,6 +48,18 @@ install_slurm_deps()
 	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libdbus-1-dev libglib2.0-dev binutils-bpf
 }
 
+create_slurm_dirs()
+{
+    # Create Directories
+	mkdir /etc/slurm
+    mkdir /var/spool/slurm
+    mkdir /var/log/slurm
+    # Set ownership/permissions
+	chown -R slurm:slurm /etc/slurm
+	chown -R slurm:slurm /var/log/slurm
+    chown -R slurm:slurm /var/spool/slurm
+}
+
 build_slurm()
 {
 	install_hwloc
@@ -78,27 +78,36 @@ build_slurm()
 	printf "Slurm build/install done\n"
 }
 
-update_slurm_conf()
+setup_slurm_control()
 {
-	git_pull_setup q # Get latest conf file
-	rm -f /etc/slurm/*.conf
-	cp -f /home/$usrname/.pisetup/$gitrepo/*.conf /etc/slurm/
+	read -p "Setup as Head node (Y/N)" inp
+	if [[ ${inp,} = "y" ]]; then
+		touch /var/log/slurm/slurmctld.log
+		touch /var/log/slurm/slurm_jobacct.log
+		touch /etc/default/slurmctld
+		cp $usrpath/.pisetup/$repo/slurmctld.service /lib/systemd/system/
+		systemctl enable slurmctld
+	fi
+}
+
+setup_slurm_compute()
+{
+	read -p "Setup as Compute node (Y/N)" inp
+	if [[ ${inp,} = "y" ]]; then
+		mkdir /var/spool/slurmd
+		touch /var/log/slurm/slurmd.log
+		touch /etc/default/slurmd
+		cp $usrpath/.pisetup/$repo/slurmd.service /lib/systemd/system/
+		systemctl enable slurmd
+	fi
+}
+
+setup_slurm_all()
+{
+	cp $usrpath/.pisetup/$repo/*.conf /etc/slurm/
 	chown -R slurm:slurm /etc/slurm
-	printf "Restarting slurmd\n"
-	response="$(systemctl restart slurmd 2>&1)"
-	if [[ $? -eq 0 ]]; then
-    	read -p "Success: $response, press any key to continue"
-	else
-    	read -p "Error: $response, press any key to continue"
-		exit
-	fi
-	printf "Restarting slurmctld\n"
-	response="$(systemctl restart slurmctld 2>&1)"
-	if [[ $? -eq 0 ]]; then
-    	read -p "Success: $response, press any key to continue"
-	else
-    	read -p "Error: $response, press any key to continue"
-		exit
-	fi
-	read -p "Slurm config update done"
+	chown slurm:slurm /var/log/slurm*
+	chown slurm:slurm /var/spool/slurm*
+	chmod 755 /var/spool/slurm*
+	read -p "Slurm server base install done"
 }
