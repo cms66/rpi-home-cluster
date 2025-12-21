@@ -1,4 +1,5 @@
 # Functions for cluster setup
+# Plugins for slurm/openmpi
 # SSH
 # Munge
 # Slurm
@@ -38,6 +39,16 @@ setup_munge_client()
 	chown munge:munge /etc/munge/munge.key
 	systemctl restart munge.service
 	read -p "munge client setup done, press enter to return to menu" input
+}
+
+install_server_plugins()
+{
+	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libdbus-1-dev libglib2.0-dev binutils-bpf
+	install_hwloc
+	install_pmix
+	install_json
+	install_http_parser
+	read -p "Server plugins done, press enter to continue" input
 }
 
 # Slurm
@@ -102,4 +113,50 @@ install_openmpi_server()
 	ldconfig
 	mpirun --version
 	read -p "OpenMPI server install done"
+}
+
+install_hwloc()
+{
+	wget -O hwloc.tar.gz https://download.open-mpi.org/release/hwloc/v2.12/hwloc-2.12.2.tar.gz
+	tar -xvf hwloc.tar.gz
+	cd hwloc-2.12.2
+	./configure --prefix=/usr/local
+	make -j4
+	make all install
+	ldconfig
+	read -p "hwloc install done, press enter to continue"
+}
+
+install_pmix()
+{
+	wget -O pmix.tar.gz https://github.com/openpmix/openpmix/releases/download/v5.0.9/pmix-5.0.9.tar.gz
+	tar -xvf pmix.tar.gz
+	cd pmix-5.0.9
+	./configure --prefix=/usr/local --with-hwloc=/usr/local
+	make -j4
+	make all install
+	ldconfig
+	read -p "pmix install done, press enter to continue"
+}
+
+install_json()
+{
+	git clone https://github.com/json-c/json-c.git
+	mkdir json-c-build
+	cd json-c-build
+	cmake ../json-c
+	make
+	sudo make install
+	ldconfig
+	read -p "json install done, press enter to continue"
+}
+
+install_http_parser()
+{
+	git clone https://github.com/nodejs/http-parser.git http_parser
+	cd http_parser
+	make
+	sudo make install
+	ldconfig
+	read -p "http_parser install done, press enter to continue"
 }
