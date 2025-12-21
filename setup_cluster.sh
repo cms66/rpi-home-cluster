@@ -5,7 +5,9 @@
 # Slurm
 # OpenMPI
 
-# SSH
+#--------------
+# SSH functions
+#--------------
 create_user_ssh_keys()
 {
 	# Create keys for user
@@ -22,7 +24,9 @@ copy_user_ssh_keys()
 	sudo -u $usrname ssh-copy-id -i $usrpath/.ssh/id_ed25519 $usrname@$remnode
 }
 
-# Munge
+#----------------
+# Munge functions
+#----------------
 setup_munge_server()
 {
 	sudo -u munge /usr/sbin/mungekey -c -b 1024 -f -v
@@ -41,21 +45,14 @@ setup_munge_client()
 	read -p "munge client setup done, press enter to return to menu" input
 }
 
-install_server_plugins()
-{
-	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libdbus-1-dev libglib2.0-dev binutils-bpf
-	install_hwloc
-	install_pmix
-	install_json
-	install_http_parser
-	read -p "Server plugins done, press enter to continue" input
-}
-
-# Slurm
+#----------------------
+# Slurm - Server/Client
+-----------------------
 install_slurm_server()
 {
-	install_slurm_deps
 	create_slurm_dirs
+	#install_cluster_deps
+	#install_server_plugins
 	build_slurm
 	setup_slurm_control
 	setup_slurm_compute
@@ -65,13 +62,26 @@ install_slurm_server()
 
 install_slurm_client()
 {
-	install_slurm_deps
 	create_slurm_dirs
+	install_cluster_deps
 	setup_slurm_control
 	setup_slurm_compute
 	setup_slurm_all
 	read -p "Slurm client install done"
 	ldconfig
+}
+
+build_slurm()
+{
+	wget -O slurm.tar.bz https://download.schedmd.com/slurm/slurm-25.11.0.tar.bz2
+	tar -xvf slurm.tar.bz
+	cd slurm-25.11.0
+	./configure --prefix=/usr/local --sysconfdir=/etc/slurm --with-hwloc=/usr/local --with-pmix=/usr/local --with-munge=/usr --enable-pam --with-http-parser=/usr/local --enable-load-env-no-login --enable-cgroupv2 --with-systemdsystemunitdir=/lib/systemd/system
+	make -j4
+	make contrib
+	make all install
+	ldconfig
+	printf "Slurm build/install done\n"
 }
 
 update_slurm_conf()
@@ -99,8 +109,57 @@ update_slurm_conf()
 	read -p "Slurm config update done"
 }
 
+create_slurm_dirs()
+{
+    # Create Directories
+	mkdir /etc/slurm
+    mkdir /var/spool/slurm
+    mkdir /var/log/slurm
+    # Set ownership/permissions
+	chown -R slurm:slurm /etc/slurm
+	chown -R slurm:slurm /var/log/slurm
+    chown -R slurm:slurm /var/spool/slurm
+}
+
+setup_slurm_control()
+{
+	read -p "Setup as Head node (Y/N)" inp
+	if [[ ${inp,} = "y" ]]; then
+		touch /var/log/slurm/slurmctld.log
+		touch /var/log/slurm/slurm_jobacct.log
+		touch /etc/default/slurmctld
+		#cp $usrpath/.pisetup/$repo/slurmctld.service /lib/systemd/system/
+		systemctl enable slurmctld
+	fi
+}
+
+setup_slurm_compute()
+{
+	read -p "Setup as Compute node (Y/N)" inp
+	if [[ ${inp,} = "y" ]]; then
+		touch /var/log/slurm/slurmd.log
+		touch /etc/default/slurmd
+		#cp $usrpath/.pisetup/$repo/slurmd.service /lib/systemd/system/
+		systemctl enable slurmd
+	fi
+}
+
+setup_slurm_all()
+{
+	cp $usrpath/.pisetup/$repo/*.conf /etc/slurm/
+	chown -R slurm:slurm /etc/slurm
+	chown slurm:slurm /var/log/slurm*
+	chown -R slurm:slurm /var/spool/slurm
+	chmod 755 /var/spool/slurm*
+	read -p "Slurm server base install done"
+}
+
+#-------------------------
+# Install OpenMPI - Server
+#-------------------------
 install_openmpi_server()
 {
+	install_cluster_deps
 	wget -O openmpi.tar.gz https://download.open-mpi.org/release/open-mpi/v5.0/openmpi-5.0.9.tar.gz
 	tar -xzf openmpi*.tar.gz
 	rm -f openmpi*.tar.gz
@@ -113,6 +172,24 @@ install_openmpi_server()
 	ldconfig
 	mpirun --version
 	read -p "OpenMPI server install done"
+}
+
+#--------------------------------
+# Install Plugins - Server/Client
+#--------------------------------
+install_cluster_deps()
+{
+	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libdbus-1-dev libglib2.0-dev binutils-bpf
+	read -p "Cluster dependencies done, press enter to continue" input
+}
+
+install_server_plugins()
+{
+	install_hwloc
+	install_pmix
+	install_json
+	install_http_parser
+	read -p "Server plugins done, press enter to continue" input
 }
 
 install_hwloc()
