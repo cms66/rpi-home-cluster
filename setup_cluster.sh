@@ -56,9 +56,9 @@ install_slurm_client()
 {
 	install_slurm_deps
 	create_slurm_dirs
-	#setup_slurm_control
-	#setup_slurm_compute
-	#setup_slurm_all
+	setup_slurm_control
+	setup_slurm_compute
+	setup_slurm_all
 	read -p "Slurm client install done"
 	ldconfig
 }
