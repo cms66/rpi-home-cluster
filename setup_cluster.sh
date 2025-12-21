@@ -47,7 +47,7 @@ setup_munge_client()
 
 #----------------------
 # Slurm - Server/Client
------------------------
+#----------------------
 install_slurm_server()
 {
 	create_slurm_dirs
