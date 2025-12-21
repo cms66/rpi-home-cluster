@@ -43,12 +43,12 @@ setup_munge_client()
 # Slurm
 install_slurm_server()
 {
-	install_slurm_deps
-	create_slurm_dirs
-	build_slurm
-	#setup_slurm_control
-	#setup_slurm_compute
-	#setup_slurm_all
+	#install_slurm_deps
+	#create_slurm_dirs
+	#build_slurm
+	setup_slurm_control
+	setup_slurm_compute
+	setup_slurm_all
 	read -p "Slurm server install done"
 }
 
