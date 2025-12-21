@@ -41,7 +41,7 @@ declare -a mnuClusterFull=(
 "Setup - Cluster menu#"
 "Setup - Munge - Server#setup_munge_server"
 "Setup - Munge - Client#setup_munge_client"
-"Install - Cluster - Plugins#install_cluster_plugins"
+"Install - Server - Plugins#install_server_plugins"
 "Install - Slurm - Server#install_slurm_server"
 "Install - Slurm - Client#install_slurm_client"
 "Update - Slurm - Config#update_slurm_conf"
