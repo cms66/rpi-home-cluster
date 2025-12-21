@@ -189,3 +189,8 @@ check_desktop()
 		echo "$dskopts"
 	fi
 }
+
+create_data_structure()
+{
+	read -p "TODO"
+}
