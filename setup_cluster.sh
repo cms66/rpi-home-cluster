@@ -179,7 +179,7 @@ install_openmpi_server()
 #--------------------------------
 install_cluster_deps()
 {
-	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libev-libevent-dev libdbus-1-dev libglib2.0-dev binutils-bpf
+	apt-get -y install libmunge-dev libpam-dev libreadline-dev libmariadb-dev libevent-dev libdbus-1-dev libglib2.0-dev binutils-bpf
 	read -p "Cluster dependencies done, press enter to continue" input
 }
 
