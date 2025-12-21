@@ -88,7 +88,7 @@ setup_slurm_control()
 		touch /var/log/slurm/slurmctld.log
 		touch /var/log/slurm/slurm_jobacct.log
 		touch /etc/default/slurmctld
-		cp $usrpath/.pisetup/$repo/slurmctld.service /lib/systemd/system/
+		#cp $usrpath/.pisetup/$repo/slurmctld.service /lib/systemd/system/
 		systemctl enable slurmctld
 	fi
 }
@@ -97,10 +97,9 @@ setup_slurm_compute()
 {
 	read -p "Setup as Compute node (Y/N)" inp
 	if [[ ${inp,} = "y" ]]; then
-		mkdir /var/spool/slurmd
 		touch /var/log/slurm/slurmd.log
 		touch /etc/default/slurmd
-		cp $usrpath/.pisetup/$repo/slurmd.service /lib/systemd/system/
+		#cp $usrpath/.pisetup/$repo/slurmd.service /lib/systemd/system/
 		systemctl enable slurmd
 	fi
 }
