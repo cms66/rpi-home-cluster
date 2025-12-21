@@ -201,6 +201,7 @@ install_hwloc()
 	make -j4
 	make all install
 	ldconfig
+	rm -rf $usrpath/hwloc*
 	read -p "hwloc install done, press enter to continue"
 }
 
