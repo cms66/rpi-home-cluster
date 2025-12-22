@@ -38,6 +38,7 @@ sudo bash /boot/firmware/base_setup_sdm_firstboot.sh
     - Head node - System
     - Head node - Data
 - Install applications - Client
+    - SDM
     - Environment Modules
     - OpenCV
     - Munge
