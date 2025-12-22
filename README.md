@@ -42,6 +42,5 @@ sudo bash /boot/firmware/base_setup_sdm_firstboot.sh
     - OpenCV
     - Munge
     - Slurm
-    - OpenMPI
 
 ## Setup - Phase 4 (Node/hardware specific)
