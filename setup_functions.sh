@@ -209,6 +209,7 @@ check_logs()
 	# System
 	underline "System"
 	journalctl | grep $inp # Needs filter
+	read -p "Press enter to continue"
 	# Slurm
 	underline "Slurm"
 	systemctl status slurmd.service
