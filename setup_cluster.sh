@@ -182,7 +182,7 @@ install_cluster_deps()
 
 install_server_plugins()
 {
-	#install_hwloc
+	install_hwloc
 	install_pmix
 	install_json
 	install_http_parser
@@ -198,7 +198,7 @@ install_hwloc()
 	make -j4
 	make all install
 	ldconfig
-	rm -rf $usrpath/hwloc*
+	#rm -rf $usrpath/hwloc*
 	read -p "hwloc install done, press enter to continue"
 }
 
