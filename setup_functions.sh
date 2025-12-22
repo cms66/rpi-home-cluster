@@ -192,6 +192,7 @@ check_desktop()
 
 create_data_structure()
 {
+	# $1 = root path
 	read -p "Create standard directory structure? Y/N: " inp
 	if [[ ${inp,} = "y" ]]; then
 		mkdir $1
@@ -202,7 +203,14 @@ create_data_structure()
 	fi
 }
 
-test_dir_setup()
+check_logs()
 {
-	create_data_structure /data/test
+	read -p "Search for: " imp
+	# System
+	underline "System"
+	journalctl | grep $inp # Needs filter
+	# Slurm
+	underline "Slurm"
+	systemctl status slurmd.service
 }
+
