@@ -194,9 +194,15 @@ create_data_structure()
 {
 	read -p "Create standard directory structure? Y/N: " inp
 	if [[ ${inp,} = "y" ]]; then
+		mkdir $1
 		cd $1
-		mkdir bin docs images local other projects setup src video
+		mkdir -p bin docs images local other projects setup src video
 		cd $PWD
 		read -p "Directory structure done for $1, press enter to continue"
 	fi
+}
+
+test_dir_setup()
+{
+	create_data_structure /data/test
 }
