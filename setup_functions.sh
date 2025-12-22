@@ -208,11 +208,11 @@ check_logs()
 	read -p "Search for: " imp
 	# System
 	underline "System"
-	journalctl | grep $inp # Needs filter
+	#journalctl | grep $inp # Needs filter
 	read -p "Press enter to continue"
 	# Slurm
 	underline "Slurm"
-	systemctl status slurmd.service
+	#systemctl status slurmd.service
 	read -p "Press enter to continue"
 }
 
