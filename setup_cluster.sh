@@ -51,8 +51,6 @@ setup_munge_client()
 install_slurm_server()
 {
 	create_slurm_dirs
-	#install_cluster_deps
-	#install_server_plugins
 	build_slurm
 	setup_slurm_control
 	setup_slurm_compute
@@ -63,7 +61,6 @@ install_slurm_server()
 install_slurm_client()
 {
 	create_slurm_dirs
-	install_cluster_deps
 	setup_slurm_control
 	setup_slurm_compute
 	setup_slurm_all
@@ -128,7 +125,7 @@ setup_slurm_control()
 		touch /var/log/slurm/slurmctld.log
 		touch /var/log/slurm/slurm_jobacct.log
 		touch /etc/default/slurmctld
-		#cp $usrpath/.pisetup/$repo/slurmctld.service /lib/systemd/system/
+		cp -f $usrpath/.pisetup/$repo/slurmctld.service /lib/systemd/system/
 		systemctl enable slurmctld
 	fi
 }
@@ -139,7 +136,7 @@ setup_slurm_compute()
 	if [[ ${inp,} = "y" ]]; then
 		touch /var/log/slurm/slurmd.log
 		touch /etc/default/slurmd
-		#cp $usrpath/.pisetup/$repo/slurmd.service /lib/systemd/system/
+		cp -f $usrpath/.pisetup/$repo/slurmd.service /lib/systemd/system/
 		systemctl enable slurmd
 	fi
 }
