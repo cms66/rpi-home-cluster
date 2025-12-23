@@ -90,6 +90,7 @@ update_system()
 	apt-get -y update
 	apt-get -y full-upgrade
  	update_firmware
+	update_source
 	read -p "Finished System update, press enter to return to menu"
 }
 
@@ -214,5 +215,6 @@ check_logs()
 	underline "Slurm"
 	#systemctl status slurmd.service
 	read -p "Press enter to continue"
+	read -p "Test, Press enter to continue"
 }
 
