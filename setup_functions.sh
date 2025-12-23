@@ -77,7 +77,7 @@ git_pull_setup()
   	cd /home/$usrname/.pisetup/$gitrepo
 	giturl="https://$gitpat@github.com/$gituser/$gitrepo.git"
   	git pull $giturl
-	update_source
+	update_source # Avoids Quit/Run menu system after update
 	cd $OLDPWD
 	if [[ $1 != "q" ]]; then
 		read -p "Finished setup update, press enter to return to menu"
