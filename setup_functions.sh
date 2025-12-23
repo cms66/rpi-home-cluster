@@ -215,6 +215,5 @@ check_logs()
 	underline "Slurm"
 	#systemctl status slurmd.service
 	read -p "Press enter to continue"
-	read -p "Test, Press enter to continue"
 }
 
