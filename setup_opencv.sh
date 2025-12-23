@@ -8,6 +8,7 @@ install_opencv_deps()
 install_opencv_server()
 {
 	cd $usrpath
+	install_opencv_deps
 	# Check memory
 	memtot=$(grep MemTotal /proc/meminfo | tr -cd '[:digit:].')
  	if [ $memtot -lt 5800000 ]
@@ -15,7 +16,6 @@ install_opencv_server()
 		sed -i "s/CONF_SWAPSIZE=100/CONF_SWAPSIZE=2048/g" /etc/dphys-swapfile
 		/etc/init.d/dphys-swapfile restart
 	fi
- 	install_opencv_deps
 	git clone https://github.com/opencv/opencv.git
 	git clone https://github.com/opencv/opencv_contrib.git
 	mkdir opencv/build
@@ -32,7 +32,7 @@ install_opencv_server()
 		sed -i "s/CONF_SWAPSIZE=2048/CONF_SWAPSIZE=100/g" /etc/dphys-swapfile
 		/etc/init.d/dphys-swapfile restart
 	fi
-	read -p "OpenCV $(opencv_version) Local install finished, press enter to return to menu" input
+	read -p "OpenCV $(opencv_version) Server install finished, press enter to return to menu" input
 }
 
 install_opencv_client()
