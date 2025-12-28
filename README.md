@@ -45,3 +45,13 @@ sudo bash /boot/firmware/base_setup_sdm_firstboot.sh
     - Slurm
 
 ## Setup - Phase 4 (Node/hardware specific)
+- Set PCIe gen 3 for Pi5 and CM5 models
+- Drive management/ZFS
+- CSI Camera
+- GPIO
+- GPS
+- NPU
+    - Hailo
+- I2C
+- Stepper motor control
+- USB Robotic arm
