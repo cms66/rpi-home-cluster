@@ -8,6 +8,16 @@ install_zfs_local()
 
 create_zfs_pool()
 {
+	declare -a blksize=(
+[0]=football
+[1]=cricket
+[2]=hockey
+[3]=basketball
+)
+
+#ashft=${blksize[@]}"
+ashft=$(select_list "${blksize[@]}" "Block size")
+read -p "Shift: $ashft" inp
 	read -p "Mount point: " inp
 	mntpoint=${inp%/}
 	# TODO - provide select from list for block size
@@ -42,7 +52,7 @@ check_zpool_status()
 {
     pool=$(select_zpool)
 	zpool status $pool
-	zfs get compression nvme250G-cluster
+	zfs get compression $pool
     read -p "Press enter to continue" input
 }
 
