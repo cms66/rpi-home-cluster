@@ -48,6 +48,7 @@ sudo bash /boot/firmware/base_setup_sdm_firstboot.sh
 - Set PCIe gen 3 for Pi5 and CM5 models
 - Drive management/ZFS
 - CSI Camera
+- USB Camera
 - GPIO
 - GPS
 - NPU
