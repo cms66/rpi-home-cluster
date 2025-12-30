@@ -14,11 +14,11 @@ setup_camera_csi()
 {
 	apt-get -y install python3-picamera2 --no-install-recommends
  	# TODO
-  	# Check RPi model (Pi5/CM5 dual camera)
+  	# Check RPi model (Pi5/CM5 dual camera and autodetect doesn't work)
    	# Get Camera model
 	
    	# Modify /boot/firmware/config.txt
-    echo "dtoverlay=imx708,cam0" >> /boot/firmware/config.txt
+    #echo "dtoverlay=imx708,cam0" >> /boot/firmware/config.txt
     # Fix non-sudo access
     echo "SUBSYSTEM==\"dma_heap\", GROUP=\"video\", MODE=\"0660\"" >> /etc/udev/rules.d/raspberrypi.rules
     udevadm control --reload-rules && udevadm trigger
