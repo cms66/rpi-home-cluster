@@ -34,7 +34,7 @@ setup_i2c()
 {
 	apt-get install i2c-tools python3-smbus gpiod
 	sed -i 's/#dtparam=i2c_arm=on/dtparam=i2c_arm=on/g' /boot/firmware/config.txt
- 	echo "i2c-dev" >> /etc/modules
+ 	echo "i2c-dev" >> /etc/modules-load.d/i2c-dev.conf
 	read -p "I2C setup done, press enter to continue"
 }
 
