@@ -5,7 +5,7 @@
 
 setup_pcie()
 {
-	# Enable Gen 3
+	# Enable Gen 3 - TODO check for Pi 5/CM5
  	echo "dtparam=pciex1" >> /boot/firmware/config.txt
 	echo "dtparam=pciex1_gen=3" >> /boot/firmware/config.txt
 }
@@ -18,7 +18,7 @@ setup_camera_csi()
    	# Get Camera model
 	
    	# Modify /boot/firmware/config.txt
-    #echo "dtoverlay=imx708,cam0" >> /boot/firmware/config.txt
+    echo "dtoverlay=imx708,cam0" >> /boot/firmware/config.txt
     # Fix non-sudo access
     echo "SUBSYSTEM==\"dma_heap\", GROUP=\"video\", MODE=\"0660\"" >> /etc/udev/rules.d/raspberrypi.rules
     udevadm control --reload-rules && udevadm trigger
@@ -38,12 +38,13 @@ setup_i2c()
 	read -p "I2C setup done, press enter to continue"
 }
 
-setup_gps()
+setup_gps_pa1010D()
 {
 	read -p "Function not yet available, press enter to continue"
 }
 
 setup_hailo()
 {
-	read -p "Function not yet available, press enter to continue"
+	apt-get install hailo-all
+	read -p "Hailo setup done, press enter to continue"
 }
