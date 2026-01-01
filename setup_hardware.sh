@@ -40,10 +40,6 @@ setup_i2c()
 
 setup_gps_pa1010D()
 {
-	#git clone https://github.com/Knio/pynmea2.git
-	#cd pynmea2
-	#python setup.py build
-	#python setup.py install
 	source $usrpath/.venv/bin/activate
 	pip install pa1010d
 	deactivate
