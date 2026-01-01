@@ -203,8 +203,9 @@ create_data_structure()
 	if [[ ${inp,} = "y" ]]; then
 		mkdir -p $1
 		cd $1
-		mkdir -p bin docs images local other projects setup src video
+		mkdir -p bin docs images local other projects setup src video  
 		cd $PWD
+		chown -R $usrname:$usrname $1
 		read -p "Directory structure done for $1, press enter to continue"
 	fi
 }
