@@ -14,7 +14,6 @@ create_user_ssh_keys()
 	runuser -l  $usrname -c "ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -P \"\"" # Works including creates .ssh directory
 	echo "HostKey $usrpath/.ssh/id_ed25519" >> /etc/ssh/sshd_config
 	service sshd restart # Works
-	printf "SSHD: $(systemctl is-active sshd)\n"
  	read -p "Server keys generated for $usrname, press enter to return to menu" inp
 }
 
