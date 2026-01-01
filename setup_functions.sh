@@ -201,7 +201,7 @@ create_data_structure()
 	# $1 = root path
 	read -p "Create standard directory structure under $1? Y/N: " inp
 	if [[ ${inp,} = "y" ]]; then
-		mkdir $1
+		mkdir -p $1
 		cd $1
 		mkdir -p bin docs images local other projects setup src video
 		cd $PWD
