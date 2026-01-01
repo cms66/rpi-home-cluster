@@ -18,7 +18,7 @@ setup_camera_csi()
    	# Get Camera model
 	
    	# Modify /boot/firmware/config.txt
-    echo "dtoverlay=imx708,cam0" >> /boot/firmware/config.txt
+    #echo "dtoverlay=imx708,cam0" >> /boot/firmware/config.txt
     # Fix non-sudo access
     echo "SUBSYSTEM==\"dma_heap\", GROUP=\"video\", MODE=\"0660\"" >> /etc/udev/rules.d/raspberrypi.rules
     udevadm control --reload-rules && udevadm trigger
@@ -40,7 +40,16 @@ setup_i2c()
 
 setup_gps_pa1010D()
 {
-	read -p "Function not yet available, press enter to continue"
+	#git clone https://github.com/Knio/pynmea2.git
+	#cd pynmea2
+	#python setup.py build
+	#python setup.py install
+	source $usrpath/.venv/bin/activate
+	pip install pa1010d
+	deactivate
+	cp -r .venv/lib/python3.13/site-packages/pynmea2* /usr/lib/python3/dist-packages/
+	cp -r .venv/lib/python3.13/site-packages/pa1010d* /usr/lib/python3/dist-packages/
+	read -p "GPS - PA1010D setup done, press enter to continue"
 }
 
 setup_hailo()
