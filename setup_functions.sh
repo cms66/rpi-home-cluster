@@ -105,7 +105,8 @@ check_package_status() # Takes package name and install (if needed) as arguments
 			read -p "$1 not installed - not installing, press enter to continue"
 		fi
 	else
-		read -p "$1 already installed, press enter to continue"
+		#read -p "$1 already installed, press enter to continue"
+		printf "$1 already installed"
 	fi
 }
 
