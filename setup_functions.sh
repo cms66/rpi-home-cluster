@@ -199,7 +199,7 @@ check_desktop()
 create_data_structure()
 {
 	# $1 = root path
-	read -p "Create standard directory structure? Y/N: " inp
+	read -p "Create standard directory structure under $1? Y/N: " inp
 	if [[ ${inp,} = "y" ]]; then
 		mkdir $1
 		cd $1
