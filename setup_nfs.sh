@@ -62,6 +62,7 @@ add_nfs_local()
 			echo "$nfsdir $localnet(rw,sync,no_subtree_check,no_root_squash)" >> /etc/exports
 			exportfs -ra
 			read -p "export $nfsdir created"
+			create_data_structure
 		fi
 		mount -a
  		#read -p "NFS export added, press any key to return to menu" input
