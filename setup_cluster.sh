@@ -112,9 +112,9 @@ update_slurm_conf()
 create_slurm_dirs()
 {
     # Create Directories
-	mkdir /usr/local/etc/slurm
-    mkdir /var/spool/slurm
-    mkdir /var/log/slurm
+	mkdir -p /usr/local/etc/slurm
+    mkdir -p /var/spool/slurm
+    mkdir -p /var/log/slurm
     # Set ownership/permissions
 	chown -R slurm:slurm /usr/local/etc/slurm
 	chown -R slurm:slurm /var/log/slurm
