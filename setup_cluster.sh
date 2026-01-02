@@ -164,8 +164,8 @@ install_openmpi_server()
 	tar -xzf openmpi.tar.gz
 	rm -f openmpi.tar.gz
 	mv openmpi* openmpi
-	#cd openmpi
-	#./configure --prefix=/usr/local --with-slurm=/usr/local --with-hwloc=/usr/local --with-pmix=/usr/local	
+	cd openmpi
+	./configure --prefix=/usr/local --with-slurm=/usr/local --with-hwloc=/usr/local --with-pmix=/usr/local >> /data/current/setup/mpi_configure.txt
 	#make -j4
 	#make install
 	#export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/usr/lib/openmpi/lib"
