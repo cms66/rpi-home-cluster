@@ -2,7 +2,7 @@
 Description=Slurm controller daemon
 After=network-online.target remote-fs.target munge.service sssd.service
 Wants=network-online.target
-ConditionPathExists=/etc/slurm/slurm.conf
+ConditionPathExists=/usr/local/etc/slurm/slurm.conf
 
 [Service]
 Type=notify
