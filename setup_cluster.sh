@@ -161,16 +161,16 @@ install_openmpi_server()
 {
 	#install_cluster_deps
 	wget -O openmpi.tar.gz https://download.open-mpi.org/release/open-mpi/v5.0/openmpi-5.0.9.tar.gz
-	tar -xzf openmpi*.tar.gz
-	rm -f openmpi*.tar.gz
+	tar -xzf openmpi.tar.gz
+	rm -f openmpi.tar.gz
 	mv openmpi* openmpi
-	cd openmpi
-	./configure --prefix=/usr/local --with-slurm=/usr/local --with-hwloc=/usr/local --with-pmix=/usr/local	
-	make -j4
-	make install
-	export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/usr/lib/openmpi/lib"
-	ldconfig
-	mpirun --version
+	#cd openmpi
+	#./configure --prefix=/usr/local --with-slurm=/usr/local --with-hwloc=/usr/local --with-pmix=/usr/local	
+	#make -j4
+	#make install
+	#export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/usr/lib/openmpi/lib"
+	#ldconfig
+	#mpirun --version
 	read -p "OpenMPI server install done"
 }
 
