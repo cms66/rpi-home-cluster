@@ -54,6 +54,7 @@ install_slurm_server()
 	setup_slurm_control
 	setup_slurm_compute
 	setup_slurm_all
+	ufw allow from $localnet to any
 	read -p "Slurm server install done"
 }
 
