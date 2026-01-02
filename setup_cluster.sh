@@ -81,7 +81,7 @@ build_slurm()
 	make contrib
 	make all install
 	ldconfig
-	read -p "Slurm build/install done\n"
+	read -p "Slurm build/install done"
 }
 
 update_slurm_conf()
