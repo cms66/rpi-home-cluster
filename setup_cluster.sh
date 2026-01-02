@@ -76,7 +76,7 @@ build_slurm()
 	wget -O slurm.tar.bz https://download.schedmd.com/slurm/slurm-25.11.0.tar.bz2
 	tar -xvf slurm.tar.bz
 	cd slurm-25.11.0
-	./configure --prefix=/usr/local --sysconfdir=/etc/slurm --with-hwloc=/usr/local --with-pmix=/usr/local --with-munge=/usr --enable-pam --with-http-parser=/usr/local --enable-load-env-no-login --enable-cgroupv2 --with-systemdsystemunitdir=/lib/systemd/system
+	./configure --prefix=/usr/local --sysconfdir=/usr/local/etc/slurm --with-hwloc=/usr/local --with-pmix=/usr/local --with-munge=/usr --enable-pam --with-http-parser=/usr/local --enable-load-env-no-login --enable-cgroupv2 --with-systemdsystemunitdir=/lib/systemd/system
 	make -j4
 	make contrib
 	make all install
@@ -112,11 +112,11 @@ update_slurm_conf()
 create_slurm_dirs()
 {
     # Create Directories
-	mkdir /etc/slurm
+	mkdir /usr/local/etc/slurm
     mkdir /var/spool/slurm
     mkdir /var/log/slurm
     # Set ownership/permissions
-	chown -R slurm:slurm /etc/slurm
+	chown -R slurm:slurm /usr/local/etc/slurm
 	chown -R slurm:slurm /var/log/slurm
     chown -R slurm:slurm /var/spool/slurm
 }
@@ -146,8 +146,8 @@ setup_slurm_compute()
 
 setup_slurm_all()
 {
-	cp $usrpath/.pisetup/$repo/*.conf /etc/slurm/
-	chown -R slurm:slurm /etc/slurm
+	cp $usrpath/.pisetup/$repo/*.conf /usr/local/etc/slurm/
+	chown -R slurm:slurm /usr/local/etc/slurm
 	chown -R slurm:slurm /var/log/slurm
 	chown -R slurm:slurm /var/spool/slurm
 	chmod 755 /var/spool/slurm*
