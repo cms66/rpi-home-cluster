@@ -129,7 +129,7 @@ get_subnet_cidr()
  	export localnet=$(nmcli -t device show $dev | grep "ROUTE\[1\]" | cut -f 2 -d "=" | tr -d '[:blank:]' | sed "s/,nh//")
 	#printf "Device = $dev | localnet = $localnet\n"
 }
-check_model()
+check_pi_model()
 {
 	pimodel=$(cat /sys/firmware/devicetree/base/model | cut -d " " -f3- | tr -d "\0")
 	pimodeltype=$(echo $pimodel | cut -d " " -f1)
