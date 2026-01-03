@@ -147,7 +147,7 @@ check_pi_model()
 update_firmware()
 {
 	pimod=$(check_pi_model)
-	if [ $pimod = "Pi5" ] || [$pimod = "CM5" ] || [ $pimod = "Pi4" ] || [$pimod = "CM4" ]; then # Model has Firmware
+	if [ $pimod = "Pi5" ] || [ $pimod = "CM5" ] || [ $pimod = "Pi4" ] || [ $pimod = "CM4" ]; then # Model has Firmware
 		printf "$pimod has Firmware\n"
 		updfirm=$(sudo rpi-eeprom-update | grep BOOTLOADER | cut -d ":" -f 2 | tr -d '[:blank:]') # Check for updates
 		if ! [ $updfirm = "uptodate" ]; then # Update available
