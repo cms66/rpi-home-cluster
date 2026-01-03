@@ -160,7 +160,7 @@ setup_slurm_all()
 install_openmpi_server()
 {
 	#install_cluster_deps
-	rm -rf openmpi*
+	#rm -rf openmpi*
 	wget -O openmpi.tar.gz https://download.open-mpi.org/release/open-mpi/v5.0/openmpi-5.0.9.tar.gz
 	tar -xzf openmpi.tar.gz
 	rm -f openmpi.tar.gz
