@@ -9,9 +9,9 @@ setup_pcie()
 	if [ $(check_pi_model) = "Pi5" ] || [ $(check_pi_model) = "CM5" ]; then
 		#echo "dtparam=pciex1" >> /boot/firmware/config.txt
 		#echo "dtparam=pciex1_gen=3" >> /boot/firmware/config.txt
-		printf "PCIe Gen 3 enabled, press enter to continue"
+		read -p "PCIe Gen 3 enabled, press enter to continue"
 	else
-		printf "PCIe not available, press enter to continue"
+		read -p "PCIe not available, press enter to continue"
 	fi
 }
 
