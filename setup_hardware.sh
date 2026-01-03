@@ -23,7 +23,7 @@ setup_camera_csi()
 {
 	apt-get -y install python3-picamera2 --no-install-recommends
   	# Check RPi model (Pi5/CM5 dual camera and autodetect doesn't work)
-	pimod=check_pi_model
+	pimod=$(check_pi_model)
 	if [ $pimod = "Pi5" ] || [ $pimod = "CM5" ]; then # Dual CSI available + dtoverlay needed per camera
    		# Get Camera model
 		printf "Cameras - Model 5\n-------\n"
