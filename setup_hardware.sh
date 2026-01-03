@@ -22,11 +22,17 @@ setup_pcie()
 setup_camera_csi()
 {
 	apt-get -y install python3-picamera2 --no-install-recommends
- 	# TODO
   	# Check RPi model (Pi5/CM5 dual camera and autodetect doesn't work)
-	check_pi_model
-   	# Get Camera model
-	
+	pimod=check_pi_model
+	if [ $pimod = "Pi5" ] || [ $pimod = "CM5" ]; then # Dual CSI available + dtoverlay needed per camera
+   		# Get Camera model
+		printf ${arr_camera[@]}
+		printf ${!arr_camera[@]}
+	else # Autodetect
+		rpicam-hello --list-cameras
+	fi
+	read -p "CSI camera setup done, press enter to continue"
+
    	# Modify /boot/firmware/config.txt
     #echo "dtoverlay=imx708,cam0" >> /boot/firmware/config.txt
     # Fix non-sudo access
