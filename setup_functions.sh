@@ -162,32 +162,6 @@ update_firmware()
 	read -p "Firmware update processed, press enter to continue"
 }
 
-update_firmware-old()
-{
-	pimodeltype=$(echo $pimodel | cut -d " " -f1)
-	if [ $pimodeltype = "4" ] || [ $pimodeltype = "5" ]; then
-		firmstat="Present"
-	elif [ $pimodeltype = "3" ] || [ $pimodeltype = "Zero" ]; then
-		firmstat="None"
-	elif  [ $pimodeltype = "Compute" ]; then
-		compnum=$(echo $pimodel | cut -d " " -f3)
-		if [ $compnum = "4" ] || [ $compnum = "5" ]; then
-			firmstat="Present"
-		fi
-	fi
-	if [ $firmstat = "Present" ]; then # Model has firmware
-		updfirm=$(sudo rpi-eeprom-update | grep BOOTLOADER | cut -d ":" -f 2 | tr -d '[:blank:]') # Check for updates
- 		if ! [ $updfirm = "uptodate" ]; then # Update available - TODO - test when updates are available
- 			printf "Update available\n"
- 			rpi-eeprom-update -a
-    	 else
-     		printf "Firmware is up to date\n"
-     	fi
-	else
-		printf "No firmware\n"
-	fi
-}
-
 install_server()
 {
 	read -p "TODO check exports + firewall"
