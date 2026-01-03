@@ -26,6 +26,7 @@ setup_camera_csi()
 	pimod=check_pi_model
 	if [ $pimod = "Pi5" ] || [ $pimod = "CM5" ]; then # Dual CSI available + dtoverlay needed per camera
    		# Get Camera model
+		printf "Cameras\n-------\n"
 		printf ${arr_camera[@]}
 		printf ${!arr_camera[@]}
 	else # Autodetect
