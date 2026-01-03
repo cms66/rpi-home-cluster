@@ -31,7 +31,7 @@ setup_camera_csi()
 		#printf ${!arr_camera[@]}
 	else # Autodetect
 		printf "Cameras\n-------\n"
-		#rpicam-hello --list-cameras
+		rpicam-hello --list-cameras
 	fi
 	read -p "CSI camera setup done, press enter to continue"
 
