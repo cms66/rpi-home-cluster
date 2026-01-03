@@ -6,8 +6,13 @@
 setup_pcie()
 {
 	# Enable Gen 3 - TODO check for Pi 5/CM5
- 	echo "dtparam=pciex1" >> /boot/firmware/config.txt
-	echo "dtparam=pciex1_gen=3" >> /boot/firmware/config.txt
+	if [ $(check_pi_model) = "Pi5" ] || [ $(check_pi_model) = "CM5" ]; then
+		#echo "dtparam=pciex1" >> /boot/firmware/config.txt
+		#echo "dtparam=pciex1_gen=3" >> /boot/firmware/config.txt
+		printf "PCIe Gen 3 enabled, press enter to continue"
+	else
+		printf "PCIe not available, press enter to continue"
+	fi
 }
 
 setup_camera_csi()
@@ -15,6 +20,7 @@ setup_camera_csi()
 	apt-get -y install python3-picamera2 --no-install-recommends
  	# TODO
   	# Check RPi model (Pi5/CM5 dual camera and autodetect doesn't work)
+	check_pi_model
    	# Get Camera model
 	
    	# Modify /boot/firmware/config.txt
