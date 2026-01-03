@@ -23,8 +23,11 @@ usrname=$(logname) # Script runs as root
 usrpath="/home/$usrname"
 defsysdir="/usr/local"
 defdatadir="/data"
-
-
+declare -A arr_camera=(
+    [imx708]="Camera Module 3"
+	[imx219]="Camera 2.1 + NoIR"
+	[ov5647]="Camera 1.3 + ZeroCam + ZeroCam (Fisheye)"
+)
 pinum=$(hostname | tr -cd '[:digit:].')
 pimodel=$(cat /sys/firmware/devicetree/base/model | cut -d " " -f3- | tr -d "\0")
 pirev=$(cat /proc/cpuinfo | grep 'Revision' | awk '{print $3}' | sed 's/^1000//')
