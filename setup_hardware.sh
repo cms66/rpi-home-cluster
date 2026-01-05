@@ -64,12 +64,6 @@ setup_i2c()
 	read -p "I2C setup done, press enter to continue"
 }
 
-setup_gpio()
-{
-	git clone https://github.com/joan2937/lg.git
-	
-}
-
 setup_python_usb()
 {
 	cp -r .venv/lib/python3.13/site-packages/pyusb* /usr/lib/python3/dist-packages/
