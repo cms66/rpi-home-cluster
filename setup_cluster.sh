@@ -175,6 +175,14 @@ install_openmpi_server()
 	read -p "OpenMPI server install done"
 }
 
+install_mpi4py_server()
+{
+	source $usrpath/.venv/bin/activate
+	pip install mpi4py
+	deactivate
+	cp -r .venv/lib/python3.13/site-packages/mpi4py* /usr/lib/python3/dist-packages/
+}
+
 #--------------------------------
 # Install Plugins - Server/Client
 #--------------------------------
