@@ -48,6 +48,7 @@ declare -a mnuClusterFull=(
 "Install - Slurm - Client#install_slurm_client"
 "Update - Slurm - Config#update_slurm_conf"
 "Install - OpenMPI - Server#install_openmpi_server"
+"Install - MPI - Server#install_mpi4py_server"
 "Back#break 2"
 )
 
