@@ -34,12 +34,13 @@ setup_camera_csi()
 		read -p "Cam/DSI interface (0/1): " camif # Get Camera interface
 		if [ $camif = "0" ] || [ $camif = "1" ]; then # Valid interface
 			# Get Camera model
-			printf "Cameras - Model 5\n-------\n"
+			printf "Cameras\n-------\n"
 			for i in ${!arr_camera[@]}; do
   				echo "$i - ${arr_camera[$i]}"
 			done
+			# Enable camera
 			read -p "Select Camera: " camid
-			sed -i "s/#dtoverlay=${arr_camera[$camid]},cam=?/dtoverlay=${arr_camera[$camid]},cam=$camif/g" /boot/firmware/config.txt
+			sed -i "s/#dtoverlay=${arr_camera[$camid]},cam$camif/dtoverlay=${arr_camera[$camid]},cam$camif/g" /boot/firmware/config.txt
 		else
 			read -p "Not a valid interface, press enter to continue"
 			return
@@ -49,9 +50,6 @@ setup_camera_csi()
 		rpicam-hello --list-cameras
 	fi
 	read -p "CSI camera setup done, press enter to continue"
-
-   	# Modify /boot/firmware/config.txt
-    #echo "dtoverlay=imx708,cam0" >> /boot/firmware/config.txt
     udevadm control --reload-rules && udevadm trigger
 	read -p "Camera setup done, press enter to continue"
 }
