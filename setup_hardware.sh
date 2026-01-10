@@ -57,8 +57,19 @@ setup_camera_csi()
 
 setup_camera_csi_pi5()
 {
-	underline "Dual CSI setup - test" # Print underlined title
-	read -p "Pi5 setup done, press enter to continue"
+	underline "Pi 5 CSI setup" # Print underlined title
+	read -p "Cam/DSI interface (0/1): " camif # Get Camera interface
+	if [ $camif = "0" ] || [ $camif = "1" ]; then # Valid interface
+		printf "Camera models available\n"
+		for i in ${!arr_camera[@]}; do
+  			echo "$i - ${arr_camera[$i]}"
+		done
+		read -p "Select Camera: " camid
+	else
+		read -p "Not a valid interface, press enter to continue"
+		return
+	fi
+	read -p "Pi 5 setup done for csi $camif, press enter to continue"
 }
 
 setup_camera_usb()
