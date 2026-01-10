@@ -31,19 +31,20 @@ setup_camera_csi()
   	# Check RPi model (Pi5/CM5 dual camera and autodetect doesn't work)
 	pimod=$(check_pi_model)
 	if [ $pimod = "Pi5" ] || [ $pimod = "CM5" ]; then # Dual CSI available + dtoverlay needed per camera
-		read -p "Cam/DSI interface (0/1): " camif
+		read -p "Cam/DSI interface (0/1): " camif # Get Camera interface
 		if [ $camif = "0" ] || [ $camif = "1" ]; then # Valid interface
+			# Get Camera model
+			printf "Cameras - Model 5\n-------\n"
 			for i in ${!arr_camera[@]}; do
-  				echo "element $i is ${arr_camera[$i]}"
+  				echo "$i - ${arr_camera[$i]}"
 			done
-			read -p "Select Camera"		
+			read -p "Select Camera" camid
+			#echo "dtoverlay=imx708" >> /boot/firmware/config.txt
+			sed -i "s/dtoverlay=${arr_camera[$icamid]}/dtoverlay=${arr_camera[$icamid]},cam=$camif/g" /boot/firmware/config.txt
 		else
 			read -p "Not a valid interface, press enter to continue"
+			return
 		fi
-   		# Get Camera model
-		printf "Cameras - Model 5\n-------\n"
-		#printf ${arr_camera[@]}
-		#printf ${!arr_camera[@]}
 	else # Autodetect
 		printf "Cameras\n-------\n"
 		rpicam-hello --list-cameras
