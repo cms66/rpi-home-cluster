@@ -55,6 +55,7 @@ setup_camera_csi()
 			return 0
 		else
 			read -p "CSI Camera autodetected ($cam), press enter to continue"
+		fi
 	fi
     udevadm control --reload-rules && udevadm trigger
 	read -p "CSI Camera setup done, press enter to continue"
