@@ -50,7 +50,7 @@ setup_camera_csi()
 	else # Autodetect
 		printf "Cameras\n-------\n"
 		cam=$(rpicam-hello --list-cameras 2>&1)
-		printf "$cam"
+		#printf "$cam"
 		if [[ "$cam" =~ "No cameras available" ]]; then
       		read -p "No cameras detected, press enter to continue"
 			return 0
