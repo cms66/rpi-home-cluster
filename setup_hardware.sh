@@ -38,7 +38,7 @@ setup_camera_csi() # TODO -check rpi version, use autodetect to list actions
       		read -p "No cameras detected, press enter to continue"
 			return 0
 		else
-      		read -p "Camera = $cam, press enter to continue"
+      		read -p "Camera = $cam\n press enter to continue"
 		fi
 	fi
     udevadm control --reload-rules && udevadm trigger
