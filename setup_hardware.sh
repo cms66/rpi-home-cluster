@@ -57,7 +57,7 @@ setup_camera_csi()
 
 setup_camera_csi_pi5()
 {
-	underline "Dual CSI setup" # Print underlined title
+	underline "Dual CSI setup - test" # Print underlined title
 	read -p "Pi5 setup done, press enter to continue"
 }
 
