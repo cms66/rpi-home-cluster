@@ -49,9 +49,8 @@ setup_camera_csi()
 		printf "Cameras\n-------\n"
 		rpicam-hello --list-cameras
 	fi
-	read -p "CSI camera setup done, press enter to continue"
     udevadm control --reload-rules && udevadm trigger
-	read -p "Camera setup done, press enter to continue"
+	read -p "CSI Camera setup done, press enter to continue"
 }
 
 setup_camera_usb()
