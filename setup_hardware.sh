@@ -68,7 +68,7 @@ setup_camera_csi_pi5()
 	else
 		read -p "Not a valid interface, press enter to continue"
 		#return
-		break
+		exit
 	fi
 	read -p "Pi 5 setup done for csi $camif, press enter to continue"
 }
