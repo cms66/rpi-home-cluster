@@ -21,15 +21,20 @@ setup_pcie()
 
 setup_camera_csi()
 {
-	apt-get -y install python3-picamera2 --no-install-recommends
+	# Check if camera setup has been done
+	if [ ! -e /etc/udev/rules.d/raspberrypi.rules ]; then
+    	apt-get -y install python3-picamera2 --no-install-recommends
+		# Fix non-sudo access
+    	echo "SUBSYSTEM==\"dma_heap\", GROUP=\"video\", MODE=\"0660\"" >> /etc/udev/rules.d/raspberrypi.rules
+	fi
+	
   	# Check RPi model (Pi5/CM5 dual camera and autodetect doesn't work)
 	pimod=$(check_pi_model)
 	if [ $pimod = "Pi5" ] || [ $pimod = "CM5" ]; then # Dual CSI available + dtoverlay needed per camera
 		read -p "Cam/DSI interface (0/1): " camif
 		if [ $camif = "0" ] || [ $camif = "1" ]; then # Valid interface
-			
-			read -p "Select Camera"
-			
+			printf ${arr_camera[@]}
+			read -p "Select Camera"		
 		else
 			read -p "Not a valid interface, press enter to continue"
 		fi
@@ -45,8 +50,6 @@ setup_camera_csi()
 
    	# Modify /boot/firmware/config.txt
     #echo "dtoverlay=imx708,cam0" >> /boot/firmware/config.txt
-    # Fix non-sudo access
-    echo "SUBSYSTEM==\"dma_heap\", GROUP=\"video\", MODE=\"0660\"" >> /etc/udev/rules.d/raspberrypi.rules
     udevadm control --reload-rules && udevadm trigger
 	read -p "Camera setup done, press enter to continue"
 }
