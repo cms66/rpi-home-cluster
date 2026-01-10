@@ -31,26 +31,34 @@ setup_camera_csi()
   	# Check RPi model (Pi5/CM5 dual camera and autodetect doesn't work)
 	pimod=$(check_pi_model)
 	if [ $pimod = "Pi5" ] || [ $pimod = "CM5" ]; then # Dual CSI available + dtoverlay needed per camera
-		read -p "Cam/DSI interface (0/1): " camif # Get Camera interface
-		if [ $camif = "0" ] || [ $camif = "1" ]; then # Valid interface
+		setup_camera_csi_pi5
+		#read -p "Cam/DSI interface (0/1): " camif # Get Camera interface
+		#if [ $camif = "0" ] || [ $camif = "1" ]; then # Valid interface
 			# Get Camera model
-			printf "Cameras\n-------\n"
-			for i in ${!arr_camera[@]}; do
-  				echo "$i - ${arr_camera[$i]}"
-			done
-			# Enable camera
-			read -p "Select Camera: " camid
-			sed -i "s/#dtoverlay=${arr_camera[$camid]},cam$camif/dtoverlay=${arr_camera[$camid]},cam$camif/g" /boot/firmware/config.txt
-		else
-			read -p "Not a valid interface, press enter to continue"
-			return
-		fi
+		#	printf "Cameras\n-------\n"
+		#	for i in ${!arr_camera[@]}; do
+  		#		echo "$i - ${arr_camera[$i]}"
+		#	done
+			# 
+			# Enable camera on interface
+		#	read -p "Select Camera: " camid
+		#	sed -i "s/#dtoverlay=${arr_camera[$camid]},cam$camif/dtoverlay=${arr_camera[$camid]},cam$camif/g" /boot/firmware/config.txt
+		#else
+		#	read -p "Not a valid interface, press enter to continue"
+		#	return
+		#fi
 	else # Autodetect
 		printf "Cameras\n-------\n"
 		rpicam-hello --list-cameras
 	fi
     udevadm control --reload-rules && udevadm trigger
 	read -p "CSI Camera setup done, press enter to continue"
+}
+
+setup_camera_csi_pi5()
+{
+	underline "Dual CSI setup" # Print underlined title
+	read -p "Pi5 setup done, press enter to continue"
 }
 
 setup_camera_usb()
