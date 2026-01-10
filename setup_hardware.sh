@@ -33,7 +33,9 @@ setup_camera_csi()
 	if [ $pimod = "Pi5" ] || [ $pimod = "CM5" ]; then # Dual CSI available + dtoverlay needed per camera
 		read -p "Cam/DSI interface (0/1): " camif
 		if [ $camif = "0" ] || [ $camif = "1" ]; then # Valid interface
-			printf ${arr_camera[@]}
+			for i in ${!arr_camera[@]}; do
+  				echo "element $i is ${arr_camera[$i]}"
+			done
 			read -p "Select Camera"		
 		else
 			read -p "Not a valid interface, press enter to continue"
