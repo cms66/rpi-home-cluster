@@ -38,7 +38,7 @@ setup_camera_csi()
 			for i in ${!arr_camera[@]}; do
   				echo "$i - ${arr_camera[$i]}"
 			done
-			read -p "Select Camera" camid
+			read -p "Select Camera: " camid
 			#echo "dtoverlay=imx708" >> /boot/firmware/config.txt
 			sed -i "s/#dtoverlay=${arr_camera[$icamid]}/dtoverlay=${arr_camera[$icamid]},cam=$camif/g" /boot/firmware/config.txt
 		else
