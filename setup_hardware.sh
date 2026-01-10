@@ -48,7 +48,7 @@ setup_camera_csi() # TODO -check rpi version, use autodetect to list actions
 		#	return
 		#fi
 	else # Autodetect
-		printf "Cameras\n-------\n"
+		#printf "Cameras\n-------\n"
 		cam=$(rpicam-hello --list-cameras 2>&1)
 		#printf "$cam"
 		if [[ "$cam" =~ "No cameras available" ]]; then
