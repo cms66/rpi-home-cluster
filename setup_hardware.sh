@@ -51,11 +51,11 @@ setup_camera_csi()
 		printf "Cameras\n-------\n"
 		cam=$(rpicam-hello --list-cameras)
 		printf "$cam"
-		if [ $cam == "No cameras available!" ]; then # Camera not detected
-			read -p "No CSI Camera detected, press enter to continue"
+		if [[ "$cam" =~ "No cameras available" ]]; then
+      		read -p "No cameras detected, press enter to continue"
 			return 0
 		else
-			read -p "CSI Camera autodetected ($cam), press enter to continue"
+      		read -p "Camera = $cam, press enter to continue"
 		fi
 	fi
     udevadm control --reload-rules && udevadm trigger
