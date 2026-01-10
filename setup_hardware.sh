@@ -51,7 +51,7 @@ setup_camera_csi()
 		printf "Cameras\n-------\n"
 		cam=$(rpicam-hello --list-cameras)
 		printf "$cam"
-		if [ $cam = "No cameras available!" ]; then # Camera not detected
+		if [ $cam == "No cameras available!" ]; then # Camera not detected
 			read -p "No CSI Camera detected, press enter to continue"
 			return 0
 		else
