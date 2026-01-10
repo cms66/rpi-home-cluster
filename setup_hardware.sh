@@ -39,8 +39,7 @@ setup_camera_csi()
   				echo "$i - ${arr_camera[$i]}"
 			done
 			read -p "Select Camera: " camid
-			#echo "dtoverlay=imx708" >> /boot/firmware/config.txt
-			sed -i "s/#dtoverlay=${arr_camera[$camid]}/dtoverlay=${arr_camera[$camid]},cam=$camif/g" /boot/firmware/config.txt
+			sed -i "s/#dtoverlay=${arr_camera[$camid]},cam=?/dtoverlay=${arr_camera[$camid]},cam=$camif/g" /boot/firmware/config.txt
 		else
 			read -p "Not a valid interface, press enter to continue"
 			return
