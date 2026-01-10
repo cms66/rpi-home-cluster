@@ -19,7 +19,7 @@ setup_pcie()
 	fi
 }
 
-setup_camera_csi()
+setup_camera_csi() # TODO -check rpi version, use autodetect to list actions
 {
 	# Check if camera setup has been done
 	if [ ! -e /etc/udev/rules.d/raspberrypi.rules ]; then
