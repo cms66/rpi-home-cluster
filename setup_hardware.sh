@@ -57,12 +57,20 @@ setup_camera_csi_pi5()
   			echo "$i - ${arr_camera[$i]}"
 		done
 		read -p "Select Camera: " camid
+		cams=$(cat /boot/firmware/config.txt | grep "cam$camif")
 		usercam=$(cat /boot/firmware/config.txt | grep "${arr_camera[$camid]},cam$camif")
+		for cam in $cams; do
+		printf "Camera = $cam\n"
+		done
 		firstchar=${usercam:0:1}
 		if [ $firstchar = "#" ]; then # Enable camera
 			# Disable cameras on selected interface
+			for i in ${!arr_camera[@]}; do
+  				#echo "$i - ${arr_camera[$i]}"
+				oldcam=$(cat /boot/firmware/config.txt | grep "cam$camif")
+			done
 			curcam=$(cat /boot/firmware/config.txt | grep "cam$camif")
-			printf "Cameras on $camif\n$curcam"
+			printf "Cameras on $camif\n$curcam\n"
 			#printf "Camera: $usercam = disabled \n"
 			strcam=${usercam:1}
 			sed -i "s/$usercam/$strcam/g" /boot/firmware/config.txt
