@@ -66,21 +66,6 @@ setup_camera_csi_pi5()
 		done
 		sed -i "s/$usercam/${usercam:1}/g" /boot/firmware/config.txt
 		printf "Camera: ${arr_camera[$camid]} enabled on CSI $camif\n"
-		#firstchar=${usercam:0:1}
-		#if [ $firstchar = "#" ]; then # Enable camera
-			# Disable cameras on selected interface
-			#for i in ${!arr_camera[@]}; do
-  				#echo "$i - ${arr_camera[$i]}"
-			#	oldcam=$(cat /boot/firmware/config.txt | grep "cam$camif")
-			#done
-			#curcam=$(cat /boot/firmware/config.txt | grep "cam$camif")
-			#printf "Cameras on $camif\n$curcam\n"
-			#printf "Camera: $usercam = disabled \n"
-			#strcam=${usercam:1}
-			#sed -i "s/$usercam/$strcam/g" /boot/firmware/config.txt
-			printf "Camera: ${arr_camera[$camid]} enabled on CSI $camif\n"
-		#fi
-		#udevadm control --reload-rules && udevadm trigger
 	else
 		read -p "Not a valid interface, press enter to continue"
 		return 0
