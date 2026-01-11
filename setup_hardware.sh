@@ -59,23 +59,27 @@ setup_camera_csi_pi5()
 		read -p "Select Camera: " camid
 		cams=$(cat /boot/firmware/config.txt | grep "cam$camif")
 		usercam=$(cat /boot/firmware/config.txt | grep "${arr_camera[$camid]},cam$camif")
-		for cam in $cams; do
-		printf "Camera = $cam\n"
+		for cam in $cams; do # Camera models on selected interface
+			if [ ! ${cam:0:1} = "#" ]; then # Disable
+				sed -i "s/$cam/#$cam/g" /boot/firmware/config.txt
+			fi
 		done
-		firstchar=${usercam:0:1}
-		if [ $firstchar = "#" ]; then # Enable camera
+		sed -i "s/$usercam/${usercam:1}/g" /boot/firmware/config.txt
+		printf "Camera: ${arr_camera[$camid]} enabled on CSI $camif\n"
+		#firstchar=${usercam:0:1}
+		#if [ $firstchar = "#" ]; then # Enable camera
 			# Disable cameras on selected interface
-			for i in ${!arr_camera[@]}; do
+			#for i in ${!arr_camera[@]}; do
   				#echo "$i - ${arr_camera[$i]}"
-				oldcam=$(cat /boot/firmware/config.txt | grep "cam$camif")
-			done
-			curcam=$(cat /boot/firmware/config.txt | grep "cam$camif")
-			printf "Cameras on $camif\n$curcam\n"
+			#	oldcam=$(cat /boot/firmware/config.txt | grep "cam$camif")
+			#done
+			#curcam=$(cat /boot/firmware/config.txt | grep "cam$camif")
+			#printf "Cameras on $camif\n$curcam\n"
 			#printf "Camera: $usercam = disabled \n"
-			strcam=${usercam:1}
-			sed -i "s/$usercam/$strcam/g" /boot/firmware/config.txt
+			#strcam=${usercam:1}
+			#sed -i "s/$usercam/$strcam/g" /boot/firmware/config.txt
 			printf "Camera: ${arr_camera[$camid]} enabled on CSI $camif\n"
-		fi
+		#fi
 		#udevadm control --reload-rules && udevadm trigger
 	else
 		read -p "Not a valid interface, press enter to continue"
