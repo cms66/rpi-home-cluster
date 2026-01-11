@@ -59,18 +59,17 @@ setup_camera_csi_pi5()
 		read -p "Select Camera: " camid
 		cams=$(cat /boot/firmware/config.txt | grep "cam$camif")
 		usercam=$(cat /boot/firmware/config.txt | grep "${arr_camera[$camid]},cam$camif")
-		for cam in $cams; do # Camera models on selected interface
+		for cam in $cams; do # Disable camera models on selected interface
 			if [ ! ${cam:0:1} = "#" ]; then # Disable
 				sed -i "s/$cam/#$cam/g" /boot/firmware/config.txt
 			fi
 		done
-		sed -i "s/$usercam/${usercam:1}/g" /boot/firmware/config.txt
+		sed -i "s/$usercam/${usercam:1}/g" /boot/firmware/config.txt # Enable selected camera
 		printf "Camera: ${arr_camera[$camid]} enabled on CSI $camif\n"
 	else
 		read -p "Not a valid interface, press enter to continue"
 		return 0
 	fi
-	#read -p "Pi 5 setup done for csi $camif, press enter to continue"
 }
 
 setup_camera_usb()
