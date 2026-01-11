@@ -16,6 +16,7 @@ setup_pcie()
 		fi
 	else
 		read -p "PCIe not available, press enter to continue"
+		return 0
 	fi
 }
 
@@ -59,17 +60,15 @@ setup_camera_csi_pi5()
 		usercam=$(cat /boot/firmware/config.txt | grep "${arr_camera[$camid]},cam$camif")
 		firstchar=${usercam:0:1}
 		if [ $firstchar = "#" ]; then # Enable camera
-			printf "Camera: $usercam = disabled \n"
+			#printf "Camera: $usercam = disabled \n"
 			strcam=${usercam:1}
-			printf "Camera: $strcam = enabled \n"
 			sed -i "s/$usercam/$strcam/g" /boot/firmware/config.txt
+			printf "Camera: ${arr_camera[$camid]} enabled on CSI $camif\n"
 		fi
-		printf "Camera = $usercam\n"
 		udevadm control --reload-rules && udevadm trigger
 	else
 		read -p "Not a valid interface, press enter to continue"
 		return 0
-		exit
 	fi
 	read -p "Pi 5 setup done for csi $camif, press enter to continue"
 }
