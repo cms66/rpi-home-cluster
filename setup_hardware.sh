@@ -57,7 +57,13 @@ setup_camera_csi_pi5()
 		done
 		read -p "Select Camera: " camid
 		usercam=$(cat /boot/firmware/config.txt | grep "${arr_camera[$camid]},cam$camif")
-		printf "Camera = $usercam"
+		firstchar=${usercam:0:1}
+		if [ firstchar = "#" ]; then # Enable camera
+			strcam="${usercam:1}"
+			sed -i 's/$usercam/$strcam/g' /boot/firmware/config.txt
+		fi
+		printf "Camera = $usercam\n"
+		udevadm control --reload-rules && udevadm trigger
 	else
 		read -p "Not a valid interface, press enter to continue"
 		return 0
