@@ -59,6 +59,7 @@ setup_camera_csi_pi5()
 		usercam=$(cat /boot/firmware/config.txt | grep "${arr_camera[$camid]},cam$camif")
 		firstchar=${usercam:0:1}
 		if [ firstchar = "#" ]; then # Enable camera
+			printf "Camera = $usercam\n"
 			strcam="${usercam:1}"
 			sed -i 's/$usercam/$strcam/g' /boot/firmware/config.txt
 		fi
