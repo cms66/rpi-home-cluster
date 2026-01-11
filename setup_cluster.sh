@@ -167,7 +167,7 @@ install_openmpi_server()
 	./configure --prefix=/usr/local --with-slurm=/usr/local --with-hwloc=/usr/local --with-pmix=/usr/local
 	make -j4
 	make install
-	#export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/usr/local/lib/openmpi"
+	export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/usr/local/lib/openmpi"
 	ldconfig
 	mpirun --version
 	read -p "OpenMPI server install done"
