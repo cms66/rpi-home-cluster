@@ -20,7 +20,7 @@ setup_pcie()
 	fi
 }
 
-setup_camera_csi() # TODO -check rpi version, use autodetect to list actions
+setup_camera_csi()
 {
 	# Check if camera setup has been done
 	if [ ! -e /etc/udev/rules.d/raspberrypi.rules ]; then
@@ -43,7 +43,7 @@ setup_camera_csi() # TODO -check rpi version, use autodetect to list actions
       		read -p "Camera available, press enter to continue"
 		fi
 	fi
-    udevadm control --reload-rules && udevadm trigger
+    #udevadm control --reload-rules && udevadm trigger
 	read -p "CSI Camera setup done, press enter to continue"
 }
 
@@ -60,17 +60,20 @@ setup_camera_csi_pi5()
 		usercam=$(cat /boot/firmware/config.txt | grep "${arr_camera[$camid]},cam$camif")
 		firstchar=${usercam:0:1}
 		if [ $firstchar = "#" ]; then # Enable camera
+			# Disable cameras on selected interface
+			curcam=$(cat /boot/firmware/config.txt | grep "cam$camif")
+			printf "Cameras on $camif\n$curcam"
 			#printf "Camera: $usercam = disabled \n"
 			strcam=${usercam:1}
 			sed -i "s/$usercam/$strcam/g" /boot/firmware/config.txt
 			printf "Camera: ${arr_camera[$camid]} enabled on CSI $camif\n"
 		fi
-		udevadm control --reload-rules && udevadm trigger
+		#udevadm control --reload-rules && udevadm trigger
 	else
 		read -p "Not a valid interface, press enter to continue"
 		return 0
 	fi
-	read -p "Pi 5 setup done for csi $camif, press enter to continue"
+	#read -p "Pi 5 setup done for csi $camif, press enter to continue"
 }
 
 setup_camera_usb()
