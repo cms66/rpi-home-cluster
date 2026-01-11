@@ -56,7 +56,7 @@ setup_camera_csi_pi5()
   			echo "$i - ${arr_camera[$i]}"
 		done
 		read -p "Select Camera: " camid
-		usercam=$(cat /boot/firmware/config.txt | grep "$camid,cam$camif")
+		usercam=$(cat /boot/firmware/config.txt | grep "${arr_camera[$camid]},cam$camif")
 		printf "Camera = $usercam"
 	else
 		read -p "Not a valid interface, press enter to continue"
