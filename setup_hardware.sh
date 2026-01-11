@@ -60,8 +60,9 @@ setup_camera_csi_pi5()
 		firstchar=${usercam:0:1}
 		if [ $firstchar = "#" ]; then # Enable camera
 			printf "Camera: $usercam = disabled \n"
-			strcam="${usercam:1}"
-			sed -i 's/$usercam/$strcam/g' /boot/firmware/config.txt
+			strcam=${usercam:1}
+			printf "Camera: $strcam = enabled \n"
+			sed -i "s/$usercam/$strcam/g" /boot/firmware/config.txt
 		fi
 		printf "Camera = $usercam\n"
 		udevadm control --reload-rules && udevadm trigger
