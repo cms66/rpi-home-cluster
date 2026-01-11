@@ -122,6 +122,7 @@ get_subnet_cidr()
 			dev=$wifi
 		else
 			printf "invalid option"
+			return 0
 		fi
 	else # Single connection
 		dev="$wifi$wired" 
