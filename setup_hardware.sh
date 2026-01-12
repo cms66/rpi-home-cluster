@@ -22,16 +22,22 @@ setup_pcie()
 
 setup_camera_csi()
 {
+	pimod=$(check_pi_model) # Check RPi model (Pi5/CM5 dual camera and autodetect doesn't work)
+	if [ $pimod = "Pi5" ] || [ $pimod = "CM5" ]; then
+		cam5=true
+	else
+		cam5=false
+	fi
 	# Check if camera setup has been done
-	if [ ! -e /etc/udev/rules.d/raspberrypi.rules ]; then
+	if [ ! -e /etc/udev/rules.d/raspberrypi.rules ]; then # Run once
     	apt-get -y install python3-picamera2 --no-install-recommends
 		# Fix non-sudo access
     	echo "SUBSYSTEM==\"dma_heap\", GROUP=\"video\", MODE=\"0660\"" >> /etc/udev/rules.d/raspberrypi.rules
+		if [ $cam5 = true ]; then
+			update_cam_config
+		fi
 	fi
-	
-  	# Check RPi model (Pi5/CM5 dual camera and autodetect doesn't work)
-	pimod=$(check_pi_model)
-	if [ $pimod = "Pi5" ] || [ $pimod = "CM5" ]; then # Dual CSI available + dtoverlay needed per camera
+	if [ $cam5 = true ]; then
 		setup_camera_csi_pi5
 	else # Autodetect
 		cam=$(rpicam-hello --list-cameras 2>&1)
@@ -57,10 +63,6 @@ update_cam_config()
 }
 setup_camera_csi_pi5()
 {
-	strconf=$(cat /boot/firmware/config.txt | grep "#Pi 5 Cameras")
-	if [ $strconf = "#Pi 5 Cameras" ]; then
-		update_cam_config
-	fi
 	underline "Pi 5 CSI setup" # Print underlined title
 	read -p "Cam/DSI interface (0/1): " camif # Get Camera interface
 	if [ $camif = "0" ] || [ $camif = "1" ]; then # Valid interface
