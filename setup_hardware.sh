@@ -49,6 +49,10 @@ setup_camera_csi()
 
 setup_camera_csi_pi5()
 {
+	for i in ${!arr_camera[@]}; do # Output camera options to config.txt
+  		echo "#${arr_camera[$i]},cam0" >> /boot/firmware/config.txt
+		echo "#${arr_camera[$i]},cam1" >> /boot/firmware/config.txt
+	done
 	underline "Pi 5 CSI setup" # Print underlined title
 	read -p "Cam/DSI interface (0/1): " camif # Get Camera interface
 	if [ $camif = "0" ] || [ $camif = "1" ]; then # Valid interface
