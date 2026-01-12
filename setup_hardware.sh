@@ -57,7 +57,7 @@ update_cam_config()
 }
 setup_camera_csi_pi5()
 {
-	strconf=$(cat /boot/firmware/config.txt | grep "#Pi 5 Cameras")
+	strconf=$(cat /boot/firmware/config.txt | grep -v ^$"#Pi 5 Cameras")
 	if [ $strconf = "" ]; then
 		update_cam_config
 	fi
