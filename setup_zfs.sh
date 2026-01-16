@@ -8,8 +8,6 @@ install_zfs_local()
 
 create_zfs_pool()
 {
-	read -p "Mount point: " inp
-	mntpoint=${inp%/}
 	# TODO - provide select from list for block size
     ashft=12 # Block size = 4K
     read -p "Pool name: " poolname # Get pool name
@@ -22,7 +20,7 @@ create_zfs_pool()
 	printf "Drive = $drvsel added\n"
 	printf "Drives = $drvlist added\n"
     #drvlist="/dev/disk/by-id/nvme-eui.343433314b9098850025384100000001 /dev/disk/by-id/nvme-eui.0000000625013207caf25b039a000594"
-    #zpool create -f -m $mntpoint -o ashift=$ashft $poolname $poolmode $drvlist
+    zpool create -f -o ashift=$ashft $poolname $poolmode $drvlist
 	read -p "Pool $poolname created, press enter to continue" input
 }
 
@@ -31,6 +29,14 @@ destroy_zfs_pool()
     pool=$(select_zpool)
 	zpool destroy $pool
     read -p "Press enter to continue" input
+}
+
+set_zfs_pool_mount()
+{
+	pool=$(select_zpool)
+	read -p "Mount point: " inp
+	mntpoint=${inp%/}
+	zfs set mountpoint=$mntpoint $pool
 }
 
 create_zfs_dataset()
@@ -48,7 +54,7 @@ check_zpool_status()
 
 select_zpool()
 {
-	PS3='Select Pool: '
+	PS3="Select Pool: "
 	select pool in $(zpool list | tail -n +2 | cut -d " " -f 1)
 	do
 		if [[ $pool != "" ]]
