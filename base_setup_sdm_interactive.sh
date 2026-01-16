@@ -20,20 +20,31 @@ create_users()
 	useradd -r -g munge -u $mungeid -d /var/lib/munge -s /sbin/nologin munge
 	groupadd -r -g $slurmid slurm
 	useradd -r -m -c "SLURM workload manager" -d /var/lib/slurm -u $slurmid -g slurm -s /bin/bash slurm
-	read -p "Users added, press any key to continue" inp
+	printf "%s\n" "Munge/Slurm users added"
 }
 
-read -p "Username: " usrname
-create_users
+setup_slurm_dirs()
+{
+	mkdir -p /var/spool/slurm
+    mkdir -p /var/log/slurm
+	chown -R slurm:slurm /var/log/slurm
+    chown -R slurm:slurm /var/spool/slurm
+	printf "%s\n" "Slurm local directories created"
+}
+
 set_default_shell
+create_users
+setup_slurm_dirs
 sed -i "s/rootwait/rootwait cgroup_enable=memory cgroup_memory=1 systemd.unified_cgroup_hierarchy=0 ipv6.disable=1/g" /boot/firmware/cmdline.txt
 sed -i 's/#PermitRootLogin\ prohibit-password/PermitRootLogin\ no/g' /etc/ssh/sshd_config
 sed -i "s/#PubkeyAuthentication yes/PubkeyAuthentication yes/g" /etc/ssh/sshd_config
 touch /etc/cloud/cloud-init.disabled
 sed -i "s/#FallbackNTP/FallbackNTP/g" /etc/systemd/timesyncd.conf
 sed /etc/default/rpi-eeprom-update -i -e "s/^FIRMWARE_RELEASE_STATUS.*/FIRMWARE_RELEASE_STATUS=\"latest\"/"
+read -p "Username: " usrname
 echo "alias spo=\"sudo poweroff\"" >> /home/$usrname/.bashrc
 echo "alias spr=\"sudo reboot\"" >> /home/$usrname/.bashrc
 echo "alias lsb=\"sudo udevadm trigger; lsblk\"" >> /home/$usrname/.bashrc
 mkdir -p /data/archive /data/backup /data/current /data/local
 chown -R $usrname:$usrname /data/*
+read -p "Interactive setup done, press any key to continue"
