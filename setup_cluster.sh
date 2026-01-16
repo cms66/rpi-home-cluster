@@ -47,10 +47,10 @@ setup_munge_client()
 #----------------------
 install_slurm_server()
 {
-	create_slurm_dirs
+	create_slurm_dirs s
 	build_slurm
 	setup_slurm_control
-	setup_slurm_compute
+	setup_slurm_compute # Optional runs as head and compute node
 	setup_slurm_all
 	yes | sudo ufw allow from $localnet to any
 	read -p "Slurm server install done"
@@ -59,11 +59,8 @@ install_slurm_server()
 install_slurm_client()
 {
 	create_slurm_dirs
-	setup_slurm_control
 	setup_slurm_compute
 	setup_slurm_all
-	#read -p "Headnode: " hnode
-	#hip = $(cat /etc/hosts)
 	yes | sudo ufw allow from 192.168.0.1 to any
 	read -p "Slurm client install done"
 	ldconfig
@@ -84,37 +81,20 @@ build_slurm()
 
 update_slurm_conf()
 {
-	git_pull_setup q # Get latest conf file
-	rm -f /etc/slurm/*.conf
-	cp -f /home/$usrname/.pisetup/$gitrepo/*.conf /etc/slurm/
-	chown -R slurm:slurm /etc/slurm
-	printf "Restarting slurmd\n"
-	response="$(systemctl restart slurmd 2>&1)"
-	if [[ $? -eq 0 ]]; then
-    	read -p "Success: $response, press any key to continue"
-	else
-    	read -p "Error: $response, press any key to continue"
-		#exit
-	fi
-	printf "Restarting slurmctld\n"
-	response="$(systemctl restart slurmctld 2>&1)"
-	if [[ $? -eq 0 ]]; then
-    	read -p "Success: $response, press any key to continue"
-	else
-    	read -p "Error: $response, press any key to continue"
-		#exit
-	fi
-	read -p "Slurm config update done"
+	read -p "Slurm update config is no longer used (shared location), press any key to continue"
 }
 
 create_slurm_dirs()
 {
-    # Create Directories
-	mkdir -p /usr/local/etc/slurm
+	# Server only
+	if [ $1 = "s" ];then
+		mkdir -p /usr/local/etc/slurm
+		chown -R slurm:slurm /usr/local/etc/slurm
+	fi
+    # Create Directories 	
     mkdir -p /var/spool/slurm
     mkdir -p /var/log/slurm
     # Set ownership/permissions
-	chown -R slurm:slurm /usr/local/etc/slurm
 	chown -R slurm:slurm /var/log/slurm
     chown -R slurm:slurm /var/spool/slurm
 }
@@ -144,8 +124,6 @@ setup_slurm_compute()
 
 setup_slurm_all()
 {
-	cp $usrpath/.pisetup/$repo/*.conf /usr/local/etc/slurm/
-	chown -R slurm:slurm /usr/local/etc/slurm
 	chown -R slurm:slurm /var/log/slurm
 	chown -R slurm:slurm /var/spool/slurm
 	chmod 755 /var/spool/slurm*
