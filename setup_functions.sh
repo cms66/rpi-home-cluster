@@ -194,7 +194,9 @@ list_selection()
 	#if []; then
 	#fi
 	#select opt in $1/*
-	read -p "testing list selection $1"
+	printf "\nList selection prompt = $1\n"
+	printf "List selection type = $2\n"
+	read -p "Test done"
 }
 
 # Source setup shell scripts in same directory
