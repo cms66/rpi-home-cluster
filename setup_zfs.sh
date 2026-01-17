@@ -38,13 +38,13 @@ import_zfs_pool()
 	do
 		if [[ $pool != "Back" ]]
 		then
-			echo "Selected: $pool"
+			zpool import -f $pool
+			read -p "$pool import done, press enter to continue" input
 			break
 		else
 			break
 		fi
 	done
-	read -p "Pool mount done, Press enter to continue" input
 }
 
 set_zfs_pool_mount()
