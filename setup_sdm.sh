@@ -164,8 +164,12 @@ burn_sdm_image()
 		read -p "Run rpiboot for Compute Module? (Y/N): " inp
 		if [[ ${inp,} = "y" ]]; then
 			piboot=$(timeout 60 rpiboot | tail -n 1)
-			#if [ $piboot = "" ]; then
-			#fi
+			if [ $piboot = "Second stage boot server done" ]; then
+				bootres="Drive available"
+			else
+				bootres="No drive available"
+			fi
+			else
 			read -p "Outcome: $piboot, press any key to continue"
 		fi
 		udevadm control --reload-rules && udevadm trigger
