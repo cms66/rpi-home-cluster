@@ -249,6 +249,6 @@ list_selection()
 
 test_func()
 {
-	list_selection "List prompt" d
+	list_selection "List prompt" d /data/
 	read -p "Test done, press enter to continue"
 }
