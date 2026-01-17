@@ -164,7 +164,7 @@ burn_sdm_image()
 		read -p "Run rpiboot for Compute Module? (Y/N): " inp
 		if [[ ${inp,} = "y" ]]; then
 			piboot=$(timeout 60 rpiboot | tail -n 1)
-			if [ $piboot = "Second stage boot server done" ]; then
+			if [[ $piboot = "Second stage boot server done" ]]; then
 				bootres="Drive available"
 			else
 				bootres="No drive available"
