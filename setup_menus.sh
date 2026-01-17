@@ -17,7 +17,7 @@ declare -a mnuMainFull=(
 "SSH keys#show_menu mnuSSHFull"
 "Data Management#test_func"
 "Check logs#check_logs"
-"Test list selection#list_selection"
+"Test list selection#list_selection 'Test prompt in single quoes'"
 "Quit#break 2"
 )
 
