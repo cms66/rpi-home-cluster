@@ -180,25 +180,6 @@ select_list() # args- 1 = path, 2 = prompt
 	done
 }
 
-list_selection()
-{
-	# Args
-	# - Prompt
-	# - List Type
-	#	- Array
-	#	- Directory
-	#	- File
-	#	- Zpool
-	
-	#PS3="Select $1: "
-	#if []; then
-	#fi
-	#select opt in $1/*
-	printf "\nList selection prompt = $1\n"
-	printf "List selection type = $2\n"
-	read -p "Test done"
-}
-
 # Source setup shell scripts in same directory
 update_source()
 {
@@ -243,6 +224,27 @@ check_logs()
 	underline "Slurm"
 	#systemctl status slurmd.service
 	read -p "Press enter to continue"
+}
+
+list_selection()
+{
+	# Args
+	# 1 - Prompt
+	# 2 - List Type
+	#		- Array
+	#		- Directory
+	#		- File
+	#		- Zpool
+	# 3	- List root (for file/dir)
+	#PS3="Select $1: "
+	#if []; then
+	#fi
+	#select opt in $1/*
+	printf "\nList selection prompt = $1\n"
+	printf "List selection type = $2\n"
+	printf "List root = $3\n"
+	
+	read -p "Test done"
 }
 
 test_func()
