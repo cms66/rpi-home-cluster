@@ -35,7 +35,7 @@ setup_slurm_dirs()
 set_default_shell
 create_users
 setup_slurm_dirs
-sed -i "s/rootwait/rootwait cgroup_enable=memory cgroup_memory=1 systemd.unified_cgroup_hierarchy=0 ipv6.disable=1/g" /boot/firmware/cmdline.txt
+sed -i "s/rootwait/rootwait cgroup_enable=cpuset cgroup_memory=1 cgroup_enable=memory swapaccount=1 systemd.unified_cgroup_hierarchy=0 ipv6.disable=1/g" /boot/firmware/cmdline.txt
 sed -i 's/#PermitRootLogin\ prohibit-password/PermitRootLogin\ no/g' /etc/ssh/sshd_config
 sed -i "s/#PubkeyAuthentication yes/PubkeyAuthentication yes/g" /etc/ssh/sshd_config
 touch /etc/cloud/cloud-init.disabled
