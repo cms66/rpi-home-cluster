@@ -162,7 +162,7 @@ burn_sdm_image()
 		imgburn=$imgdir/current/$imgsel
 		# Check if rpiboot needed (for Compute Module mmcblk drive)
 		read -p "Run rpiboot for Compute Module? (Y/N): " inp
-		if [[ ${inp,} = "y" ]]; then
+		if [[ ${inp,} = "y" ]]; then # Try to flash CM MMC drive with timeout
 			piboot=$(timeout 60 rpiboot | tail -n 1)
 			if [[ $piboot = "Second stage boot server done" ]]; then
 				bootres="Drive available"
@@ -170,7 +170,7 @@ burn_sdm_image()
 				bootres="No drive available"
 			fi
 			else
-			read -p "Outcome: $piboot, press any key to continue"
+			read -p "Outcome: $bootres, press any key to continue"
 		fi
 		udevadm control --reload-rules && udevadm trigger
 		drvsel=$(select_list "/dev/disk/by-id/" "Drive") # args- 1 = path, 2 = prompt
