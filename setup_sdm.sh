@@ -163,7 +163,7 @@ burn_sdm_image()
 		# Check if rpiboot needed (for Compute Module mmcblk drive)
 		read -p "Run rpiboot for Compute Module? (Y/N): " inp
 		if [[ ${inp,} = "y" ]]; then
-			piboot=$(timeout 10 rpiboot | tail -n 1)
+			piboot=$(timeout 60 rpiboot | tail -n 1)
 			#if [ $piboot = "" ]; then
 			#fi
 			read -p "Outcome: $piboot, press any key to continue"
