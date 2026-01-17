@@ -31,6 +31,11 @@ destroy_zfs_pool()
     read -p "Press enter to continue" input
 }
 
+import_zfs_pool()
+{
+	read -p "TODO, Press enter to continue" input
+}
+
 set_zfs_pool_mount()
 {
 	pool=$(select_zpool)
