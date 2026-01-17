@@ -164,13 +164,15 @@ burn_sdm_image()
 		read -p "Run rpiboot for Compute Module? (Y/N): " inp
 		if [[ ${inp,} = "y" ]]; then
 			piboot=$(timeout 10 rpiboot | tail -n 1)
+			#if [ $piboot = "" ]; then
+			#fi
 			read -p "Outcome: $piboot, press any key to continue"
 		fi
 		udevadm control --reload-rules && udevadm trigger
-		#drvsel=$(select_list "/dev/disk/by-id/" "Drive") # args- 1 = path, 2 = prompt
-		drvlist=$(lsblk | cut -f 1 -d " " | sed '1d')
+		drvsel=$(select_list "/dev/disk/by-id/" "Drive") # args- 1 = path, 2 = prompt
+		#drvlist=$(lsblk | cut -f 1 -d " " | sed '1d')
 		#printf "Drives\n$drvlist\n"
-		drvsel=$(select_list $drvlist "Drive")
+		#drvsel=$(select_list $drvlist "Drive")
 		read -p "$drvsel selected - Continue (Y/N)" inp
 		if [[ ${inp,} = "y" ]]; then
 			read -p "Hostname: " inphost
