@@ -34,9 +34,9 @@ destroy_zfs_pool()
 import_zfs_pool()
 {
 	PS3="Select Pool: "
-		select pool in $(zpool import | grep "pool:" | tr -d " " | cut -d ":" -f 2)
+		select pool in $(zpool import | grep "pool:" | tr -d " " | cut -d ":" -f 2) "back"
 	do
-		if [[ $pool != "" ]]
+		if [[ $pool != "back" ]]
 		then
 			echo "Selected: $pool"
 			break
