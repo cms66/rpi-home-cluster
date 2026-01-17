@@ -6,7 +6,7 @@ ConditionPathExists=/usr/local/etc/slurm/slurm.conf
 
 [Service]
 Type=notify
-EnvironmentFile=-/etc/sysconfig/slurmctld
+#EnvironmentFile=-/etc/sysconfig/slurmctld
 EnvironmentFile=-/etc/default/slurmctld
 User=slurm
 Group=slurm
