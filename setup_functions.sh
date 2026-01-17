@@ -242,7 +242,12 @@ list_selection()
 	#if []; then
 	#fi
 	select opt in $3/*
-	
+	do
+		if [[ $opt != "" ]]; then
+			echo "$opt"
+			break
+		fi
+	done
 	printf "\nList selection prompt = $1\n"
 	printf "List selection type = $2\n"
 	printf "List root = $3\n"
