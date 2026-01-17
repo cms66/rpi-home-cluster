@@ -140,7 +140,8 @@ install_mpi4py_server()
 	pip install mpi4py
 	deactivate
 	# Make available to all nodes
-	cp -r .venv/lib/python3.13/site-packages/mpi4py* /usr/local/lib/python3.13/dist-packages
+	cp -r .venv/lib/python3.13/site-packages/mpi4py /usr/local/lib/python3.13/dist-packages
+	cp -r .venv/lib/python3.13/site-packages/mpi4py-*-info /usr/local/lib/python3.13/dist-packages
 }
 
 #--------------------------------
