@@ -129,6 +129,7 @@ get_subnet_cidr()
  	export localnet=$(nmcli -t device show $dev | grep "ROUTE\[1\]" | cut -f 2 -d "=" | tr -d '[:blank:]' | sed "s/,nh//")
 	#printf "Device = $dev | localnet = $localnet\n"
 }
+
 check_pi_model()
 {
 	pimodel=$(cat /sys/firmware/devicetree/base/model | cut -d " " -f3- | tr -d "\0")
@@ -177,6 +178,23 @@ select_list() # args- 1 = path, 2 = prompt
 			break
 		fi
 	done
+}
+
+list_selection()
+{
+	# Args
+	# - Prompt
+	# - List Type
+	#	- Array
+	#	- Directory
+	#	- File
+	#	- Zpool
+	
+	#PS3="Select $1: "
+	#if []; then
+	#fi
+	#select opt in $1/*
+	read -p "testing list selection $1"
 }
 
 # Source setup shell scripts in same directory
