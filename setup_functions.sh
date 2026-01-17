@@ -245,3 +245,7 @@ check_logs()
 	read -p "Press enter to continue"
 }
 
+test_func()
+{
+	read -p "Test done, press enter to continue"
+}
