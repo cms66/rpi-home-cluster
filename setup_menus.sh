@@ -15,9 +15,7 @@ declare -a mnuMainFull=(
 "Update system#update_system"
 "System summary#show_system_summary"
 "SSH keys#show_menu mnuSSHFull"
-"Data Management#test_func"
 "Check logs#check_logs"
-"Test list selection#list_selection "Test prompt in double quoes" test2"
 "Quit#break 2"
 )
 
