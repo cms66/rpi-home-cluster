@@ -230,16 +230,19 @@ list_selection()
 {
 	# Args
 	# 1 - Prompt
-	# 2 - List Type
+	# 2 - List Type (a/d/f/z)
 	#		- Array
 	#		- Directory
 	#		- File
 	#		- Zpool
 	# 3	- List root (for file/dir)
-	#PS3="Select $1: "
+
+	# Show list
+	PS3="Select $1: "
 	#if []; then
 	#fi
-	#select opt in $1/*
+	select opt in $3/*
+	
 	printf "\nList selection prompt = $1\n"
 	printf "List selection type = $2\n"
 	printf "List root = $3\n"
