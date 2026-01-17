@@ -16,6 +16,7 @@ declare -a mnuMainFull=(
 "System summary#show_system_summary"
 "SSH keys#show_menu mnuSSHFull"
 "Check logs#check_logs"
+"Test#test_func"
 "Quit#break 2"
 )
 
