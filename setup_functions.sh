@@ -257,6 +257,6 @@ list_selection()
 
 test_func()
 {
-	list_selection "List prompt" d /data/
-	read -p "Test done, press enter to continue"
+	list_selection "List test" d /data/
+	read -p "List test done, press enter to continue"
 }
