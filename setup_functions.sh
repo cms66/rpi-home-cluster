@@ -247,5 +247,6 @@ check_logs()
 
 test_func()
 {
+	list_selection "List prompt" d
 	read -p "Test done, press enter to continue"
 }
