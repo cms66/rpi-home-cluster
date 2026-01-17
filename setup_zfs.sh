@@ -33,6 +33,15 @@ destroy_zfs_pool()
 
 import_zfs_pool()
 {
+	PS3="Select Pool: "
+		select pool in $(zpool import | grep "pool:" | tr -d " " | sed -i "s/pool://g")
+	do
+		if [[ $pool != "" ]]
+		then
+			echo "$pool"
+			break
+		fi
+	done
 	read -p "TODO, Press enter to continue" input
 }
 
