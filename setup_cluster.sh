@@ -73,6 +73,7 @@ install_slurm_client()
 
 build_slurm()
 {
+	cd $usrpath
 	wget -O slurm.tar.bz https://download.schedmd.com/slurm/slurm-25.11.0.tar.bz2
 	tar -xvf slurm.tar.bz
 	cd slurm-25.11.0
@@ -81,6 +82,8 @@ build_slurm()
 	make contrib
 	make all install
 	ldconfig
+	cd $usrpath
+	rm -rf slurm*
 	read -p "Slurm build/install done"
 }
 
@@ -120,8 +123,7 @@ setup_slurm_all()
 #-------------------------
 install_openmpi_server()
 {
-	#install_cluster_deps
-	#rm -rf openmpi*
+	cd $usrpath
 	wget -O openmpi.tar.gz https://download.open-mpi.org/release/open-mpi/v5.0/openmpi-5.0.9.tar.gz
 	tar -xzf openmpi.tar.gz
 	rm -f openmpi.tar.gz
@@ -132,6 +134,8 @@ install_openmpi_server()
 	make install
 	export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/usr/local/lib/openmpi"
 	ldconfig
+	cd $usrpath
+	rm -rf openmpi*
 	mpirun --version
 	read -p "OpenMPI server install done"
 }
@@ -166,6 +170,7 @@ install_server_plugins()
 
 install_hwloc()
 {
+	cd $usrpath
 	wget -O hwloc.tar.gz https://download.open-mpi.org/release/hwloc/v2.12/hwloc-2.12.2.tar.gz
 	tar -xvf hwloc.tar.gz
 	cd hwloc-2.12.2
@@ -173,12 +178,14 @@ install_hwloc()
 	make -j4
 	make all install
 	ldconfig
-	#rm -rf $usrpath/hwloc*
+	cd $usrpath
+	rm -rf hwloc*
 	read -p "hwloc install done, press enter to continue"
 }
 
 install_pmix()
 {
+	cd $usrpath
 	wget -O pmix.tar.gz https://github.com/openpmix/openpmix/releases/download/v5.0.9/pmix-5.0.9.tar.gz
 	tar -xvf pmix.tar.gz
 	cd pmix-5.0.9
@@ -186,6 +193,8 @@ install_pmix()
 	make -j4
 	make all install
 	ldconfig
+	cd $usrpath
+	rm -rf pmix*
 	read -p "pmix install done, press enter to continue"
 }
 
