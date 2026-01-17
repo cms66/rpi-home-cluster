@@ -107,7 +107,13 @@ setup_slurm_compute()
 		touch /etc/default/slurmd
 		cp -f $usrpath/.pisetup/$repo/slurmd.service /lib/systemd/system/
 		systemctl enable slurmd
+		read -p "Start slurmd service (Y/N)" inp
+		if [[ ${inp,} = "y" ]]; then
+			systemctl start slurmd
+			systemctl status slurmd
+		fi
 	fi
+	read -p "Slurm compute node done, press any key to continue"
 }
 
 setup_slurm_all()
