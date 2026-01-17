@@ -164,7 +164,7 @@ burn_sdm_image()
 		read -p "Run rpiboot for Compute Module? (Y/N): " inp
 		if [[ ${inp,} = "y" ]]; then
 			piboot=$(rpiboot | tail -n 1)
-			read -p "Outcome: $piboot"
+			read -p "Outcome: $piboot, press any key to continue"
 		fi
 		udevadm control --reload-rules && udevadm trigger
 		#drvsel=$(select_list "/dev/disk/by-id/" "Drive") # args- 1 = path, 2 = prompt
