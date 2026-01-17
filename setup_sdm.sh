@@ -163,7 +163,7 @@ burn_sdm_image()
 		# Check if rpiboot needed (for Compute Module mmcblk drive)
 		read -p "Run rpiboot for Compute Module? (Y/N): " inp
 		if [[ ${inp,} = "y" ]]; then
-			piboot=$(rpiboot)
+			piboot=$(rpiboot | tail -n 1)
 			read -p "Outcome: $piboot"
 		fi
 		udevadm control --reload-rules && udevadm trigger
