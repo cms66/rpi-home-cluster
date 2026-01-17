@@ -84,6 +84,8 @@ declare -a mnuZFSFull=(
 "Install ZFS#install_zfs_local"
 "Create Pool#create_zfs_pool"
 "Destroy Pool#destroy_zfs_pool"
+"Import Pool#import_zfs_pool"
+"Set Pool mount#set_zfs_pool_mount"
 "Check Pool status#check_zpool_status"
 "Back#break 2"
 )
