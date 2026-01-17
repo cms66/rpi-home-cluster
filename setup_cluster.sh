@@ -56,6 +56,7 @@ install_slurm_server()
 	setup_slurm_control
 	setup_slurm_compute # Optional runs as head and compute node
 	setup_slurm_all
+	get_subnet_cidr
 	yes | sudo ufw allow from $localnet to any
 	read -p "Slurm server install done"
 }
@@ -64,6 +65,7 @@ install_slurm_client()
 {
 	setup_slurm_compute
 	setup_slurm_all
+	get_subnet_cidr
 	yes | sudo ufw allow from 192.168.0.1 to any
 	read -p "Slurm client install done"
 	ldconfig
