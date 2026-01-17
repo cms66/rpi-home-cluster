@@ -47,7 +47,11 @@ setup_munge_client()
 #----------------------
 install_slurm_server()
 {
-	create_slurm_dirs s
+	mkdir -p /usr/local/etc/slurm
+	cp -f $usrpath/.pisetup/$repo/slurm.conf /usr/local/etc/slurm/
+	cp -f $usrpath/.pisetup/$repo/cgroup.conf /usr/local/etc/slurm/
+	cp -f $usrpath/.pisetup/$repo/cgroup_allowed_devices_file.conf /usr/local/etc/slurm/
+	chown -R slurm:slurm /usr/local/etc/slurm
 	build_slurm
 	setup_slurm_control
 	setup_slurm_compute # Optional runs as head and compute node
@@ -58,7 +62,6 @@ install_slurm_server()
 
 install_slurm_client()
 {
-	create_slurm_dirs
 	setup_slurm_compute
 	setup_slurm_all
 	yes | sudo ufw allow from 192.168.0.1 to any
@@ -77,26 +80,6 @@ build_slurm()
 	make all install
 	ldconfig
 	read -p "Slurm build/install done"
-}
-
-update_slurm_conf()
-{
-	read -p "Slurm update config is no longer used (shared location), press any key to continue"
-}
-
-create_slurm_dirs()
-{
-	# Server only
-	if [ $1 = "s" ];then
-		mkdir -p /usr/local/etc/slurm
-		chown -R slurm:slurm /usr/local/etc/slurm
-	fi
-    # Create Directories 	
-    mkdir -p /var/spool/slurm
-    mkdir -p /var/log/slurm
-    # Set ownership/permissions
-	chown -R slurm:slurm /var/log/slurm
-    chown -R slurm:slurm /var/spool/slurm
 }
 
 setup_slurm_control()
