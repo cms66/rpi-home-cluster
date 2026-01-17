@@ -157,9 +157,16 @@ burn_sdm_image()
 	# Select image
  	imgsel=$(select_list "$imgdir/current" "Image" | awk -F "/" '{print $NF}')
 	read -p "$imgsel selected - Continue (Y/N)" inp
+	# Select drive
 	if [[ ${inp,} = "y" ]]; then
 		imgburn=$imgdir/current/$imgsel
-		udevadm trigger
+		# Check if rpiboot needed (for Compute Module mmcblk drive)
+		read -p "Run rpiboot for Compute Module? (Y/N): " inp
+		if [[ ${inp,} = "y" ]]; then
+			piboot=$(rpiboot)
+			read -p "Outcome: $piboot"
+		fi
+		udevadm control --reload-rules && udevadm trigger
 		#drvsel=$(select_list "/dev/disk/by-id/" "Drive") # args- 1 = path, 2 = prompt
 		drvsel=$(select_list "$(lsblk | cut -f 1 -d " " | sed "s/[^[:alnum:]]//g")" "Drive")
 		read -p "$drvsel selected - Continue (Y/N)" inp
