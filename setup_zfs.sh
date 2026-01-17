@@ -34,7 +34,7 @@ destroy_zfs_pool()
 import_zfs_pool()
 {
 	PS3="Select Pool: "
-		select pool in $(zpool import | grep "pool:" | tr -d " " | sed -i "s/pool://g")
+		select pool in $(zpool import | grep "pool:" | tr -d " " | cut -d ":" -f 2)
 	do
 		if [[ $pool != "" ]]
 		then
