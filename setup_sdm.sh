@@ -169,8 +169,8 @@ burn_sdm_image()
 		udevadm control --reload-rules && udevadm trigger
 		#drvsel=$(select_list "/dev/disk/by-id/" "Drive") # args- 1 = path, 2 = prompt
 		drvlist=$(lsblk | cut -f 1 -d " " | sed "s/[^[:alnum:]]//g" | sed '1d')
-		printf "Drives\n$drvlist\n"
-		#drvsel=$(select_list "$(lsblk | cut -f 1 -d " " | sed "s/[^[:alnum:]]//g" | sed '1d')" "Drive")
+		#printf "Drives\n$drvlist\n"
+		drvsel=$(select_list $drvlist "Drive")
 		read -p "$drvsel selected - Continue (Y/N)" inp
 		if [[ ${inp,} = "y" ]]; then
 			read -p "Hostname: " inphost
