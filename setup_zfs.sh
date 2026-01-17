@@ -38,7 +38,7 @@ import_zfs_pool()
 	do
 		if [[ $pool != "" ]]
 		then
-			echo "$pool"
+			echo "Selected: $pool"
 			break
 		fi
 	done
