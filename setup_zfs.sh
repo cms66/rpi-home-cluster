@@ -34,15 +34,17 @@ destroy_zfs_pool()
 import_zfs_pool()
 {
 	PS3="Select Pool: "
-		select pool in $(zpool import | grep "pool:" | tr -d " " | cut -d ":" -f 2) "back"
+		select pool in $(zpool import | grep "pool:" | tr -d " " | cut -d ":" -f 2) "Back"
 	do
-		if [[ $pool != "back" ]]
+		if [[ $pool != "Back" ]]
 		then
 			echo "Selected: $pool"
 			break
+		else
+			break
 		fi
 	done
-	read -p "TODO, Press enter to continue" input
+	read -p "Pool mount done, Press enter to continue" input
 }
 
 set_zfs_pool_mount()
