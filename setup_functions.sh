@@ -241,7 +241,7 @@ list_selection()
 	PS3="Select $1: "
 	if [ $2 = "a" ]; then # Array
 		for i in ${!arr_camera[@]}; do
-			echo "${!arr_camera[$i]}"
+			echo "${arr_camera[$i]}"
 		done
 		read -p "Array, press any key to continue"
 	elif [ $2 = "d" ]; then # Directories
