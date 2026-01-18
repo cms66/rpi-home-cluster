@@ -26,7 +26,6 @@ create_zfs_pool()
 
 destroy_zfs_pool()
 {
-    #pool=$(select_zpool)
 	pool=$(list_selection "zpool" z)
 	zpool destroy $pool
     read -p "Press enter to continue" input
@@ -34,23 +33,24 @@ destroy_zfs_pool()
 
 import_zfs_pool()
 {
-	PS3="Select Pool: "
-		select pool in $(zpool import | grep "pool:" | tr -d " " | cut -d ":" -f 2) "Back"
-	do
-		if [[ $pool != "Back" ]]
-		then
-			zpool import -f $pool
-			read -p "$pool import done, press enter to continue" input
-			break
-		else
-			break
-		fi
-	done
+	pool=$(list_selection "zpool" z) # TODO needs extra option for list_selection
+	#PS3="Select Pool: "
+	#	select pool in $(zpool import | grep "pool:" | tr -d " " | cut -d ":" -f 2) "Back"
+	#do
+	#	if [[ $pool != "Back" ]]
+	#	then
+	#		zpool import -f $pool
+	#		read -p "$pool import done, press enter to continue" input
+	#		break
+	#	else
+	#		break
+	#	fi
+	#done
 }
 
 set_zfs_pool_mount()
 {
-	pool=$(select_zpool)
+	pool=$(list_selection "zpool" z)
 	read -p "Mount point: " inp
 	mntpoint=${inp%/}
 	zfs set mountpoint=$mntpoint $pool
@@ -63,7 +63,6 @@ create_zfs_dataset()
 
 check_zpool_status()
 {
-    #pool=$(select_zpool)
 	pool=$(list_selection "zpool" z)
 	zpool status $pool
 	zfs get compression $pool
