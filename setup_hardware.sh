@@ -63,6 +63,7 @@ update_cam_config()
 }
 setup_camera_csi_pi5()
 {
+	# TODO - use list_selection function
 	underline "Pi 5 CSI setup" # Print underlined title
 	read -p "Cam/DSI interface (0/1): " camif # Get Camera interface
 	if [ $camif = "0" ] || [ $camif = "1" ]; then # Valid interface
