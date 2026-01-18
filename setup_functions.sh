@@ -244,7 +244,7 @@ list_selection()
 		arrlist=("${!arrin}")
 	elif [ $2 = "b" ]; then # Block device - TODO filter
 		#basedir=${3%/}
-		cmd="lsblk"
+		cmd="lsblk | tr -cd '[:alnum:]._-'"
 		while read item
 		do
 			arrlist+=( "$item" )			
@@ -291,12 +291,13 @@ test_func()
 {
 	#usrsel=$(list_selection "camera" a arr_camera) # Works
 	#read -p "Selection = $usrsel, press enter to continue"
-	#usrsel=$(list_selection "drive" b /dev/disk/by-id) # TODO
+	usrsel=$(list_selection "drive" b) # TODO
 	#read -p "Selection = $usrsel, press enter to continue"
 	#usrsel=$(list_selection "directory" d /data/current) # Works
 	#read -p "Selection = $usrsel, press enter to continue"
 	#usrsel=$(list_selection "file" f /data/current/src) # Works
 	#read -p "Selection = $usrsel, press enter to continue"
 	#usrsel=$(list_selection "zpool" z) # Works
-	read -p "press enter to continue"
+	read -p "Selection = $usrsel, press enter to continue"
+	#read -p "press enter to continue"
 }
