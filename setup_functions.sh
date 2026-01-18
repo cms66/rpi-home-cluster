@@ -288,16 +288,3 @@ list_selection()
 	done
 }
 
-test_func()
-{
-	#read -p "Prompt: " inp1
-	#read -p "Type (a/d/f/z): " inp2
-	#read -p "Root: " inp3
-	#printf "Selection = $(list_selection "test - a" a ${arr_camera[@]})\n"
-	#printf "Selection = $(list_selection "test - d" d /data/current)\n"
-	#printf "Selection = $(list_selection "test - f" f /data/current/src)\n"
-	#printf "Selection = $(list_selection "test - z" z)\n"
-	#printf "Selection = $(list_selection "test - x" x)\n"
-	usrsel=$(list_selection "test - x" x)
-	printf "usrsel"
-}
