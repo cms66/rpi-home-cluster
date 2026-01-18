@@ -166,7 +166,7 @@ burn_sdm_image()
 		# Check if rpiboot needed (for Compute Module mmcblk drive)
 		read -p "Run rpiboot for Compute Module? (Y/N): " inp
 		if [[ ${inp,} = "y" ]]; then # Try to flash CM MMC drive with timeout
-			piboot=$(timeout 60 rpiboot | tail -n 1)
+			piboot=$(timeout 30 rpiboot | tail -n 1) # TODO modify timeout + loopt to max 
 			if [[ $piboot = "Second stage boot server done" ]]; then
 				udevadm control --reload-rules && udevadm trigger
 				bootres="Drive available"
