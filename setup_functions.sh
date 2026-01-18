@@ -258,10 +258,10 @@ list_selection()
 		unset -v "arrlist[0]" # Remove first item = basedir
 	elif [ $2 = "f" ]; then # Files
 		basedir=${3%/}
-		cmd="find $basedir -maxdepth 1 -type f | basename"
+		cmd="find $basedir -maxdepth 1 -type f"
 		while read item
 		do
-			arrlist+=( "$item" )			
+			arrlist+=( " basename $item" )			
 		done < <($cmd)		
 	elif [ $2 = "z" ]; then # Zpools - TODO
 		zlist=$(zpool list | tail -n +2 | cut -d " " -f 1)
