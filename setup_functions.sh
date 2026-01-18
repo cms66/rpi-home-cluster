@@ -243,7 +243,7 @@ list_selection()
 		arrin=$3[@]
 		arrlist=("${!arrin}")
 	elif [ $2 = "b" ]; then # Block device - TODO filter
-		cmd="lsblk -A -M -d"
+		cmd="lsblk -A -d"
 		while read item
 		do
 			arrlist+=( $(echo "$item" | cut -d ' ' -f 1) )			
