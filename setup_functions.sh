@@ -253,7 +253,8 @@ list_selection()
 		read -p "Zpools, press any key to continue"
 	else
 		read -p "Invalid type, press any key to continue"
-		return
+		#return
+		exit
 	fi
 	
 	#select opt in $3/*
