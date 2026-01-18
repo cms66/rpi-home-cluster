@@ -239,17 +239,9 @@ list_selection()
 
 	# Populate list
 	arrlist=()
-	if [ $2 = "a" ]; then # Array - TODO
+	if [ $2 = "a" ]; then # Array
 		arrin=$3[@]
 		arrlist=("${!arrin}")
-		#arrlist=$3
-		#arrlist=("${arruse[@]}")
-		#arrlist=("${arr_camera[@]}")
-		#for i in ${!arrlist[@]}; do
-		#	echo "${arrlist[$i]}"
-		#done
-		#arrlist=("${3[@]}")
-		#printf "$1:\n"
 	elif [ $2 = "b" ]; then # Block device - TODO filter
 		#basedir=${3%/}
 		cmd="lsblk"
@@ -274,7 +266,7 @@ list_selection()
 			fname="$(basename -- $item)"
 			arrlist+=( $fname )			
 		done < <($cmd)		
-	elif [ $2 = "z" ]; then # Zpools - TODO
+	elif [ $2 = "z" ]; then # Zpools - Works
 		zlist=$(zpool list | tail -n +2 | cut -d " " -f 1)
 		arrlist+=( "$zlist" )
 	else
@@ -305,6 +297,6 @@ test_func()
 	#read -p "Selection = $usrsel, press enter to continue"
 	#usrsel=$(list_selection "file" f /data/current/src) # Works
 	#read -p "Selection = $usrsel, press enter to continue"
-	usrsel=$(list_selection "zpool" z) # TODO
-	read -p "Selection = $usrsel, press enter to continue"
+	#usrsel=$(list_selection "zpool" z) # Works
+	read -p "press enter to continue"
 }
