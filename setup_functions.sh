@@ -237,62 +237,55 @@ list_selection()
 	#		- Zpools
 	# 3	- List root (for file/dir) or array
 
-	# Show list
+	# Populate list
 	arrlist=()
-	PS3="Select $1: "
-	if [ $2 = "a" ]; then # Array
-		arrlist=$3
+	if [ $2 = "a" ]; then # Array - TODO
+		#arrlist=$3
 		#arrlist=("${arruse[@]}")
-		#arrlist=("${arr_camera[@]}")
+		arrlist=("${arr_camera[@]}")
 		#for i in ${!arrlist[@]}; do
 		#	echo "${arrlist[$i]}"
 		#done
 		#arrlist=("${3[@]}")
-		read -p "Array, press any key to continue"
+		#printf "$1:\n"
 	elif [ $2 = "d" ]; then # Directories
 		basedir=${3%/}
 		cmd="find $basedir -maxdepth 1 -type d"
 		while read item
 		do
-			#arrlist[ $i ]="$item"
 			arrlist+=( "$item" )			
-			(( i++ ))
 		done < <($cmd)
-		read -p "Directories, press any key to continue"
+		unset -v "arrlist[0]" # Remove first item = basedir
 	elif [ $2 = "f" ]; then # Files
 		basedir=${3%/}
 		cmd="find $basedir -maxdepth 1 -type f"
 		while read item
 		do
 			arrlist+=( "$item" )			
-			(( i++ ))
 		done < <($cmd)		
-		read -p "Files, press any key to continue"
-	elif [ $2 = "z" ]; then # Zpools
-		zlist="$(zpool list | tail -n +2 | cut -d " " -f 1)"
-		while read item
-		do
-			arrlist+=( "$item" )			
-			(( i++ ))
-		done < <($zlist)
+	elif [ $2 = "z" ]; then # Zpools - TODO
+		#zlist=$(zpool list | tail -n +2 | cut -d " " -f 1)
+		#while read item
+		#do
+		#	arrlist+=( "$item" )			
+		#	(( i++ ))
+		#done < <($zlist)
 		read -p "Zpools, press any key to continue"
 	else
 		read -p "Invalid type, press any key to continue"
 		break
 	fi
-	printf "%s\n" "${arrlist[@]}"
-	#select opt in $3/*
-	#do
-	#	if [[ $opt != "" ]]; then
-	#		echo "$opt"
-	#		break
-	#	fi
-	#done
-	#printf "\nList selection prompt = $1\n"
-	#printf "List selection type = $2\n"
-	#printf "List root = $3\n"
-	
-	#read -p "Test done"
+	#printf "%s\n" "${arrlist[@]}"
+	COLUMNS=1
+	PS3="Select $1: "
+	select item in ${arrlist[@]}
+	do
+		if [[ $item != "" ]]
+		then
+			echo "$item"
+			break
+		fi
+	done
 }
 
 test_func()
@@ -300,9 +293,9 @@ test_func()
 	#read -p "Prompt: " inp1
 	#read -p "Type (a/d/f/z): " inp2
 	#read -p "Root: " inp3
-	printf "Selection\n $(list_selection "test - a" a ${arr_camera[@]})\n"
-	printf "Selection\n $(list_selection "test - d" d /data/current)\n"
-	printf "Selection\n $(list_selection "test - f" f /data/current)\n"
-	printf "Selection\n $(list_selection "test - f" z /data/current)\n"
+	printf "Selection = $(list_selection "test - a" a ${arr_camera[@]})\n"
+	printf "Selection = $(list_selection "test - d" d /data/current)\n"
+	printf "Selection = $(list_selection "test - f" f /data/current/src)\n"
+	#printf "Selection = $(list_selection "test - z" z)\n"
 	read -p "List test done, press enter to continue"
 }
