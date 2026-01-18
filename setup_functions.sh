@@ -240,7 +240,8 @@ list_selection()
 	# Populate list
 	arrlist=()
 	if [ $2 = "a" ]; then # Array - TODO
-		arrlist=$3[@]
+		arrin=$3[@]
+		arrlist=("${!arrin}")
 		#arrlist=$3
 		#arrlist=("${arruse[@]}")
 		#arrlist=("${arr_camera[@]}")
