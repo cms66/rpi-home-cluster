@@ -273,7 +273,8 @@ list_selection()
 	else
 		read -p "Invalid type, press any key to continue"
 		#return
-		exit 1
+		#exit 1
+		break
 	fi
 	arrlist+=( "Back" )
 	COLUMNS=1
