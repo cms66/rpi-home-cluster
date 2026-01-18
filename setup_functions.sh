@@ -269,7 +269,7 @@ list_selection()
 		done < <($cmd)		
 		read -p "Files, press any key to continue"
 	elif [ $2 = "z" ]; then # Zpools
-		cmd="zpool list | tail -n +2 | cut -d " " -f 1"
+		cmd="$(zpool list | tail -n +2 | cut -d " " -f 1)"
 		while read item
 		do
 			arrlist+=( "$item" )			
