@@ -250,7 +250,7 @@ list_selection()
 		#done
 		#arrlist=("${3[@]}")
 		#printf "$1:\n"
-	elif [ $2 = "b" ]; then # Block device
+	elif [ $2 = "b" ]; then # Block device - TODO filter
 		#basedir=${3%/}
 		cmd="lsblk"
 		while read item
@@ -275,10 +275,10 @@ list_selection()
 			arrlist+=( $fname )			
 		done < <($cmd)		
 	elif [ $2 = "z" ]; then # Zpools - TODO
-		zlist=$(zpool list | tail -n +2 | cut -d " " -f 1)
+		cmd=$(zpool list | tail -n +2 | cut -d " " -f 1)
 		while read item; do
 			arrlist+=( "$item" )			
-		done < <($zlist)
+		done < <($cmd)
 	else
 		read -p "Invalid type, press any key to continue"
 		return 0
