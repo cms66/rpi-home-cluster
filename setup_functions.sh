@@ -275,11 +275,12 @@ list_selection()
 			arrlist+=( $fname )			
 		done < <($cmd)		
 	elif [ $2 = "z" ]; then # Zpools - TODO
-		cmd=$(zpool list | tail -n +2 | cut -d " " -f 1)
-		while read item
-		do
-			arrlist+=( "$item" )			
-		done < <($cmd)
+		zlist=$(zpool list | tail -n +2 | cut -d " " -f 1)
+		#while read item
+		#do
+		#	arrlist+=( "$item" )			
+		#done < <($cmd)
+		arrlist+=( "$zlist" )
 	else
 		read -p "Invalid type, press any key to continue"
 		return 0
