@@ -232,22 +232,33 @@ list_selection()
 	# 1 - Prompt
 	# 2 - List Type (a/d/f/z)
 	#		- Array
-	#		- Directory
-	#		- File
-	#		- Zpool
-	# 3	- List root (for file/dir)
+	#		- Directories
+	#		- Files
+	#		- Zpools
+	# 3	- List root (for file/dir) or array
 
 	# Show list
 	PS3="Select $1: "
-	#if []; then
-	#fi
-	select opt in $3/*
-	do
-		if [[ $opt != "" ]]; then
-			echo "$opt"
-			break
-		fi
-	done
+	if [ $2 = "a" ]; then # Array
+		read -p "Array, press any key to continue"
+	elif [ $2 = "d" ]; then # Directories
+		read -p "Directories, press any key to continue"
+	elif [ $2 = "f" ]; then # Files
+		read -p "Files, press any key to continue"
+	elif [ $2 = "z" ]; then # Zpools
+		read -p "Zpools, press any key to continue"
+	else
+		read -p "Invalid type, press any key to continue"
+		break
+	fi
+	
+	#select opt in $3/*
+	#do
+	#	if [[ $opt != "" ]]; then
+	#		echo "$opt"
+	#		break
+	#	fi
+	#done
 	#printf "\nList selection prompt = $1\n"
 	#printf "List selection type = $2\n"
 	#printf "List root = $3\n"
