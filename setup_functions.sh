@@ -261,7 +261,8 @@ list_selection()
 		cmd="find $basedir -maxdepth 1 -type f"
 		while read item
 		do
-			arrlist+=( $("basename $item") )			
+			fname="$(basename -- $item)"
+			arrlist+=( $fname )			
 		done < <($cmd)		
 	elif [ $2 = "z" ]; then # Zpools - TODO
 		zlist=$(zpool list | tail -n +2 | cut -d " " -f 1)
