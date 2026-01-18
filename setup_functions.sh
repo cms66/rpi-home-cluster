@@ -251,13 +251,13 @@ list_selection()
 		#arrlist=("${3[@]}")
 		#printf "$1:\n"
 	elif [ $2 = "b" ]; then # Block device
-		basedir=${3%/}
-		cmd="find $basedir -maxdepth 1 -type d"
+		#basedir=${3%/}
+		cmd="lsb"
 		while read item
 		do
 			arrlist+=( "$item" )			
 		done < <($cmd)
-		unset -v "arrlist[0]" # Remove first item = basedir
+		#unset -v "arrlist[0]" # Remove first item = basedir
 	elif [ $2 = "d" ]; then # Directories
 		basedir=${3%/}
 		cmd="find $basedir -maxdepth 1 -type d"
