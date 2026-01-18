@@ -240,9 +240,10 @@ list_selection()
 	# Populate list
 	arrlist=()
 	if [ $2 = "a" ]; then # Array - TODO
+		arrlist=$3[@]
 		#arrlist=$3
 		#arrlist=("${arruse[@]}")
-		arrlist=("${arr_camera[@]}")
+		#arrlist=("${arr_camera[@]}")
 		#for i in ${!arrlist[@]}; do
 		#	echo "${arrlist[$i]}"
 		#done
@@ -289,3 +290,9 @@ list_selection()
 	done
 }
 
+test_func()
+{
+	printf "Selection\n $(list_selection "test - a" a arr_camera)\n"
+	#printf "Selection = $(list_selection "test - z" z)\n"
+	read -p "List test done, press enter to continue"
+}
