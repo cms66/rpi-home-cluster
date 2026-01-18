@@ -293,7 +293,6 @@ list_selection()
 
 test_func()
 {
-	printf "Selection\n $(list_selection "test - a" a arr_camera)\n"
-	#printf "Selection = $(list_selection "test - z" z)\n"
-	read -p "List test done, press enter to continue"
+	usrsel=$(list_selection "camera" a arr_camera)
+	read -p "Selection = $usrsel, press enter to continue"
 }
