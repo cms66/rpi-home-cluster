@@ -36,7 +36,6 @@ show_menu()
 					${arrMenuActions[$inp]}
 				else
 					read -p "Invalid option $inp, press enter to continue"
-					break 3
      			fi
 			fi
 		fi	
