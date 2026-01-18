@@ -168,15 +168,15 @@ burn_sdm_image()
 		if [[ ${inp,} = "y" ]]; then # Try to flash CM MMC drive with timeout
 			piboot=$(timeout 60 rpiboot | tail -n 1)
 			if [[ $piboot = "Second stage boot server done" ]]; then
+				udevadm control --reload-rules && udevadm trigger
 				bootres="Drive available"
-				#udevadm control --reload-rules && udevadm trigger
 			else
 				bootres="No drive available"
 			fi
 			else
 			read -p "Outcome: $bootres, press any key to continue"
 		fi
-		udevadm control --reload-rules && udevadm trigger
+		#udevadm control --reload-rules && udevadm trigger
 		#drvsel=$(select_list "/dev/disk/by-id/" "Drive") # args- 1 = path, 2 = prompt
 		#drvlist=$(lsblk | cut -f 1 -d " " | sed '1d')
 		#printf "Drives\n$drvlist\n"
