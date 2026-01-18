@@ -243,13 +243,12 @@ list_selection()
 		arrin=$3[@]
 		arrlist=("${!arrin}")
 	elif [ $2 = "b" ]; then # Block device - TODO filter
-		#basedir=${3%/}
-		cmd="lsblk -A -M -d | cut -d ' ' -f 1"
+		cmd="lsblk -A -M -d"
 		while read item
 		do
-			arrlist+=( "$item" )			
+			arrlist+=( $(echo "$item" | cut -d ' ' -f 1) )			
 		done < <($cmd)
-		unset -v "arrlist[0]" # Remove first item = column titles
+		#unset -v "arrlist[0]" # Remove first item = column titles
 	elif [ $2 = "d" ]; then # Directories
 		basedir=${3%/}
 		cmd="find $basedir -maxdepth 1 -type d"
