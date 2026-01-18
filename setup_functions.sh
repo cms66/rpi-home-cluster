@@ -244,7 +244,7 @@ list_selection()
 		arrlist=("${!arrin}")
 	elif [ $2 = "b" ]; then # Block device - TODO filter
 		#basedir=${3%/}
-		cmd="lsblk | tr -cd '[:alnum:]._-'"
+		cmd="lsblk -A -l"
 		while read item
 		do
 			arrlist+=( "$item" )			
