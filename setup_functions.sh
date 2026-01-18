@@ -299,5 +299,7 @@ test_func()
 	#printf "Selection = $(list_selection "test - f" f /data/current/src)\n"
 	#printf "Selection = $(list_selection "test - z" z)\n"
 	printf "Selection = $(list_selection "test - x" x)\n"
+	usrsel=$(list_selection "test - x" x)
+	printf "usrsel"
 	read -p "List test done, press enter to continue"
 }
