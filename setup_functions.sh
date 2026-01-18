@@ -248,7 +248,7 @@ list_selection()
 		do
 			arrlist+=( $(echo "$item" | cut -d ' ' -f 1) )			
 		done < <($cmd)
-		#unset -v "arrlist[0]" # Remove first item = column titles
+		unset -v "arrlist[0]" # Remove first item = column titles
 	elif [ $2 = "d" ]; then # Directories
 		basedir=${3%/}
 		cmd="find $basedir -maxdepth 1 -type d"
