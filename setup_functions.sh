@@ -275,14 +275,15 @@ list_selection()
 		read -p "Invalid type, press any key to continue"
 		break
 	fi
-	#printf "%s\n" "${arrlist[@]}"
+	arrlist+=( "Back" )
 	COLUMNS=1
 	PS3="Select $1: "
 	select item in ${arrlist[@]}
 	do
-		if [[ $item != "" ]]
-		then
+		if [[ $item != "" ]]; then
 			echo "$item"
+			break
+		elif [[ $item = "Back" ]]; then
 			break
 		fi
 	done
