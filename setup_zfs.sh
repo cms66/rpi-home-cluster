@@ -26,7 +26,8 @@ create_zfs_pool()
 
 destroy_zfs_pool()
 {
-    pool=$(select_zpool)
+    #pool=$(select_zpool)
+	pool=$(list_selection "zpool" z)
 	zpool destroy $pool
     read -p "Press enter to continue" input
 }
@@ -62,7 +63,8 @@ create_zfs_dataset()
 
 check_zpool_status()
 {
-    pool=$(select_zpool)
+    #pool=$(select_zpool)
+	pool=$(list_selection "zpool" z)
 	zpool status $pool
 	zfs get compression $pool
     read -p "Press enter to continue" input
