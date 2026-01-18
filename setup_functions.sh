@@ -283,6 +283,7 @@ list_selection()
 			break
 		elif [[ $item = "Back" ]]; then
 			break
+			return 0
 		fi
 	done
 }
