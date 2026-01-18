@@ -268,11 +268,9 @@ list_selection()
 		done < <($cmd)		
 	elif [ $2 = "z" ]; then # Zpools - TODO
 		zlist=$(zpool list | tail -n +2 | cut -d " " -f 1)
-		#while read item
-		#do
-		#	arrlist+=( "$item" )			
-		#	(( i++ ))
-		#done < <($zlist)
+		while read item; do
+			arrlist+=( "$item" )			
+		done < <($zlist)
 	else
 		read -p "Invalid type, press any key to continue"
 		return 0
@@ -293,6 +291,7 @@ list_selection()
 
 test_func()
 {
-	usrsel=$(list_selection "camera" a arr_camera)
+	#usrsel=$(list_selection "camera" a arr_camera)
+	usrsel=$(list_selection "zpool" z)
 	read -p "Selection = $usrsel, press enter to continue"
 }
