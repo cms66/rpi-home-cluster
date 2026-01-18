@@ -258,7 +258,7 @@ list_selection()
 		unset -v "arrlist[0]" # Remove first item = basedir
 	elif [ $2 = "f" ]; then # Files
 		basedir=${3%/}
-		cmd="find $basedir -maxdepth 1 -type f | awk -F "/" '{print $NF}'"
+		cmd="find $basedir -maxdepth 1 -type f | basename"
 		while read item
 		do
 			arrlist+=( "$item" )			
