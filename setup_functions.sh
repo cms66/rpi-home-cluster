@@ -250,6 +250,14 @@ list_selection()
 		#done
 		#arrlist=("${3[@]}")
 		#printf "$1:\n"
+	elif [ $2 = "b" ]; then # Block device
+		basedir=${3%/}
+		cmd="find $basedir -maxdepth 1 -type d"
+		while read item
+		do
+			arrlist+=( "$item" )			
+		done < <($cmd)
+		unset -v "arrlist[0]" # Remove first item = basedir
 	elif [ $2 = "d" ]; then # Directories
 		basedir=${3%/}
 		cmd="find $basedir -maxdepth 1 -type d"
@@ -291,7 +299,10 @@ list_selection()
 
 test_func()
 {
-	#usrsel=$(list_selection "camera" a arr_camera)
-	usrsel=$(list_selection "zpool" z)
+	#usrsel=$(list_selection "camera" a arr_camera) # Works
+	#usrsel=$(list_selection "drive" b /dev/disk/by-id) # TODO
+	usrsel=$(list_selection "directory" d /data/current) # Works
+	#usrsel=$(list_selection "drive" b /dev/disk/by-id) # Works
+	#usrsel=$(list_selection "zpool" z) # TODO
 	read -p "Selection = $usrsel, press enter to continue"
 }
