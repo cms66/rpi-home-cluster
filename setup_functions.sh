@@ -264,16 +264,15 @@ list_selection()
 			arrlist+=( "$item" )			
 		done < <($cmd)		
 	elif [ $2 = "z" ]; then # Zpools - TODO
-		#zlist=$(zpool list | tail -n +2 | cut -d " " -f 1)
+		zlist=$(zpool list | tail -n +2 | cut -d " " -f 1)
 		#while read item
 		#do
 		#	arrlist+=( "$item" )			
 		#	(( i++ ))
 		#done < <($zlist)
-		read -p "Zpools, press any key to continue"
 	else
 		read -p "Invalid type, press any key to continue"
-		break
+		return
 	fi
 	arrlist+=( "Back" )
 	COLUMNS=1
@@ -298,5 +297,6 @@ test_func()
 	printf "Selection = $(list_selection "test - d" d /data/current)\n"
 	printf "Selection = $(list_selection "test - f" f /data/current/src)\n"
 	#printf "Selection = $(list_selection "test - z" z)\n"
+	printf "Selection = $(list_selection "test - x" x)\n"
 	read -p "List test done, press enter to continue"
 }
