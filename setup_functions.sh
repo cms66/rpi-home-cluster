@@ -272,7 +272,8 @@ list_selection()
 		#done < <($zlist)
 	else
 		read -p "Invalid type, press any key to continue"
-		return
+		#return
+		exit
 	fi
 	arrlist+=( "Back" )
 	COLUMNS=1
