@@ -257,6 +257,9 @@ list_selection()
 
 test_func()
 {
-	list_selection "List test" d /data
+	read -p "Prompt: " inp1
+	read -p "Type (a/d/f/z): " inp2
+	read -p "Root: " inp3
+	list_selection $inp1 $inp2 $inp3
 	read -p "List test done, press enter to continue"
 }
