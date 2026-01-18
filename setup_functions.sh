@@ -252,7 +252,7 @@ list_selection()
 		#printf "$1:\n"
 	elif [ $2 = "b" ]; then # Block device
 		#basedir=${3%/}
-		cmd="lsb"
+		cmd="lsblk"
 		while read item
 		do
 			arrlist+=( "$item" )			
