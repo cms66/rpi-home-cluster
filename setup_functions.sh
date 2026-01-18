@@ -269,12 +269,12 @@ list_selection()
 		done < <($cmd)		
 		read -p "Files, press any key to continue"
 	elif [ $2 = "z" ]; then # Zpools
-		cmd="$(zpool list | tail -n +2 | cut -d " " -f 1)"
+		zlist="$(zpool list | tail -n +2 | cut -d " " -f 1)"
 		while read item
 		do
 			arrlist+=( "$item" )			
 			(( i++ ))
-		done < <($cmd)
+		done < <($zlist)
 		read -p "Zpools, press any key to continue"
 	else
 		read -p "Invalid type, press any key to continue"
