@@ -248,11 +248,11 @@ list_selection()
 			break
 		fi
 	done
-	printf "\nList selection prompt = $1\n"
-	printf "List selection type = $2\n"
-	printf "List root = $3\n"
+	#printf "\nList selection prompt = $1\n"
+	#printf "List selection type = $2\n"
+	#printf "List root = $3\n"
 	
-	read -p "Test done"
+	#read -p "Test done"
 }
 
 test_func()
@@ -260,6 +260,6 @@ test_func()
 	read -p "Prompt: " inp1
 	read -p "Type (a/d/f/z): " inp2
 	read -p "Root: " inp3
-	list_selection $inp1 $inp2 $inp3
+	printf "Selection $(list_selection $inp1 $inp2 $inp3)\n"
 	read -p "List test done, press enter to continue"
 }
