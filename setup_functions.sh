@@ -276,7 +276,8 @@ list_selection()
 		done < <($cmd)		
 	elif [ $2 = "z" ]; then # Zpools - TODO
 		cmd=$(zpool list | tail -n +2 | cut -d " " -f 1)
-		while read item; do
+		while read item
+		do
 			arrlist+=( "$item" )			
 		done < <($cmd)
 	else
