@@ -101,7 +101,8 @@ modify_sdm_image()
  		return
 	fi
 	# Image list for selection/modification
-	imgsel=$(select_list "$imgdir/$dirlist" "Image" | awk -F "/" '{print $NF}')
+	#imgsel=$(select_list "$imgdir/$dirlist" "Image" | awk -F "/" '{print $NF}')
+	imgsel=$(list_selection "image" f "$imgdir/$dirlist")
 	read -p "Modify image: $imgsel" inp
 	
 	if [[ ${dirlist} = "latest" ]]; then # Copy to /current for modification and rename
@@ -155,7 +156,9 @@ burn_sdm_image()
 {
 	imgdir=${arrSDMconf[imgdirectory]}
 	# Select image
- 	imgsel=$(select_list "$imgdir/current" "Image" | awk -F "/" '{print $NF}')
+	imgsel=$(list_selection "image" f "$imgdir/current")
+ 	#imgsel=$(select_list "$imgdir/current" "Image" | awk -F "/" '{print $NF}')
+	#imgsel=$dirlist
 	read -p "$imgsel selected - Continue (Y/N)" inp
 	# Select drive
 	if [[ ${inp,} = "y" ]]; then
@@ -166,17 +169,19 @@ burn_sdm_image()
 			piboot=$(timeout 60 rpiboot | tail -n 1)
 			if [[ $piboot = "Second stage boot server done" ]]; then
 				bootres="Drive available"
+				udevadm control --reload-rules && udevadm trigger
 			else
 				bootres="No drive available"
 			fi
 			else
 			read -p "Outcome: $bootres, press any key to continue"
 		fi
-		udevadm control --reload-rules && udevadm trigger
+		#udevadm control --reload-rules && udevadm trigger
 		#drvsel=$(select_list "/dev/disk/by-id/" "Drive") # args- 1 = path, 2 = prompt
-		drvlist=$(lsblk | cut -f 1 -d " " | sed '1d')
+		#drvlist=$(lsblk | cut -f 1 -d " " | sed '1d')
 		#printf "Drives\n$drvlist\n"
-		drvsel=$(select_list $drvlist "Drive")
+		#drvsel=$(select_list $drvlist "Drive")
+		drvsel=$(list_selection "drive" b)
 		read -p "$drvsel selected - Continue (Y/N)" inp
 		if [[ ${inp,} = "y" ]]; then
 			read -p "Hostname: " inphost
