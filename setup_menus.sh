@@ -25,6 +25,7 @@ declare -a mnuHardwareFull=(
 "Camera - CSI#setup_camera_csi"
 "Camera - USB#setup_camera_usb"
 "I2C#setup_i2c"
+"Python - USB#setup_python_usb"
 "GPS#setup_gps_pa1010D"
 "Hailo-8#setup_hailo"
 "Back#break 2"
