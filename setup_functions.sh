@@ -183,7 +183,8 @@ select_list() # args- 1 = path, 2 = prompt
 # Source setup shell scripts in same directory
 update_source()
 {
-	for file in $(find $(dirname -- "$0") -type f -name "setup_*.sh" ! -name $(basename "$0"));
+	#for file in $(find $(dirname -- "$0") -type f -name "setup_*.sh" ! -name $(basename "$0"));
+	for file in $(find $usrpath/.pisetup/rpi-home-cluster -type f -name "setup_*.sh" ! -name $(basename "$0"));
 	do
   		source $file;
 	done
