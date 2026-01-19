@@ -26,7 +26,7 @@ setup_camera_csi()
 	if [ $pimod = "CM5" ]; then
 		printf "CM5 detected - Setup required\n"
 		# Check if camera setup has been done
-		if [ $(cat /boot/firmware/config.txt | grep "#Compute Module Cameras") = "" ]; then
+		if [[ $(cat /boot/firmware/config.txt | grep "#Compute Module Cameras") = "" ]]; then
 			printf "CM5 camera setup done\n"
 		else
 			printf "CM5 camera setup TODO\n"
