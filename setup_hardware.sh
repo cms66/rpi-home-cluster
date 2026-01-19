@@ -32,6 +32,7 @@ setup_camera_csi()
 			printf "CM5 camera setup TODO\n"
 		fi
 	else # Autodetect
+		printf "Camera autodetection\n"
 		rpicam-hello --list-cameras
 	fi
 	read -p "CSI camera setup done, press enter to continue"
