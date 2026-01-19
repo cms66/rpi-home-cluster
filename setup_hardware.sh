@@ -24,7 +24,7 @@ setup_camera_csi()
 {
 	# Check for camera - auto detect
 	camcheck=$(rpicam-hello --list-cameras)
-	if [ $camcheck = "No cameras available!" ]; then
+	if [[ $camcheck = "No cameras available!" ]]; then
 		printf "New test - rpicam-hello = NO\n"
 	else
 		printf "New test - rpicam-hello = YES\n"
