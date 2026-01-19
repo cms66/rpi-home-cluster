@@ -25,10 +25,25 @@ setup_camera_csi()
 	pimod=$(check_pi_model) # Check RPi model (CM5 autodetect doesn't work + dual cameras)
 	if [ $pimod = "CM5" ]; then
 		printf "CM5 detected - Setup required\n"
+		# Check if camera setup has been done
+		if [ $(cat /boot/firmware/config.txt | grep "#Compute Module Cameras") = "" ]; then
+			printf "CM5 camera setup done\n"
+		else
+			printf "CM5 camera setup TODO\n"
+		fi
 	else # Autodetect
 		rpicam-hello --list-cameras
 	fi
 	read -p "CSI camera setup done, press enter to continue"
+}
+
+update_cam_config()
+{
+	echo "#Compute Module Cameras" >> /boot/firmware/config.txt
+	for i in ${!arr_camera[@]}; do # Output camera options to config.txt
+  		echo "#${arr_camera[$i]},cam0" >> /boot/firmware/config.txt
+		echo "#${arr_camera[$i]},cam1" >> /boot/firmware/config.txt
+	done
 }
 
 setup_camera_csi_old()
@@ -64,14 +79,6 @@ setup_camera_csi_old()
 	read -p "CSI Camera setup done, press enter to continue"
 }
 
-update_cam_config()
-{
-	echo "#Pi 5 Cameras" >> /boot/firmware/config.txt
-	for i in ${!arr_camera[@]}; do # Output camera options to config.txt
-  		echo "#${arr_camera[$i]},cam0" >> /boot/firmware/config.txt
-		echo "#${arr_camera[$i]},cam1" >> /boot/firmware/config.txt
-	done
-}
 setup_camera_csi_pi5()
 {
 	# TODO - use list_selection function
