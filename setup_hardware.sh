@@ -106,6 +106,7 @@ setup_python_usb()
 	pip install pyusb
 	cp -r .venv/lib/python3.13/site-packages/pyusb* /usr/lib/python3/dist-packages/
 	cp -r .venv/lib/python3.13/site-packages/usb* /usr/lib/python3/dist-packages/
+	read -p "Python - USB setup done, press enter to continue"
 }
 
 setup_gps_pa1010D()
