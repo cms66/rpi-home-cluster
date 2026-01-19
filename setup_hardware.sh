@@ -102,6 +102,8 @@ setup_i2c()
 
 setup_python_usb()
 {
+	source $usrpath/.venv/bin/activate
+	pip install pyusb
 	cp -r .venv/lib/python3.13/site-packages/pyusb* /usr/lib/python3/dist-packages/
 	cp -r .venv/lib/python3.13/site-packages/usb* /usr/lib/python3/dist-packages/
 }
