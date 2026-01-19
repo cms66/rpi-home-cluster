@@ -173,14 +173,9 @@ burn_sdm_image()
 			else
 				bootres="No drive available"
 			fi
-			else
 			read -p "Outcome: $bootres, press any key to continue"
 		fi
-		#udevadm control --reload-rules && udevadm trigger
-		#drvsel=$(select_list "/dev/disk/by-id/" "Drive") # args- 1 = path, 2 = prompt
-		#drvlist=$(lsblk | cut -f 1 -d " " | sed '1d')
-		#printf "Drives\n$drvlist\n"
-		#drvsel=$(select_list $drvlist "Drive")
+		udevadm control --reload-rules && udevadm trigger
 		drvsel=$(list_selection "drive" b)
 		read -p "$drvsel selected - Continue (Y/N)" inp
 		if [[ ${inp,} = "y" ]]; then
