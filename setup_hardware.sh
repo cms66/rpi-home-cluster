@@ -36,6 +36,7 @@ setup_camera_csi()
 		printf "Camera auto detected = NO\n"
 	else
 		printf "Camera auto detected = YES\n"
+		printf "$(rpicam-hello --list-cameras | grep "0 :" | cut -d " " -f 3)\n"
 	fi
 	read -p "CSI camera setup done, press enter to continue"
 }
