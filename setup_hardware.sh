@@ -22,6 +22,14 @@ setup_pcie()
 
 setup_camera_csi()
 {
+	pimod=$(check_pi_model) # Check RPi model (CM5 dual camera and autodetect doesn't work)
+	if [ $pimod = "CM5" ]; then
+		cam5=true
+		printf "New test - CM5 = YES\n"
+	else
+		cam5=false
+		printf "New test - CM5 = NO\n"
+	fi
 	# Check for camera - auto detect
 	camcheck=$(rpicam-hello --list-cameras 2>&1)
 	if [[ $camcheck = "No cameras available!" ]]; then
