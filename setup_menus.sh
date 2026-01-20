@@ -27,6 +27,7 @@ declare -a mnuHardwareFull=(
 "I2C#setup_i2c"
 "Python - USB#setup_python_usb"
 "GPS#setup_gps_pa1010D"
+"HC-SR04#setup_hcsr04"
 "Hailo-8#setup_hailo"
 "Back#break 2"
 )
