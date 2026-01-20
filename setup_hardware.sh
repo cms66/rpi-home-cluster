@@ -40,10 +40,10 @@ setup_camera_csi()
 	fi
 	# Check if picamera2 installed
 	pycam=$(dpkg-query --show --showformat='${Status}' python3-picamera2 2>&1 | grep "installed" | head -c -1)
-	if [[ $pycam = "install ok installed" ]]; then
-		printf "python3-picamera2 = YES\n"
-	else
+	if ! [[ $pycam = "install ok installed" ]]; then
 		printf "python3-picamera2 = NO\n"
+	else
+		printf "python3-picamera2 = YES\n"
 	fi
 	read -p "CSI camera setup done, press enter to continue"
 }
