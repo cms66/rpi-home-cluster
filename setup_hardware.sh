@@ -26,6 +26,9 @@ setup_camera_csi()
 	pycam=$(dpkg-query --show --showformat='${Status}' python3-picamera2 2>&1 | grep "installed" | head -c -1)
 	if ! [[ $pycam = "install ok installed" ]]; then
 		apt-get -y install python3-picamera2 --no-install-recommends
+		printf "python3-picamera2 install done\n"
+	else
+		printf "python3-picamera2 already installed\n"
 	fi
 	# Check for camera - auto detect
 	camcheck=$(rpicam-hello --list-cameras 2>&1)
@@ -37,6 +40,7 @@ setup_camera_csi()
 	pimod=$(check_pi_model) # Check RPi model (CM5 dual camera and autodetect doesn't work)
 	if [ $pimod = "CM5" ]; then
 		output_cam_config
+		printf "Model = CM5\n"
 		read -p "Change configuration? " inp
 		if [[ ${inp,} = "y" ]]; then
 			update_cam_config
@@ -54,6 +58,7 @@ output_cam_config()
 	  		echo "#dtoverlay=${arr_camera[$i]},cam0" >> /boot/firmware/config.txt
 			echo "#dtoverlay=${arr_camera[$i]},cam1" >> /boot/firmware/config.txt
 		done
+		printf "Camera config output done\n"
 	fi
 }
 
@@ -76,9 +81,9 @@ update_cam_config()
 		sed -i "s/$usercam/${usercam:1}/g" /boot/firmware/config.txt # Enable selected camera
 		printf "Camera: ${arr_camera[$camid]} enabled on CSI $camif\n"
 	else
-		read -p "Not a valid interface, press enter to continue"
-		return 0
+		printf "Not a valid interface\n"
 	fi
+	printf "Camera config update done\n"
 }
 
 setup_camera_usb()
