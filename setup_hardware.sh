@@ -51,8 +51,8 @@ output_cam_config()
 	if [[ $conf = "" ]]; then # First run
 		echo "#Compute Module Cameras" >> /boot/firmware/config.txt
 		for i in ${!arr_camera[@]}; do # Output camera options to config.txt
-	  		echo "#${arr_camera[$i]},cam0" >> /boot/firmware/config.txt
-			echo "#${arr_camera[$i]},cam1" >> /boot/firmware/config.txt
+	  		echo "#dtoverlay=${arr_camera[$i]},cam0" >> /boot/firmware/config.txt
+			echo "#dtoverlay=${arr_camera[$i]},cam1" >> /boot/firmware/config.txt
 		done
 	fi
 }
