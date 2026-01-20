@@ -77,6 +77,7 @@ declare -a mnuSSHFull=(
 "Setup - SSH menu#"
 "Create user keys#create_user_ssh_keys"
 "Copy user key to host#copy_user_ssh_keys"
+"Remove host from known hosts#delete_node_from_known_hosts"
 "Back#break 2"
 )
 
