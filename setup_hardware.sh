@@ -31,7 +31,7 @@ setup_camera_csi()
 	if [ $pimod = "CM5" ]; then
 		cam5=true
 		printf "CM5 = YES\n"
-		printf "${arr_camera[@]}"
+		printf "${arr_camera[*]}"
 	else
 		cam5=false
 		printf "CM5 = NO\n"
