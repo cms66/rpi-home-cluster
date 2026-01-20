@@ -27,6 +27,14 @@ setup_camera_csi()
 	if ! [[ $pycam = "install ok installed" ]]; then
 		apt-get -y install python3-picamera2 --no-install-recommends
 	fi
+	# Check for camera - auto detect
+	camcheck=$(rpicam-hello --list-cameras 2>&1)
+	if [[ $camcheck = "No cameras available!" ]]; then
+		printf "Camera auto detected = NO\n"
+	else
+		printf "Camera auto detected = YES\n"
+		printf "$(rpicam-hello --list-cameras | grep "0 :" | cut -d " " -f 3)\n"
+	fi
 	pimod=$(check_pi_model) # Check RPi model (CM5 dual camera and autodetect doesn't work)
 	if [ $pimod = "CM5" ]; then
 		cam5=true
@@ -36,14 +44,6 @@ setup_camera_csi()
 	else
 		cam5=false
 		printf "CM5 = NO\n"
-	fi
-	# Check for camera - auto detect
-	camcheck=$(rpicam-hello --list-cameras 2>&1)
-	if [[ $camcheck = "No cameras available!" ]]; then
-		printf "Camera auto detected = NO\n"
-	else
-		printf "Camera auto detected = YES\n"
-		printf "$(rpicam-hello --list-cameras | grep "0 :" | cut -d " " -f 3)\n"
 	fi
 	read -p "CSI camera setup done, press enter to continue"
 }
@@ -58,6 +58,7 @@ update_cam_config()
 			echo "#${arr_camera[$i]},cam1" >> /boot/firmware/config.txt
 		done
 	fi
+	return 0
 }
 
 setup_camera_csi_old()
