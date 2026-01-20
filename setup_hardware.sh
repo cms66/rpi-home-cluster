@@ -32,6 +32,7 @@ setup_camera_csi()
 		cam5=true
 		printf "CM5 = YES\n"
 		printf "${arr_camera[*]}"
+		update_cam_config
 	else
 		cam5=false
 		printf "CM5 = NO\n"
@@ -49,11 +50,14 @@ setup_camera_csi()
 
 update_cam_config()
 {
-	echo "#Compute Module Cameras" >> /boot/firmware/config.txt
-	for i in ${!arr_camera[@]}; do # Output camera options to config.txt
-  		echo "#${arr_camera[$i]},cam0" >> /boot/firmware/config.txt
-		echo "#${arr_camera[$i]},cam1" >> /boot/firmware/config.txt
-	done
+	conf=$(cat /boot/firmware/config.txt | grep "#Compute Module Cameras")
+	if [ $conf = "" ]; then # First run
+		echo "#Compute Module Cameras" >> /boot/firmware/config.txt
+		for i in ${!arr_camera[@]}; do # Output camera options to config.txt
+	  		echo "#${arr_camera[$i]},cam0" >> /boot/firmware/config.txt
+			echo "#${arr_camera[$i]},cam1" >> /boot/firmware/config.txt
+		done
+	fi
 }
 
 setup_camera_csi_old()
