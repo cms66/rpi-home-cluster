@@ -23,7 +23,6 @@ usrname=$(logname) # Script runs as root
 usrpath="/home/$usrname"
 defsysdir="/usr/local"
 defdatadir="/data"
-#declare -a arr_camera=("imx708" "imx219" "ov5647")
 declare -a arr_camera=$(cat /boot/firmware/custom.conf | grep cams | cut -d "=" -f 2)
 pinum=$(hostname | tr -cd '[:digit:].')
 pimodel=$(cat /sys/firmware/devicetree/base/model | cut -d " " -f3- | tr -d "\0")
