@@ -22,6 +22,11 @@ setup_pcie()
 
 setup_camera_csi()
 {
+	# Check if picamera2 installed
+	pycam=$(dpkg-query --show --showformat='${Status}' python3-picamera2 2>&1 | grep "installed" | head -c -1)
+	if ! [[ $pycam = "install ok installed" ]]; then
+		apt-get -y install python3-picamera2 --no-install-recommends
+	fi
 	pimod=$(check_pi_model) # Check RPi model (CM5 dual camera and autodetect doesn't work)
 	if [ $pimod = "CM5" ]; then
 		cam5=true
@@ -37,13 +42,6 @@ setup_camera_csi()
 	else
 		printf "Camera auto detected = YES\n"
 		printf "$(rpicam-hello --list-cameras | grep "0 :" | cut -d " " -f 3)\n"
-	fi
-	# Check if picamera2 installed
-	pycam=$(dpkg-query --show --showformat='${Status}' python3-picamera2 2>&1 | grep "installed" | head -c -1)
-	if ! [[ $pycam = "install ok installed" ]]; then
-		printf "python3-picamera2 = NO\n"
-	else
-		printf "python3-picamera2 = YES\n"
 	fi
 	read -p "CSI camera setup done, press enter to continue"
 }
