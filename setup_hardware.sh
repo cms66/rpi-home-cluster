@@ -30,25 +30,22 @@ setup_camera_csi()
 	# Check for camera - auto detect
 	camcheck=$(rpicam-hello --list-cameras 2>&1)
 	if [[ $camcheck = "No cameras available!" ]]; then
-		printf "Camera auto detected = NO\n"
+		printf "Camera not detected\n"
 	else
-		printf "Camera auto detected = YES\n"
-		printf "$(rpicam-hello --list-cameras | grep "0 :" | cut -d " " -f 3)\n"
+		printf "Camera auto detected = $(rpicam-hello --list-cameras | grep "0 :" | cut -d " " -f 3)\n"
 	fi
 	pimod=$(check_pi_model) # Check RPi model (CM5 dual camera and autodetect doesn't work)
 	if [ $pimod = "CM5" ]; then
-		cam5=true
-		printf "CM5 = YES\n"
-		printf "${arr_camera[*]}\n"
-		update_cam_config
-	else
-		cam5=false
-		printf "CM5 = NO\n"
+		output_cam_config
+		read -p "" inp
+		if [[ ${inp,} = "y" ]]; then
+			update_cam_config
+		fi
 	fi
 	read -p "CSI camera setup done, press enter to continue"
 }
 
-update_cam_config()
+output_cam_config()
 {
 	conf=$(cat /boot/firmware/config.txt | grep "#Compute Module Cameras" | tr -d '[:blank:]')
 	if [[ $conf = "" ]]; then # First run
@@ -58,46 +55,10 @@ update_cam_config()
 			echo "#${arr_camera[$i]},cam1" >> /boot/firmware/config.txt
 		done
 	fi
-	return 0
 }
 
-setup_camera_csi_old()
+update_cam_config()
 {
-	pimod=$(check_pi_model) # Check RPi model (Pi5/CM5 dual camera and autodetect doesn't work)
-	if [ $pimod = "Pi5" ] || [ $pimod = "CM5" ]; then
-		cam5=true
-	else
-		cam5=false
-	fi
-	# Check if camera setup has been done
-	if [ ! -e /etc/udev/rules.d/raspberrypi.rules ]; then # Run once
-    	apt-get -y install python3-picamera2 --no-install-recommends
-		# Fix non-sudo access
-    	echo "SUBSYSTEM==\"dma_heap\", GROUP=\"video\", MODE=\"0660\"" >> /etc/udev/rules.d/raspberrypi.rules
-		if [ $cam5 = true ]; then
-			update_cam_config
-		fi
-	fi
-	if [ $cam5 = true ]; then
-		setup_camera_csi_pi5
-	else # Autodetect
-		cam=$(rpicam-hello --list-cameras 2>&1)
-		if [[ "$cam" =~ "No cameras available" ]]; then
-      		read -p "No cameras detected, press enter to continue"
-			return 0
-		else
-			printf "\n$cam\n"
-      		read -p "Camera available, press enter to continue"
-		fi
-	fi
-    #udevadm control --reload-rules && udevadm trigger
-	read -p "CSI Camera setup done, press enter to continue"
-}
-
-setup_camera_csi_pi5()
-{
-	# TODO - use list_selection function
-	underline "Pi 5 CSI setup" # Print underlined title
 	read -p "Cam/DSI interface (0/1): " camif # Get Camera interface
 	if [ $camif = "0" ] || [ $camif = "1" ]; then # Valid interface
 		printf "Camera models available\n"
