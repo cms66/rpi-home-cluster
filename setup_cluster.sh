@@ -22,6 +22,11 @@ copy_user_ssh_keys()
 	read -p "Remote node: " remnode
 	sudo -u $usrname ssh-copy-id -i $usrpath/.ssh/id_ed25519 $usrname@$remnode
 }
+delete_node_from_known_hosts()
+{
+	read -p "Remote node: " remnode
+	sudo -u $usrname ssh-keygen -f "$usrpath/.ssh/known_hosts" -R $remnode
+}
 
 #----------------
 # Munge functions
