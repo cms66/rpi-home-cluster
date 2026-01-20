@@ -51,7 +51,7 @@ setup_camera_csi()
 update_cam_config()
 {
 	conf=$(cat /boot/firmware/config.txt | grep "#Compute Module Cameras" | tr -d '[:blank:]')
-	if [ $conf = "" ]; then # First run
+	if [[ $conf = "" ]]; then # First run
 		echo "#Compute Module Cameras" >> /boot/firmware/config.txt
 		for i in ${!arr_camera[@]}; do # Output camera options to config.txt
 	  		echo "#${arr_camera[$i]},cam0" >> /boot/firmware/config.txt
