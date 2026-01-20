@@ -55,6 +55,7 @@ output_cam_config()
 			echo "#dtoverlay=${arr_camera[$i]},cam1" >> /boot/firmware/config.txt
 		done
 	fi
+	return 0
 }
 
 update_cam_config()
