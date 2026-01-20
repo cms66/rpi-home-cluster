@@ -35,9 +35,9 @@ setup_camera_csi()
 		printf "Camera auto detected = $(rpicam-hello --list-cameras | grep "0 :" | cut -d " " -f 3)\n"
 	fi
 	pimod=$(check_pi_model) # Check RPi model (CM5 dual camera and autodetect doesn't work)
-	if [[ $pimod = "CM5" ]]; then
+	if [ $pimod = "CM5" ]; then
 		output_cam_config
-		read -p "" inp
+		read -p "Change configuration? " inp
 		if [[ ${inp,} = "y" ]]; then
 			update_cam_config
 		fi
@@ -55,7 +55,6 @@ output_cam_config()
 			echo "#dtoverlay=${arr_camera[$i]},cam1" >> /boot/firmware/config.txt
 		done
 	fi
-	return 0
 }
 
 update_cam_config()
