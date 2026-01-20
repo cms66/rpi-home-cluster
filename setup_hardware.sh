@@ -23,7 +23,7 @@ setup_pcie()
 setup_camera_csi()
 {
 	# Check if picamera2 installed
-	pycam=$(dpkg-query --show --showformat='${Status}' python3-picamera2 2>&1 | grep "installed")
+	pycam="$(dpkg-query --show --showformat='${Status}' python3-picamera2 2>&1 | grep "installed")"
 	if [ $pycam = "install ok installed" ]; then
 		printf "python3-picamera2 = YES\n"
 	else
