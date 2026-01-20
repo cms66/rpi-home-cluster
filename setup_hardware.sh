@@ -113,8 +113,9 @@ setup_gps_pa1010D()
 	read -p "GPS - PA1010D setup done, press enter to continue"
 }
 
-setup_hailo()
+setup_hcsr04()
 {
-	apt-get -y install hailo-all
-	read -p "Hailo setup done, press enter to continue"
+	read -p "HC-SR04 setup TODO, press enter to continue"
 }
+
+
