@@ -24,10 +24,10 @@ setup_camera_csi()
 {
 	# Check if picamera2 installed
 	pycam=$(dpkg-query --show --showformat='${Status}' python3-picamera2 2>&1 | grep "installed")
-	if ! [ $pycam = "" ]; then
-		printf "python3-picamera2 = YES\n"
-	else
+	if [ $pycam = "" ]; then
 		printf "python3-picamera2 = NO\n"
+	else
+		printf "python3-picamera2 = YES\n"
 	fi
 	pimod=$(check_pi_model) # Check RPi model (CM5 dual camera and autodetect doesn't work)
 	if [ $pimod = "CM5" ]; then
