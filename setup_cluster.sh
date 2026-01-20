@@ -116,7 +116,7 @@ setup_slurm_compute()
 		if [[ ${inp,} = "y" ]]; then
 			systemctl start slurmd 2>&1
 		#	systemctl status slurmd
-		#fi
+		fi
 	fi
 	read -p "Slurm compute node done, press any key to continue"
 }
