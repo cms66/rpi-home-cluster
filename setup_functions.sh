@@ -96,7 +96,9 @@ update_system()
 
 check_package_status() # Takes package name and install (if needed) as arguments
 {
-	if [[ "$(dpkg -l | grep $1 | cut --fields 1 -d " ")" = "" ]]; then # Not installed
+	res=$(dpkg-query --show --showformat='${Status}' python3-picamera2 2>&1 | grep "installed" | head -c -1)
+	#if [[ "$(dpkg -l | grep $1 | cut --fields 1 -d " ")" = "" ]]; then # Not installed
+	if ! [[ $res = "install ok installed" ]]; then # Not installed
 		if [[ $2 -eq "y" ]]; then # Do install
   			printf "%s\n" "Installing $1"
 			apt-get install -y -q $1
@@ -105,8 +107,8 @@ check_package_status() # Takes package name and install (if needed) as arguments
 			read -p "$1 not installed - not installing, press enter to continue"
 		fi
 	else
-		#read -p "$1 already installed, press enter to continue"
-		printf "$1 already installed"
+		read -p "$1 already installed, press enter to continue"
+		#printf "$1 already installed"
 	fi
 }
 
