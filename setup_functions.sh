@@ -282,7 +282,7 @@ list_selection()
 			echo "$item"
 			break
 		elif [[ ${inp,} = "q" ]] || [[ ${inp,} = "b" ]]; then # Q/q or B/b selected - last menu item
-			break #2
+			break 2
 		fi
 	done
 }
