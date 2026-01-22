@@ -276,12 +276,13 @@ list_selection()
 		return 0
 	fi
 	arrlist+=( "Back" )
+	last_element=${arrlist[-1]}
 	COLUMNS=1
 	PS3="Select $1: "
 	select item in ${arrlist[@]}
 	do
 		if [[ $item != "" ]]; then
-			if [[ ${item,} = "q" ]] || [[ ${item,} = "b" ]]; then # Q/q or B/b selected - last menu item
+			if [[ ${item,} = $last_element ]] || [[ ${item,} = "back" ]]; then # Q/q or B/b selected - last menu item
 				break 2
 			else
 				echo "$item"
