@@ -33,19 +33,12 @@ destroy_zfs_pool()
 
 import_zfs_pool()
 {
-	pool=$(list_selection "zpool" z) # TODO needs extra option for list_selection
-	#PS3="Select Pool: "
-	#	select pool in $(zpool import | grep "pool:" | tr -d " " | cut -d ":" -f 2) "Back"
-	#do
-	#	if [[ $pool != "Back" ]]
-	#	then
-	#		zpool import -f $pool
-	#		read -p "$pool import done, press enter to continue" input
-	#		break
-	#	else
-	#		break
-	#	fi
-	#done
+	pool=$(list_selection "zpool" z)
+	if [ $pool = "" ]; then
+		read -p "No pool to import"
+	else
+		read -p "Import $pool ?(y/n): "inp
+	fi
 }
 
 set_zfs_pool_mount()
