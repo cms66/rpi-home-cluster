@@ -36,8 +36,7 @@ add_nfs_local()
     fi
    	# Check mount type
     read -p "System mount (default $defsysdir) or Data share? (s/d) " inp
-    if [[ ${inp,} = "s" ]]
-    then # System mount
+    if [[ ${inp,} = "s" ]]; then # System mount
     	read -p "Path of directory to be shared (press enter for default = $defsysdir): " userdir
 		nfsdir=${userdir:="$defsysdir"}
 		# Check mount exists
@@ -55,7 +54,7 @@ add_nfs_local()
 		basedir=${userdir:="$defdatadir"}
  		# Data share path/name (default /data/share name)
    		nfsbase=$(list_selection "directory" d $basedir)
-		nfsdir=$basedir/$nfsbase
+		nfsdir=$nfsbase
 		# Check mount exists
 		if grep -F "$nfsdir" "/etc/exports"
 		then
