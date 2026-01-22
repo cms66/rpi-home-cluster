@@ -267,8 +267,11 @@ list_selection()
 		do
 			fname="$(basename -- $item)"
 			arrlist+=( $fname )			
-		done < <($cmd)		
-	elif [ $2 = "z" ]; then # Zpools - Works
+		done < <($cmd)
+	elif [ $2 = "x" ]; then # Zpools - import
+		zlist=$(zpool import | grep "pool:" | cut -d ":" -f 2 | tr -d '[:blank:]')
+		arrlist+=( "$zlist" )
+	elif [ $2 = "z" ]; then # Zpools - list Works for imported pools
 		zlist=$(zpool list | tail -n +2 | cut -d " " -f 1)
 		arrlist+=( "$zlist" )
 	else
