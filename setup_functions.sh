@@ -293,15 +293,15 @@ list_selection()
 
 test_func()
 {
-	#usrsel=$(list_selection "camera" a arr_camera) # Works
-	#read -p "Selection = $usrsel, press enter to continue"
-	usrsel=$(list_selection "drive" b) # TODO
+	usrsel=$(list_selection "camera" a arr_camera) # Works
+	read -p "Selection = $usrsel, press enter to continue"
+	#usrsel=$(list_selection "drive" b) # TODO
 	#read -p "Selection = $usrsel, press enter to continue"
 	#usrsel=$(list_selection "directory" d /data/current) # Works
 	#read -p "Selection = $usrsel, press enter to continue"
 	#usrsel=$(list_selection "file" f /data/current/src) # Works
 	#read -p "Selection = $usrsel, press enter to continue"
 	#usrsel=$(list_selection "zpool" z) # Works
-	read -p "Selection = $usrsel, press enter to continue"
+	#read -p "Selection = $usrsel, press enter to continue"
 	#read -p "press enter to continue"
 }
