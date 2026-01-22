@@ -33,7 +33,7 @@ destroy_zfs_pool()
 
 import_zfs_pool()
 {
-	pool=$(list_selection "zpool" z)
+	pool=$(list_selection "zpool" x)
 	if [[ $pool = "" ]]; then
 		read -p "No pool to import"
 	else
@@ -43,7 +43,7 @@ import_zfs_pool()
 
 set_zfs_pool_mount()
 {
-	pool=$(list_selection "zpool" x)
+	pool=$(list_selection "zpool" z)
 	read -p "Mount point: " inp
 	mntpoint=${inp%/}
 	zfs set mountpoint=$mntpoint $pool
