@@ -89,7 +89,7 @@ add_nfs_remote()
 		read -p "Path to remote directory (press enter for default = $defdatadir): " userdir
 		basedir=${userdir:="$defdatadir"}
  		# Data share path/name (default /data/share name)
-   		mntdir=$(select_list "$basedir" "Directory")
+   		mntdir=$(list_selection "directory" d $basedir)
 		echo "$remnode:$mntdir $mntdir    nfs4 rw,relatime,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,local_lock=none 0 0" >> /etc/fstab
 		systemctl daemon-reload  		
 	fi
