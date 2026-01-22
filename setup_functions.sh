@@ -281,13 +281,14 @@ list_selection()
 	PS3="Select $1: "
 	select item in ${arrlist[@]}
 	do
-		if [[ $item != "" ]]; then
-			if [[ ${item} = $last_element ]]; then # || [[ ${item} = "Back" ]]; then # Q/q or B/b selected - last menu item
-				break 2
-			else
+		if [[ $item = $last_element ]] || [[ ${REPLY,} = "b" ]] || [[ ${REPLY,} = "q" ]]; then # Last menu item/Q/q/B/b
+			break
+		else
+			if ! [[ $item = "" ]]; then
 				echo "$item"
-				break
+				break			
 			fi
+
 		fi
 	done
 }
