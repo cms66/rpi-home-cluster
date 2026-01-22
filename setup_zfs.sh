@@ -34,7 +34,7 @@ destroy_zfs_pool()
 import_zfs_pool()
 {
 	pool=$(list_selection "zpool" z)
-	if [ $pool = "" ]; then
+	if [[ $pool = "" ]]; then
 		read -p "No pool to import"
 	else
 		read -p "Import $pool ?(y/n): "inp
