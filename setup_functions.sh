@@ -282,7 +282,7 @@ list_selection()
 	select item in ${arrlist[@]}
 	do
 		if [[ $item != "" ]]; then
-			if [[ ${item,} = $last_element ]] || [[ ${item,} = "back" ]]; then # Q/q or B/b selected - last menu item
+			if [[ ${item} = $last_element ]]; then # || [[ ${item} = "Back" ]]; then # Q/q or B/b selected - last menu item
 				break 2
 			else
 				echo "$item"
