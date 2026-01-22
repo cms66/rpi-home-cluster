@@ -35,9 +35,9 @@ import_zfs_pool()
 {
 	pool=$(list_selection "zpool" x)
 	if [[ $pool = "" ]]; then
-		read -p "No pool to import"
+		read -p "No pool to import, press enter to continue"
 	else
-		read -p "Import $pool ?(y/n): "inp
+		read -p "Import $pool ?(y/n): " inp
 	fi
 }
 
