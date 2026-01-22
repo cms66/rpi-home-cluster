@@ -54,7 +54,7 @@ add_nfs_local()
 		read -p "Path to directory for export (press enter for default = $defdatadir): " userdir
 		basedir=${userdir:="$defdatadir"}
  		# Data share path/name (default /data/share name)
-   		nfsdir=$(select_list "$basedir" "Directory")
+   		nfsdir=$(list_selection "directory" d $basedir)
 		# Check mount exists
 		if grep -F "$nfsdir" "/etc/exports"
 		then
