@@ -283,7 +283,7 @@ list_selection()
 		if [[ $item != "" ]]; then
 			echo "$item"
 			break
-		elif [[ ${inp,} = "q" ]] || [[ ${inp,} = "b" ]]; then # Q/q or B/b selected - last menu item
+		elif [[ ${item,} = "q" ]] || [[ ${item,} = "b" ]]; then # Q/q or B/b selected - last menu item
 			break 2
 		fi
 	done
