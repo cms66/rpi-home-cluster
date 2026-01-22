@@ -43,7 +43,7 @@ import_zfs_pool()
 
 set_zfs_pool_mount()
 {
-	pool=$(list_selection "zpool" z)
+	pool=$(list_selection "zpool" x)
 	read -p "Mount point: " inp
 	mntpoint=${inp%/}
 	zfs set mountpoint=$mntpoint $pool
