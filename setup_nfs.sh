@@ -10,15 +10,15 @@ install_nfs_server()
 
  	statnfs=$(check_package_status nfs-kernel-server y) # TODO
 	#apt-get -y install nfs-kernel-server
-	if ! [[ $statnfs = "install done" ]]; then # Already installed
-		read -p "NFS Server already installed, press any key to continue"
-	else
+	if [[ $statnfs = "install done" ]]; then # Setup server
 	 	# Enforce NFSv4
 		echo "RPCMOUNTDOPTS=\"--manage-gids -N 2 -N 3\"" >> /etc/default/nfs-kernel-server
 		echo "RPCNFSDOPTS=\"-N 2 -N 3\"" >> /etc/default/nfs-kernel-server
     	get_subnet_cidr
     	yes | sudo ufw allow from $localnet to any port nfs
 		read -p "NFS Server setup done, press any key to continue"
+	else
+		read -p "NFS Server already installed, press any key to continue"
 	fi
 	#read -p "NFS Server setup done, press any key to continue" input
 }
