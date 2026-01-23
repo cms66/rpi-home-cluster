@@ -96,7 +96,7 @@ update_system()
 
 check_package_status() # Takes package name and install (if needed) as arguments
 {
-	res=$(dpkg-query --show --showformat='${Status}' $1 2>&1 | grep "installed" | head -c -1  | tr -d '[:blank:]')
+	res=$(dpkg-query --show --showformat='${Status}' $1 2>&1 | grep "not-installed" | head -c -1  | tr -d '[:blank:]')
 	if ! [[ $res = "install ok installed" ]]; then # Not installed
 		if [[ $2 = "y" ]]; then # Do install
   			#printf "%s\n" "Installing $1"
