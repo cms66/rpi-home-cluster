@@ -99,15 +99,18 @@ check_package_status() # Takes package name and install (if needed) as arguments
 	res=$(dpkg-query --show --showformat='${Status}' $1 2>&1 | grep "installed" | head -c -1)
 	if ! [[ $res = "install ok installed" ]]; then # Not installed
 		if [[ $2 = "y" ]]; then # Do install
-  			printf "%s\n" "Installing $1"
+  			#printf "%s\n" "Installing $1"
 			apt-get install -y -q $1
-   			read -p "$1 install done, press enter to continue"
+   			#read -p "$1 install done, press enter to continue"
+			echo "install done"
 		else
-			read -p "$1 not installed - not installing, press enter to continue"
+			#read -p "$1 not installed - not installing, press enter to continue"
+			echo "not installing"
 		fi
 	else
-		read -p "$1 already installed, press enter to continue"
+		#read -p "$1 already installed, press enter to continue"
 		#printf "$1 already installed"
+		echo "already installed"
 	fi
 }
 
