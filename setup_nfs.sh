@@ -8,9 +8,8 @@ install_nfs_server()
 	# 	Device = eth0 | localnet = 192.168.0.0/24
 	# 	Rule added
 
- 	statnfs=$(check_package_status nfs-kernel-server y) # TODO
-	#apt-get -y install nfs-kernel-server
-	if [[ $statnfs = "install done" ]]; then # Setup server
+ 	statnfs=$(check_package_status nfs-kernel-server y) # Check installed + install if not
+	if [[ $statnfs = "d" ]]; then # Setup server
 	 	# Enforce NFSv4
 		echo "RPCMOUNTDOPTS=\"--manage-gids -N 2 -N 3\"" >> /etc/default/nfs-kernel-server
 		echo "RPCNFSDOPTS=\"-N 2 -N 3\"" >> /etc/default/nfs-kernel-server
@@ -20,22 +19,12 @@ install_nfs_server()
 	else
 		read -p "NFS Server already installed, press any key to continue"
 	fi
-	#read -p "NFS Server setup done, press any key to continue" input
 }
 
 # Add local export
 add_nfs_local()
 {
-	#get_subnet_cidr
- 	# Check server installed
-  	#if [[ $(check_package_status nfs-kernel-server | grep "not installed") ]]
-   	#then
-    #	install_nfs_server
-	#	if ! [[ $(ufw status | grep 2049) ]] # Add firewall rule
-   	#	then
-    #		yes | sudo ufw allow from $localnet to any port nfs
-    #	fi
-    #fi
+	get_subnet_cidr
 	install_nfs_server
    	# Check mount type
     read -p "System mount (default $defsysdir) or Data share? (s/d) " inp
