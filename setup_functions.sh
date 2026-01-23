@@ -96,21 +96,17 @@ update_system()
 
 check_package_status() # Takes package name and install (if needed) as arguments
 {
-	res=$(dpkg-query --show --showformat='${Status}' $1 2>&1 | grep "install")
+	res=$(dpkg-query --show --showformat='${Status}' $1 2>&1 | grep "install"  | tr -d '[:blank:]')
 	if [[ $res = "unknownoknot-installed" ]]; then # Not installed
 		if [[ $2 = "y" ]]; then # Do install
-  			#printf "%s\n" "Installing $1"
+  			printf "%s\n" "Installing $1"
 			apt-get install -y -q $1
-   			#read -p "$1 install done, press enter to continue"
-			echo "install done"
+			echo "d"
 		else
-			#read -p "$1 not installed - not installing, press enter to continue"
-			echo "not installing"
+			echo "n"
 		fi
 	else
-		#read -p "$1 already installed, press enter to continue"
-		#printf "$1 already installed"
-		echo "already installed"
+		echo "y"
 	fi
 }
 
