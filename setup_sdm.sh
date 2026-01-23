@@ -39,8 +39,6 @@ install_sdm_client()
 
 read_sdm_config()
 {
-	#if [[ $(command -v sdm) ]]
- 	#then
 	input="/boot/firmware/custom.conf"
 	while IFS= read -r line
 	do
@@ -49,7 +47,6 @@ read_sdm_config()
 		value=$(echo $line | cut -d "=" -f2)
 		arrSDMconf[$key]="$value"
 	done < "$input"
-  	#fi
 }
 
 show_sdm_config()
