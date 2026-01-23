@@ -1,4 +1,3 @@
-
 # Simple/generic functions
 show_menu()
 # TODO replace number from last option with q
@@ -163,12 +162,7 @@ update_firmware()
 	read -p "Firmware update processed, press enter to continue"
 }
 
-install_server()
-{
-	read -p "TODO check exports + firewall"
-}
-
-# Source setup shell scripts in same directory
+# TODO - Source setup shell scripts in same directory
 update_source()
 {
 	#for file in $(find $(dirname -- "$0") -type f -name "setup_*.sh" ! -name $(basename "$0"));
@@ -281,6 +275,19 @@ list_selection()
 	done
 }
 
+# DATA MANAGEMENT
+-----------------
+create_rsync_job()
+{
+	# <minute> <hour> <day_of_month> <month> <day_of_week> <user> <command>
+	vi /etc/cron.d/rsync_backup_cluster
+	*/5 * * * * rsync -avP /data/current/ /data/backup/cluster/ --log-file=/var/log/rsync.log
+	sudo rsync -avP /data/current/bin /data/backup/cluster/local --log-file=/var/log/rsync.log
+
+}
+
+# TESTING
+---------
 test_func()
 {
 	#usrsel=$(list_selection "camera" a arr_camera) # Works
