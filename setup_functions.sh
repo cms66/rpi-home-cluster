@@ -298,7 +298,7 @@ test_func()
 	#usrsel=$(list_selection "zpool" z) # Works
 	#read -p "Selection = $usrsel, press enter to continue"
 	#read -p "press enter to continue"
-	res=$(dpkg-query --show --showformat='${Status}' nfs-kernel-server 2>&1 | grep "installed")
+	res=$(dpkg-query --show --showformat='${Status}' nfs-kernel-server 2>&1 | grep "install")
 	printf "$res\n"
 	act=$(check_package_status nfs-kernel-server)
 	printf "$act\n"
