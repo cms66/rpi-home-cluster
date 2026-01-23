@@ -8,7 +8,8 @@ install_nfs_server()
 	# 	Device = eth0 | localnet = 192.168.0.0/24
 	# 	Rule added
 
- 	statnfs=$(check_package_status nfs-kernel-server y) # Check installed + install if not
+ 	#statnfs=$(check_package_status nfs-kernel-server y) # Check installed + install if not
+	statnfs="d"
 	if [[ $statnfs = "d" ]]; then # Setup server
 	 	# Enforce NFSv4
 		echo "RPCMOUNTDOPTS=\"--manage-gids -N 2 -N 3\"" >> /etc/default/nfs-kernel-server
