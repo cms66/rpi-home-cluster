@@ -299,6 +299,7 @@ test_func()
 	#read -p "Selection = $usrsel, press enter to continue"
 	#read -p "press enter to continue"
 	res=$(dpkg-query --show --showformat='${Status}' nfs-kernel-server 2>&1 | grep "installed" | head -c -1  | tr -d '[:blank:]')
+	printf "$res\n"
 	check_package_status nfs-kernel-server
 	read -p "press enter to continue"
 }
