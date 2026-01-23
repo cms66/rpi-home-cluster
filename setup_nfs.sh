@@ -18,23 +18,27 @@ install_nfs_server()
    	#then
     	get_subnet_cidr
     	yes | sudo ufw allow from $localnet to any port nfs
-    fi
-	read -p "NFS Server setup done, press any key to continue" input
+		read -p "NFS Server setup done, press any key to continue"
+    else
+		read -p "NFS Server already installed, press any key to continue"
+	fi
+	#read -p "NFS Server setup done, press any key to continue" input
 }
 
 # Add local export
 add_nfs_local()
 {
-	get_subnet_cidr
+	#get_subnet_cidr
  	# Check server installed
-  	if [[ $(check_package_status nfs-kernel-server | grep "not installed") ]]
-   	then
-    	install_nfs_server
-		if ! [[ $(ufw status | grep 2049) ]] # Add firewall rule
-   		then
-    		yes | sudo ufw allow from $localnet to any port nfs
-    	fi
-    fi
+  	#if [[ $(check_package_status nfs-kernel-server | grep "not installed") ]]
+   	#then
+    #	install_nfs_server
+	#	if ! [[ $(ufw status | grep 2049) ]] # Add firewall rule
+   	#	then
+    #		yes | sudo ufw allow from $localnet to any port nfs
+    #	fi
+    #fi
+	install_nfs_server
    	# Check mount type
     read -p "System mount (default $defsysdir) or Data share? (s/d) " inp
     if [[ ${inp,} = "s" ]]; then # System mount
