@@ -300,6 +300,6 @@ test_func()
 	#read -p "press enter to continue"
 	res=$(dpkg-query --show --showformat='${Status}' nfs-kernel-server 2>&1 | grep "installed" | head -c -1  | tr -d '[:blank:]')
 	printf "$res\n"
-	check_package_status nfs-kernel-server
+	check_package_status nfs-kernel-server -y
 	read -p "press enter to continue"
 }
