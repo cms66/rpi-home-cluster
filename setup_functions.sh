@@ -276,7 +276,7 @@ list_selection()
 }
 
 # TESTING
----------
+#---------
 test_func()
 {
 	#usrsel=$(list_selection "camera" a arr_camera) # Works
