@@ -17,6 +17,7 @@ declare -a mnuMainFull=(
 "SSH keys#show_menu mnuSSHFull"
 "Check logs#check_logs"
 "Test#test_func"
+"Data management#show_menu mnuDataFull"
 "Quit#break 2"
 )
 
@@ -97,5 +98,11 @@ declare -a mnuModulesFull=(
 "Setup - Modules menu#"
 "Install Modules - Server#install_modules_server"
 "Install Modules - Client#install_modules_client"
+"Back#break 2"
+)
+
+declare -a mnuDataFull=(
+"Setup - Data management menu#"
+"Create rsync cron job#create_rsync_cron_job"
 "Back#break 2"
 )
