@@ -96,7 +96,7 @@ update_system()
 
 check_package_status() # Takes package name and install (if needed) as arguments
 {
-	res=$(dpkg-query --show --showformat='${Status}' $1 2>&1 | grep "installed" | head -c -1)
+	res=$(dpkg-query --show --showformat='${Status}' $1 2>&1 | grep "installed" | head -c -1  | tr -d '[:blank:]')
 	if ! [[ $res = "install ok installed" ]]; then # Not installed
 		if [[ $2 = "y" ]]; then # Do install
   			#printf "%s\n" "Installing $1"
@@ -287,15 +287,16 @@ list_selection()
 
 test_func()
 {
-	usrsel=$(list_selection "camera" a arr_camera) # Works
-	read -p "Selection = $usrsel, press enter to continue"
+	#usrsel=$(list_selection "camera" a arr_camera) # Works
+	#read -p "Selection = $usrsel, press enter to continue"
 	#usrsel=$(list_selection "drive" b) # TODO
 	#read -p "Selection = $usrsel, press enter to continue"
-	usrsel=$(list_selection "directory" d /data/current) # Works
-	read -p "Selection = $usrsel, press enter to continue"
-	usrsel=$(list_selection "file" f /data/current/src) # Works
-	read -p "Selection = $usrsel, press enter to continue"
-	usrsel=$(list_selection "zpool" z) # Works
-	read -p "Selection = $usrsel, press enter to continue"
+	#usrsel=$(list_selection "directory" d /data/current) # Works
+	#read -p "Selection = $usrsel, press enter to continue"
+	#usrsel=$(list_selection "file" f /data/current/src) # Works
+	#read -p "Selection = $usrsel, press enter to continue"
+	#usrsel=$(list_selection "zpool" z) # Works
+	#read -p "Selection = $usrsel, press enter to continue"
 	#read -p "press enter to continue"
+	check_package_status nfs-kernel-server
 }
