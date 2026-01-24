@@ -5,7 +5,7 @@
 create_rsync_cron_job()
 {
 	read -p "Job name: " jobname
-	strjob="*/5 * * * * rsync -avP /data/current/ /data/backup/cluster/ --log-file=/var/log/rsync/rsync_$jobname.log"
+	strjob="*/5 * * * * $usrname rsync -avP /data/current/ /data/backup/cluster/ --log-file=/var/log/rsync/rsync_$jobname.log"
 	touch "/var/log/rsync/rsync_$jobname.log"
 	printf "$strjob" >> /etc/cron.d/$jobname
 	#vi /etc/cron.d/rsync_backup_cluster
