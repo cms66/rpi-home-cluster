@@ -290,9 +290,9 @@ test_func()
 	#usrsel=$(list_selection "zpool" z) # Works
 	#read -p "Selection = $usrsel, press enter to continue"
 	#read -p "press enter to continue"
-	res=$(dpkg-query --show --showformat='${Status}' nfs-kernel-server 2>&1 | grep "install" | tr -d '[:blank:]')
+	res=$(dpkg-query --show --showformat='${Status}' python3-picamera2 2>&1 | grep "install" | tr -d '[:blank:]')
 	printf "$res\n"
-	act=$(check_package_status nfs-kernel-server)
+	act=$(check_package_status python3-picamera2)
 	printf "$act\n"
 	read -p "press enter to continue"
 }
