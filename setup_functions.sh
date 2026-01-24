@@ -243,8 +243,10 @@ list_selection()
 		return 0
 	fi
 	arrlist+=( "Back|Quit" )
+	
 	# Show list and process selection
-
+	clear
+	underline "Options for $1" # Print underlined title
 	COLUMNS=1
 	PS3="Select $1: "
 	select item in ${arrlist[@]}
@@ -257,9 +259,9 @@ list_selection()
 			echo "$item"
 			break 2			
 		else
-			#clear
+			clear
 			printf "Last selection not valid\n"
-			#underline "Options for $1" # Print underlined title
+			underline "Options for $1" # Print underlined title
 		fi
 	done
 }
