@@ -242,19 +242,23 @@ list_selection()
 		read -p "Invalid type, press any key to continue"
 		return 0
 	fi
-	arrlist+=( "Back" )
-	last_element=${arrlist[-1]}
+	arrlist+=( "Back|Quit" )
+	# Show list and process selection
+	clear
+	underline "Options for $1" # Print underlined title
 	COLUMNS=1
 	PS3="Select $1: "
 	select item in ${arrlist[@]}
 	do
-		if [[ $item = $last_element ]] || [[ ${REPLY,} = "b" ]] || [[ ${REPLY,} = "q" ]]; then # Last menu item/Q/q/B/b
-			break
+		if [[ $item = ${arrlist[-1]} ]] || [[ ${REPLY,} = "b" ]] || [[ ${REPLY,} = "q" ]]; then
+			break # Last menu item or /Q/q/B/b
+		elif ! [[ $item = "" ]]; then # Valid selection
+			echo "$item"
+			break			
 		else
-			if ! [[ $item = "" ]]; then
-				echo "$item"
-				break			
-			fi
+			clear
+			printf "Last selection not valid\n"
+			underline "Options for $1" # Print underlined title
 		fi
 	done
 }
