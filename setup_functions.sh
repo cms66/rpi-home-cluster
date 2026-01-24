@@ -249,17 +249,17 @@ list_selection()
 	PS3="Select $1: "
 	select item in ${arrlist[@]}
 	do
-		clear
-		underline "Options for $1" # Print underlined title
+		#clear
+		#underline "Options for $1" # Print underlined title
 		if [[ $item = ${arrlist[-1]} ]] || [[ ${REPLY,} = "b" ]] || [[ ${REPLY,} = "q" ]]; then
 			break 2 # Last menu item or /Q/q/B/b
 		elif ! [[ $item = "" ]]; then # Valid selection
 			echo "$item"
 			break 2			
 		else
-			clear
+			#clear
 			printf "Last selection not valid\n"
-			underline "Options for $1" # Print underlined title
+			#underline "Options for $1" # Print underlined title
 		fi
 	done
 }
