@@ -26,7 +26,7 @@ setup_camera_csi()
 	pycam=$(dpkg-query --show --showformat='${Status}' python3-picamera2 2>&1 | grep "installed" | head -c -1)
 	if ! [[ $pycam = "install ok installed" ]]; then
 		apt-get -y install python3-picamera2 --no-install-recommends
-		printf "python3-picamera2 install done\n"
+		printf "python3-picamera2 install not done\n"
 	else
 		printf "python3-picamera2 already installed\n"
 	fi
