@@ -4,7 +4,7 @@
 
 create_rsync_cron_job()
 {
-	mkir -p /var/log/rsync # Create directory if it doesn't exist
+	mkdir -p /var/log/rsync # Create directory if it doesn't exist
 	read -p "Job name: " jobname
 	strjob="*/5 * * * * $usrname rsync -avP /data/current/ /data/backup/cluster/ --log-file=/var/log/rsync/rsync_$jobname.log"
 	touch "/var/log/rsync/rsync_$jobname.log"
