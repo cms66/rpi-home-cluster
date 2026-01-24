@@ -244,12 +244,13 @@ list_selection()
 	fi
 	arrlist+=( "Back|Quit" )
 	# Show list and process selection
-	#clear
-	#underline "Options for $1" # Print underlined title
+
 	COLUMNS=1
 	PS3="Select $1: "
 	select item in ${arrlist[@]}
 	do
+		clear
+		underline "Options for $1" # Print underlined title
 		if [[ $item = ${arrlist[-1]} ]] || [[ ${REPLY,} = "b" ]] || [[ ${REPLY,} = "q" ]]; then
 			break 2 # Last menu item or /Q/q/B/b
 		elif ! [[ $item = "" ]]; then # Valid selection
