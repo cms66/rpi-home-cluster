@@ -112,7 +112,7 @@ setup_slurm_compute()
 		touch /etc/default/slurmd
 		cp -f $usrpath/.pisetup/$repo/slurmd.service /lib/systemd/system/
 		systemctl enable slurmd
-		read -p "Start slurmd service (Y/N)" inp # TODO - Breaks firewall setup
+		read -p "Start slurmd service (Y/N)" inp
 		if [[ ${inp,} = "y" ]]; then
 			systemctl start slurmd 2>&1
 		#	systemctl status slurmd
