@@ -15,7 +15,7 @@ create_zfs_pool()
 	if ! [[ $ashft = "" ]]; then
 		read -p "$ashft selected"
 	else
-		read -p "Nothing selected selected"
+		read -p "Nothing selected"
 		return 1
 	fi
     read -p "Pool name: " poolname # Get pool name
