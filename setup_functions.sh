@@ -195,6 +195,8 @@ check_logs()
 
 list_selection()
 {
+	# TODO
+	# - add clear/add title to select
 	# Args
 	# 1 - Prompt
 	# 2 - List Type (a/d/f/z)
@@ -245,8 +247,6 @@ list_selection()
 	arrlist+=( "Back|Quit" )
 	
 	# Show list and process selection
-	clear
-	underline "Options for $1" # Print underlined title
 	COLUMNS=1
 	PS3="Select $1: "
 	select item in ${arrlist[@]}
@@ -259,9 +259,7 @@ list_selection()
 			echo "$item"
 			break 2			
 		else
-			clear
-			printf "Last selection not valid\n"
-			underline "Options for $1" # Print underlined title
+			read -p "Last selection not valid, press enter to select again\n"
 		fi
 	done
 }
