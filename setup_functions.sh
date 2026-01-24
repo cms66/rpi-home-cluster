@@ -298,5 +298,5 @@ test_func()
 	#printf "$res\n"
 	#act=$(check_package_status python3-picamera2)
 	#printf "$act\n"
-	read -p "press enter to continue"
+	#read -p "press enter to continue"
 }
