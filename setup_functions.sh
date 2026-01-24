@@ -93,22 +93,6 @@ update_system()
 	read -p "Finished System update, press enter to return to menu"
 }
 
-check_package_status() # Takes package name and install (if needed) as arguments
-{
-	res=$(dpkg-query --show --showformat='${Status}' $1 2>&1 | grep "install"  | tr -d '[:blank:]')
-	if [[ $res = "unknownoknot-installed" ]]; then # Not installed
-		if [[ $2 = "y" ]]; then # Do install
-  			printf "%s\n" "Installing $1"
-			apt-get install -y -q $1
-			echo "d"
-		else
-			echo "n"
-		fi
-	else
-		echo "y"
-	fi
-}
-
 get_subnet_cidr()
 {
 	wired="$(nmcli -t connection show --active | grep ethernet | cut -f 4 -d ":")"
@@ -273,6 +257,22 @@ list_selection()
 			fi
 		fi
 	done
+}
+
+check_package_status() # Takes package name and install (if needed) as arguments
+{
+	res=$(dpkg-query --show --showformat='${Status}' $1 2>&1 | grep "install"  | tr -d '[:blank:]')
+	if [[ $res = "unknownoknot-installed" ]]; then # Not installed
+		if [[ $2 = "y" ]]; then # Do install
+  			printf "%s\n" "Installing $1"
+			apt-get install -y -q $1
+			echo "d"
+		else
+			echo "n"
+		fi
+	else
+		echo "y"
+	fi
 }
 
 # TESTING
