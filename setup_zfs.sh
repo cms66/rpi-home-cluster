@@ -8,7 +8,7 @@ install_zfs_local()
 
 create_zfs_pool()
 {
-	declare -A arr_ashift=("0" "9" "10" "11" "12" "13" "14" "15" "16")
+	declare -a arr_ashift=("0" "9" "10" "11" "12" "13" "14" "15" "16")
 	# TODO - provide select from list for block size
     #ashft=12 # Block size = 4K
 	ashft=$(list_selection "block size" a arr_ashift)
