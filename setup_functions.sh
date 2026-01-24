@@ -244,8 +244,8 @@ list_selection()
 	fi
 	arrlist+=( "Back|Quit" )
 	# Show list and process selection
-	clear
-	underline "Options for $1" # Print underlined title
+	#clear
+	#underline "Options for $1" # Print underlined title
 	COLUMNS=1
 	PS3="Select $1: "
 	select item in ${arrlist[@]}
