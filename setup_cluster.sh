@@ -79,9 +79,9 @@ install_slurm_client()
 build_slurm()
 {
 	cd $usrpath
-	wget -O slurm.tar.bz https://download.schedmd.com/slurm/slurm-25.11.0.tar.bz2
+	wget -O slurm.tar.bz https://download.schedmd.com/slurm/slurm-25.11.2.tar.bz2
 	tar -xvf slurm.tar.bz
-	cd slurm-25.11.0
+	cd slurm-25.11.2
 	./configure --prefix=/usr/local --sysconfdir=/usr/local/etc/slurm --with-hwloc=/usr/local --with-pmix=/usr/local --with-munge=/usr --enable-pam --with-http-parser=/usr/local --enable-load-env-no-login --enable-cgroupv2 --with-systemdsystemunitdir=/lib/systemd/system
 	make -j4
 	make contrib
