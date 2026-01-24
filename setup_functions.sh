@@ -251,10 +251,10 @@ list_selection()
 	select item in ${arrlist[@]}
 	do
 		if [[ $item = ${arrlist[-1]} ]] || [[ ${REPLY,} = "b" ]] || [[ ${REPLY,} = "q" ]]; then
-			break # Last menu item or /Q/q/B/b
+			break 2 # Last menu item or /Q/q/B/b
 		elif ! [[ $item = "" ]]; then # Valid selection
 			echo "$item"
-			break			
+			break 2			
 		else
 			clear
 			printf "Last selection not valid\n"
