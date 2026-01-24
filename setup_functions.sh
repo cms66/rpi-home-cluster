@@ -283,8 +283,8 @@ check_package_status() # Takes package name and install (if needed) as arguments
 #---------
 test_func()
 {
-	#usrsel=$(list_selection "camera" a arr_camera) # Works
-	#read -p "Selection = $usrsel, press enter to continue"
+	usrsel=$(list_selection "camera" a arr_camera) # Works
+	read -p "Selection = $usrsel, press enter to continue"
 	#usrsel=$(list_selection "drive" b) # TODO
 	#read -p "Selection = $usrsel, press enter to continue"
 	#usrsel=$(list_selection "directory" d /data/current) # Works
@@ -294,9 +294,9 @@ test_func()
 	#usrsel=$(list_selection "zpool" z) # Works
 	#read -p "Selection = $usrsel, press enter to continue"
 	#read -p "press enter to continue"
-	res=$(dpkg-query --show --showformat='${Status}' python3-picamera2 2>&1 | grep "install" | tr -d '[:blank:]')
-	printf "$res\n"
-	act=$(check_package_status python3-picamera2)
-	printf "$act\n"
+	#res=$(dpkg-query --show --showformat='${Status}' python3-picamera2 2>&1 | grep "install" | tr -d '[:blank:]')
+	#printf "$res\n"
+	#act=$(check_package_status python3-picamera2)
+	#printf "$act\n"
 	read -p "press enter to continue"
 }
