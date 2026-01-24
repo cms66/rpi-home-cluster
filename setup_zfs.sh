@@ -8,27 +8,32 @@ install_zfs_local()
 
 create_zfs_pool()
 {
-	declare -a arr_ashift=("0" "9" "10" "11" "12" "13" "14" "15" "16")
-	# TODO - provide select from list for block size
-    #ashft=12 # Block size = 4K
-	ashft=$(list_selection "block size" a arr_ashift)
-	if ! [[ $ashft = "" ]]; then
-		read -p "$ashft selected"
-	else
-		read -p "Nothing selected"
-		return 1
-	fi
+	#declare -a arr_ashift=("0" "9" "10" "11" "12" "13" "14" "15" "16")
+	#declare -a arr_ashift=()
+	# TODO - provide select from list using assoc array
+    ashft=12 # Block size = 4K
+	#ashft=$(list_selection "block size" a arr_ashift)
+	#if ! [[ $ashft = "" ]]; then
+	#	read -p "$ashft selected"
+	#else
+	#	read -p "Nothing selected"
+	#	return 1
+	#fi
     read -p "Pool name: " poolname # Get pool name
 	# TODO - provide select from list for pool mode
-    poolmode="mirror"
-    # TODO add drive selections from list (by ID not path)
-	drvlist=""
-	drvsel=$(select_list "/dev/disk/by-id/" "Drive") # args- 1 = path, 2 = prompt
+	#poolmode=$(list_selection "pool mode" a arr_poolmode)
+	poolmode="single"
+    # TODO
+	#	- add drive selections from list (by ID not path)
+	#	- add drive selections from list until done
+	
+	#drvlist=""
+	drvsel=$(list_selection "disk by id" d /dev/disk/by-id)
 	drvlist="${drvlist} ${drvsel}"
 	printf "Drive = $drvsel added\n"
 	printf "Drives = $drvlist added\n"
     #drvlist="/dev/disk/by-id/nvme-eui.343433314b9098850025384100000001 /dev/disk/by-id/nvme-eui.0000000625013207caf25b039a000594"
-    zpool create -f -o ashift=$ashft $poolname $poolmode $drvlist
+    #zpool create -f -o ashift=$ashft $poolname $poolmode $drvlist
 	read -p "Pool $poolname created, press enter to continue" input
 }
 
