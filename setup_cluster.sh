@@ -211,6 +211,7 @@ install_pmix()
 
 install_json()
 {
+	cd $usrpath
 	git clone https://github.com/json-c/json-c.git
 	mkdir json-c-build
 	cd json-c-build
@@ -218,6 +219,8 @@ install_json()
 	make
 	sudo make install
 	ldconfig
+	cd $usrpath
+	rm -rf json-c*
 	read -p "json install done, press enter to continue"
 }
 
