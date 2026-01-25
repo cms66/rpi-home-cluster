@@ -106,3 +106,14 @@ declare -a mnuDataFull=(
 "Create rsync cron job#create_rsync_cron_job"
 "Back#break 2"
 )
+#---------------------------------------------
+declare -a arr_ashift=(
+"0-Auto"
+"9-512b"
+"10-1k"
+"11-2k"
+"12-4k"
+"13-8k"
+"14-16k"
+"15-32k"
+"16-64k")
