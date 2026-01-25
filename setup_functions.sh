@@ -286,9 +286,9 @@ test_func()
 {
 	#usrsel=$(list_selection "camera" a arr_camera) # Works
 	#read -p "Selection = $usrsel, press enter to continue"
-	usrsel=$(list_selection "ashift value" a arr_ashift)
-	usrval=$(echo $usrsel | cut -d "-" -f1 | tr -d '[:blank:]')
-	read -p "Selection = $usrsel : Val = $usrval"
+	#usrsel=$(list_selection "ashift value" a arr_ashift)
+	#usrval=$(echo $usrsel | cut -d "-" -f1 | tr -d '[:blank:]')
+	#read -p "Selection = $usrsel : Val = $usrval"
 	#usrsel=$(list_selection "drive" b) # Works in SDM
 	#read -p "Selection = $usrsel, press enter to continue"
 	#usrsel=$(list_selection "drive" b "by-id") # TODO
