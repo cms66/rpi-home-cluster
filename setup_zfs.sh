@@ -8,10 +8,10 @@ install_zfs_local()
 
 create_zfs_pool()
 {
-	ashft=$(list_selection "ashift value" a arr_ashift)
-	if ! [[ $ashft = "" ]]; then # Valid option selected
-		read -p "$ashft selected"
-		$ashft=$(echo $ashft | cut -d "-" -f1 | tr -d '[:blank:]')
+	usropt=$(list_selection "ashift value" a arr_ashift)
+	if ! [[ $usropt = "" ]]; then # Valid option selected
+		read -p "$usropt selected"
+		ashft=$(echo $usropt | cut -d "-" -f1 | tr -d '[:blank:]')
 		read -p "Val = $ashft"
 	else
 		read -p "Nothing selected"
