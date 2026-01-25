@@ -8,28 +8,32 @@ install_zfs_local()
 
 create_zfs_pool()
 {
-	usropt=$(list_selection "ashift value" a arr_ashift)
+	read -p "Pool name: " poolname # Get pool name
+	usropt=$(list_selection "ashift value" a arr_ashift) # Get ashift value
 	if ! [[ $usropt = "" ]]; then # Valid option selected
-		read -p "$usropt selected"
 		ashft=$(echo $usropt | cut -d "-" -f1 | tr -d '[:blank:]')
-		read -p "Val = $ashft"
+		read -p "ashift = $ashft"
 	else
 		read -p "Nothing selected"
 		return 0
 	fi
-    read -p "Pool name: " poolname # Get pool name
-	# TODO - provide select from list for pool mode
-	#poolmode=$(list_selection "pool mode" a arr_poolmode)
-	poolmode="single"
+	poolmode=$(list_selection "pool mode" a arr_poolmode) # Get pool mode
+	if ! [[ $poolmode = "" ]]; then # Valid option selected
+		read -p "poolmode = $poolmode"
+	else
+		read -p "Nothing selected"
+		return 0
+	fi
+	
     # TODO
 	#	- add drive selections from list (by ID not path)
 	#	- add drive selections from list until done
 	
 	#drvlist=""
-	drvsel=$(list_selection "disk by id" d /dev/disk/by-id)
-	drvlist="${drvlist} ${drvsel}"
-	printf "Drive = $drvsel added\n"
-	printf "Drives = $drvlist added\n"
+	#drvsel=$(list_selection "disk by id" d /dev/disk/by-id)
+	#drvlist="${drvlist} ${drvsel}"
+	#printf "Drive = $drvsel added\n"
+	#printf "Drives = $drvlist added\n"
     #drvlist="/dev/disk/by-id/nvme-eui.343433314b9098850025384100000001 /dev/disk/by-id/nvme-eui.0000000625013207caf25b039a000594"
     #zpool create -f -o ashift=$ashft $poolname $poolmode $drvlist
 	read -p "Pool $poolname created, press enter to continue" input
