@@ -15,7 +15,7 @@ create_zfs_pool()
 		read -p "Val = $ashft"
 	else
 		read -p "Nothing selected"
-		return 1
+		return 0
 	fi
     read -p "Pool name: " poolname # Get pool name
 	# TODO - provide select from list for pool mode
