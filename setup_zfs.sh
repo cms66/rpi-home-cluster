@@ -8,13 +8,11 @@ install_zfs_local()
 
 create_zfs_pool()
 {
-	#declare -a arr_ashift=("0" "9" "10" "11" "12" "13" "14" "15" "16")
-	#declare -a arr_ashift=()
-	# TODO - provide select from list using assoc array
-    ashft=12 # Block size = 4K
-	#ashft=$(list_selection "block size" a arr_ashift)
-	#if ! [[ $ashft = "" ]]; then
-	#	read -p "$ashft selected"
+	ashft=$(list_selection "ashift value" a arr_ashift)
+	if ! [[ $ashft = "" ]]; then # Valid option selected
+		read -p "$ashft selected"
+		$ashft=$(echo $ashft | cut -d "-" -f1 | tr -d '[:blank:]')
+		read -p "Val = $ashft"
 	#else
 	#	read -p "Nothing selected"
 	#	return 1
