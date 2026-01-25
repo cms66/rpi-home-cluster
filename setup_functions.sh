@@ -286,8 +286,12 @@ test_func()
 {
 	#usrsel=$(list_selection "camera" a arr_camera) # Works
 	#read -p "Selection = $usrsel, press enter to continue"
-	usrsel=$(list_selection "drive" b) # TODO
-	read -p "Selection = $usrsel, press enter to continue"
+	usrsel=$(list_selection "ashift value" a arr_ashift)
+	read -p "Selection = $usrsel"
+	#usrsel=$(list_selection "drive" b) # Works in SDM
+	#read -p "Selection = $usrsel, press enter to continue"
+	#usrsel=$(list_selection "drive" b "by-id") # TODO
+	#read -p "Selection = $usrsel, press enter to continue"	
 	#usrsel=$(list_selection "directory" d /data/current) # Works
 	#read -p "Selection = $usrsel, press enter to continue"
 	#usrsel=$(list_selection "file" f /data/current/src) # Works
