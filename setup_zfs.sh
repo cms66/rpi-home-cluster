@@ -13,10 +13,10 @@ create_zfs_pool()
 		read -p "$ashft selected"
 		$ashft=$(echo $ashft | cut -d "-" -f1 | tr -d '[:blank:]')
 		read -p "Val = $ashft"
-	#else
-	#	read -p "Nothing selected"
-	#	return 1
-	#fi
+	else
+		read -p "Nothing selected"
+		return 1
+	fi
     read -p "Pool name: " poolname # Get pool name
 	# TODO - provide select from list for pool mode
 	#poolmode=$(list_selection "pool mode" a arr_poolmode)
