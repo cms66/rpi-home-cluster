@@ -7,8 +7,8 @@ show_menu()
 	arg1=$1[@]
 	arrFull=("${!arg1}")	
 	for item in "${arrFull[@]}"; do # Populate Prompt/Action arrays from Full array
-		arrMenuOptions+=("$(echo $item | cut -f 1 -d '#')")
-		arrMenuActions+=("$(echo $item | cut -f 2 -d '#')")
+		arrMenuOptions+=("$(echo $item | cut -f 1 -d '¬)")
+		arrMenuActions+=("$(echo $item | cut -f 2 -d '¬')")
 	done
 	while true; do # Print menu
 		clear
