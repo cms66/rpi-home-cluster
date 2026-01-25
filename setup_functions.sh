@@ -259,7 +259,7 @@ list_selection()
 			echo "$item"
 			break 2			
 		else
-			read -p "Last selection not valid, press enter to select again\n"
+			read -p "Last selection not valid, press enter to select again"
 		fi
 	done
 }
