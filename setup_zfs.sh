@@ -29,11 +29,11 @@ create_zfs_pool()
 	#	- add drive selections from list (by ID not path)
 	#	- add drive selections from list until done
 	
-	#drvlist=""
-	#drvsel=$(list_selection "disk by id" d /dev/disk/by-id)
-	#drvlist="${drvlist} ${drvsel}"
-	#printf "Drive = $drvsel added\n"
-	#printf "Drives = $drvlist added\n"
+	drvlist=""
+	drvsel=$(list_selection "disk by id" d /dev/disk/by-id)
+	drvlist="${drvlist} ${drvsel}"
+	printf "Drive = $drvsel added\n"
+	printf "Drives = $drvlist added\n"
     #drvlist="/dev/disk/by-id/nvme-eui.343433314b9098850025384100000001 /dev/disk/by-id/nvme-eui.0000000625013207caf25b039a000594"
     #zpool create -f -o ashift=$ashft $poolname $poolmode $drvlist
 	read -p "Pool $poolname created, press enter to continue" input
