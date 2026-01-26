@@ -30,8 +30,14 @@ create_zfs_pool()
 	
 	#drvlist=""
 	drvsel=$(list_selection "disk by id" d /dev/disk/by-id)
+	if ! [[ $drvsel = "" ]]; then # Valid option selected
+		read -p "Drive = $drvsel"
+	else
+		read -p "Nothing selected"
+		return 0
+	fi
 	#drvlist="${drvlist} ${drvsel}"
-	printf "Drive = $drvsel added\n"
+	#printf "Drive = $drvsel added\n"
 	#printf "Drives = $drvlist added\n"
     #drvlist="/dev/disk/by-id/nvme-eui.343433314b9098850025384100000001 /dev/disk/by-id/nvme-eui.0000000625013207caf25b039a000594"
     #zpool create -f -o ashift=$ashft $poolname $poolmode $drvlist
