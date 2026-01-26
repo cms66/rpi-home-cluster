@@ -1,3 +1,4 @@
+
 # Simple/generic functions
 show_menu()
 # TODO replace number from last option with q
@@ -93,6 +94,22 @@ update_system()
 	read -p "Finished System update, press enter to return to menu"
 }
 
+check_package_status() # Takes package name and install (if needed) as arguments
+{
+	res=$(dpkg-query --show --showformat='${Status}' $1 2>&1 | grep "install"  | tr -d '[:blank:]')
+	if [[ $res = "unknownoknot-installed" ]]; then # Not installed
+		if [[ $2 = "y" ]]; then # Do install
+  			printf "%s\n" "Installing $1"
+			apt-get install -y -q $1
+			echo "d"
+		else
+			echo "n"
+		fi
+	else
+		echo "y"
+	fi
+}
+
 get_subnet_cidr()
 {
 	wired="$(nmcli -t connection show --active | grep ethernet | cut -f 4 -d ":")"
@@ -146,7 +163,12 @@ update_firmware()
 	read -p "Firmware update processed, press enter to continue"
 }
 
-# TODO - Source setup shell scripts in same directory
+install_server()
+{
+	read -p "TODO check exports + firewall"
+}
+
+# Source setup shell scripts in same directory
 update_source()
 {
 	#for file in $(find $(dirname -- "$0") -type f -name "setup_*.sh" ! -name $(basename "$0"));
@@ -195,8 +217,6 @@ check_logs()
 
 list_selection()
 {
-	# TODO
-	# - add clear/add title to select
 	# Args
 	# 1 - Prompt
 	# 2 - List Type (a/d/f/z)
@@ -244,55 +264,29 @@ list_selection()
 		read -p "Invalid type, press any key to continue"
 		return 0
 	fi
-	arrlist+=( "Back|Quit" )
-	
-	# Show list and process selection
+	arrlist+=( "Back" )
+	last_element=${arrlist[-1]}
 	COLUMNS=1
 	PS3="Select $1: "
 	select item in ${arrlist[@]}
 	do
-		#clear
-		#underline "Options for $1" # Print underlined title
-		if [[ $item = ${arrlist[-1]} ]] || [[ ${REPLY,} = "b" ]] || [[ ${REPLY,} = "q" ]]; then
-			break 2 # Last menu item or /Q/q/B/b
-		elif ! [[ $item = "" ]]; then # Valid selection
-			echo "$item"
-			break 2			
+		if [[ $item = $last_element ]] || [[ ${REPLY,} = "b" ]] || [[ ${REPLY,} = "q" ]]; then # Last menu item/Q/q/B/b
+			break
 		else
-			read -p "Last selection not valid, press enter to select again"
+			if ! [[ $item = "" ]]; then
+				echo "$item"
+				break			
+			fi
 		fi
 	done
 }
 
-check_package_status() # Takes package name and install (if needed) as arguments
-{
-	res=$(dpkg-query --show --showformat='${Status}' $1 2>&1 | grep "install"  | tr -d '[:blank:]')
-	if [[ $res = "unknownoknot-installed" ]]; then # Not installed
-		if [[ $2 = "y" ]]; then # Do install
-  			printf "%s\n" "Installing $1"
-			apt-get install -y -q $1
-			echo "d"
-		else
-			echo "n"
-		fi
-	else
-		echo "y"
-	fi
-}
-
-# TESTING
-#---------
 test_func()
 {
 	#usrsel=$(list_selection "camera" a arr_camera) # Works
 	#read -p "Selection = $usrsel, press enter to continue"
-	#usrsel=$(list_selection "ashift value" a arr_ashift)
-	#usrval=$(echo $usrsel | cut -d "-" -f1 | tr -d '[:blank:]')
-	#read -p "Selection = $usrsel : Val = $usrval"
-	#usrsel=$(list_selection "drive" b) # Works in SDM
+	#usrsel=$(list_selection "drive" b) # TODO
 	#read -p "Selection = $usrsel, press enter to continue"
-	#usrsel=$(list_selection "drive" b "by-id") # TODO
-	#read -p "Selection = $usrsel, press enter to continue"	
 	#usrsel=$(list_selection "directory" d /data/current) # Works
 	#read -p "Selection = $usrsel, press enter to continue"
 	#usrsel=$(list_selection "file" f /data/current/src) # Works
@@ -300,7 +294,9 @@ test_func()
 	#usrsel=$(list_selection "zpool" z) # Works
 	#read -p "Selection = $usrsel, press enter to continue"
 	#read -p "press enter to continue"
-	#act=$(check_package_status python3-picamera2)
-	#printf "$act\n"
-	#read -p "press enter to continue"
+	res=$(dpkg-query --show --showformat='${Status}' nfs-kernel-server 2>&1 | grep "install" | tr -d '[:blank:]')
+	printf "$res\n"
+	act=$(check_package_status nfs-kernel-server)
+	printf "$act\n"
+	read -p "press enter to continue"
 }
