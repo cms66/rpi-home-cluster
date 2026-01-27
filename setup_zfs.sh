@@ -17,8 +17,9 @@ create_zfs_pool()
 		read -p "Nothing selected"
 		return 0
 	fi
-	poolmode=$(list_selection "pool mode" a arr_poolmode) # Get pool mode
-	if ! [[ $poolmode = "" ]]; then # Valid option selected
+	usropt=$(list_selection "pool mode" a arr_poolmode) # Get pool mode
+	if ! [[ $usropt = "" ]]; then # Valid option selected
+		poolmode=$usropt
 		read -p "poolmode = $poolmode"
 	else
 		read -p "Nothing selected"
