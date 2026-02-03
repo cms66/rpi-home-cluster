@@ -123,4 +123,8 @@ setup_hcsr04()
 	read -p "HC-SR04 setup TODO, press enter to continue"
 }
 
-
+setup_hailo()
+{
+	apt-get install hailo-all dkms
+	read -p "Hailo-8 setup done, press enter to continue"
+}
