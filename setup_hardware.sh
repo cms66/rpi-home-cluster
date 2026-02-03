@@ -125,6 +125,6 @@ setup_hcsr04()
 
 setup_hailo()
 {
-	apt-get install hailo-all dkms
+	apt-get -y install hailo-all dkms
 	read -p "Hailo-8 setup done, press enter to continue"
 }
