@@ -11,7 +11,7 @@ create_zfs_pool()
 	read -p "Pool name: " poolname # Get pool name
 	usropt=$(list_selection "ashift value" a arr_ashift) # Get ashift value
 	if ! [[ $usropt = "" ]]; then # Valid option selected
-		ashft=$(echo $usropt | cut -d "-" -f1 | tr -d '[:blank:]')
+		ashft=$(echo $usropt | cut -d "#" -f1 | tr -d '[:blank:]')
 		read -p "ashift = $ashft"
 	else
 		read -p "Nothing selected"
@@ -25,23 +25,30 @@ create_zfs_pool()
 		read -p "Nothing selected"
 		return 0
 	fi
-    # TODO
-	#	- add drive selections from list (by ID not path)
-	#	- add drive selections from list until done
-	
-	#drvlist=""
-	drvsel=$(list_selection "disk by id" d /dev/disk/by-id)
-	if ! [[ $drvsel = "" ]]; then # Valid option selected
-		read -p "Drive = $drvsel"
-	else
-		read -p "Nothing selected"
-		return 0
+	drvlist=""
+	drvpath="/dev/disk/by-id/"
+	while true; do
+		drvsel=$(list_selection "disk by id" s /dev/disk/by-id)
+		if ! [[ $drvsel = "" ]]; then # Valid option selected
+			drvlist+="$drvpath$drvsel "
+			printf "Drives = $drvlist\n"
+			read -p "Add drive (y/n)? " inp
+			if [[ $inp = "y" ]]; then
+				continue
+			else
+				break
+			fi
+		else
+			read -p "Nothing selected"
+			return 0
+		fi
+	done
+
+    zpool create -f -o ashift=$ashft $poolname $poolmode $drvlist
+	read -p "Use compression (lz4) (y/n)? " inp
+	if [[ $inp = "y" ]]; then
+		zfs set compression=lz4 $poolname
 	fi
-	#drvlist="${drvlist} ${drvsel}"
-	#printf "Drive = $drvsel added\n"
-	#printf "Drives = $drvlist added\n"
-    #drvlist="/dev/disk/by-id/nvme-eui.343433314b9098850025384100000001 /dev/disk/by-id/nvme-eui.0000000625013207caf25b039a000594"
-    #zpool create -f -o ashift=$ashft $poolname $poolmode $drvlist
 	read -p "Pool $poolname created, press enter to continue" input
 }
 
